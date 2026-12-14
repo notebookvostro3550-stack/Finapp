@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle financeiro doméstico</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6b4f">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finapp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1841,6 +1848,13 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
   <div class="cfpan" id="cp-backup" role="tabpanel" aria-labelledby="ct-backup">
 <div id="v-dados">
 <div class="stack">
+  <section id="pwBox" hidden>
+    <h2>Instalar o app</h2>
+    <p class="vazio" id="pwTxt" style="margin-top:0">Instale para abrir em tela cheia, com ícone na tela inicial, e usar mesmo sem internet.</p>
+    <button type="button" class="go" id="pwBtn" hidden>Instalar app</button>
+    <p class="vazio" id="pwIos" hidden style="margin:0">No iPhone ou iPad: toque em <b>Compartilhar</b> (o quadrado com a seta, na barra do Safari) e depois em <b>Adicionar à Tela de Início</b>.</p>
+    <p class="vazio" id="pwOk" hidden style="margin:0;font-weight:600">App instalado neste aparelho.</p>
+  </section>
   <section id="gsBox">
     <h2>Sincronizar com Google</h2>
     <p class="vazio" id="gsTxt" style="margin-top:0">Entre com sua conta Google para guardar seus dados numa pasta privada do app no seu Google Drive e usar em outros aparelhos. Só este app enxerga essa pasta, e o app não acessa seus outros arquivos.</p>
@@ -3919,6 +3933,23 @@ $('gsCloud').onclick=async()=>{if(!gsRem)return;gsBusy=true;try{gsPull(gsRem);gs
 $('gsLocal').onclick=async()=>{gsBusy=true;try{await gsToken(true);const f=await gsFind();gsFid=f?f.id:null;await gsPush();gsRem=null;$('gsConf').hidden=true;gsDone('Dados deste aparelho enviados')}catch(e){gsErr(e)}finally{gsBusy=false}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gsLs('cf-gs')&&Date.now()-gsLast>120000&&gsTok&&Date.now()<gsExp-60000)gsSync(false)});
 gsUi();if(gsLs('cf-gs'))setTimeout(()=>gsSync(false),1500);
+
+
+/* ===== App instalável (PWA) ===== */
+var pwEv=null;
+function pwStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function pwIos(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function pwUi(){
+  const b=$('pwBox');if(!b)return;
+  const st=pwStandalone(),ios=pwIos();
+  $('pwOk').hidden=!st;$('pwBtn').hidden=st||!pwEv;$('pwIos').hidden=st||!ios||!!pwEv;
+  $('pwTxt').hidden=st;
+  b.hidden=!(st||pwEv||ios)}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwEv=e;pwUi()});
+window.addEventListener('appinstalled',()=>{pwEv=null;pwUi()});
+$('pwBtn').onclick=async()=>{if(!pwEv)return;try{pwEv.prompt();await pwEv.userChoice}catch(e){}pwEv=null;pwUi()};
+pwUi();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 </script>
 </body>
