@@ -1841,6 +1841,14 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
   <div class="cfpan" id="cp-backup" role="tabpanel" aria-labelledby="ct-backup">
 <div id="v-dados">
 <div class="stack">
+  <section id="gsBox">
+    <h2>Sincronizar com Google</h2>
+    <p class="vazio" id="gsTxt" style="margin-top:0">Entre com sua conta Google para guardar seus dados numa pasta privada do app no seu Google Drive e usar em outros aparelhos. Só este app enxerga essa pasta, e o app não acessa seus outros arquivos.</p>
+    <div id="gsOff"><button type="button" class="go" id="gsIn">Entrar com Google</button></div>
+    <div id="gsOn" hidden><p id="gsWho" style="margin:0 0 8px;font-weight:600"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="add-b" id="gsNow" style="padding:10px 14px">Sincronizar agora</button><button type="button" class="add-b" id="gsOut" style="padding:10px 14px">Sair</button></div></div>
+    <p class="vazio" id="gsSt" role="status" style="margin:8px 0 0"></p>
+    <div id="gsConf" class="bkbox" hidden><p id="gsCt" style="margin:0 0 8px"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="add-b" id="gsCloud" style="padding:10px 14px">Manter os dados da nuvem</button><button type="button" class="add-b" id="gsLocal" style="padding:10px 14px">Manter os deste aparelho</button></div></div>
+  </section>
   <section id="impBox" hidden>
     <h2 data-i="☁️">Importar da conta</h2>
     <p class="vazio" id="impTxt" style="margin-top:0"></p>
@@ -1993,7 +2001,7 @@ outros:['Transferência','Investimento','Reserva','Outros']};
 let tx=[],cats=JSON.parse(JSON.stringify(DEF)),tipo='despesa',bud={},editId=null,cards=[],buys=[],cEdit=null,bEdit=null,budEdit=null,budTmp='',st={},off={},tags=[],tg={},sal={},cred=[],emp=[],pay=[],cx=[],cad=[],cadi=[],cadp=[],cxEdit=null,cxSelId=null,cxEmo='💰',cxCor='#16A34A',jType='c',ioff={},iord={},dsp=[],dMode='normal',dT=null,incs=[],incAct='main',mainD=null;
 const $=id=>document.getElementById(id);
 function load(){try{sal={};cred=[];emp=[];const a=localStorage.getItem('cf-tx'),b=localStorage.getItem('cf-cats');if(a)tx=JSON.parse(a);if(b)cats=JSON.parse(b);const c=localStorage.getItem('cf-bud');if(c)bud=JSON.parse(c);const k=localStorage.getItem('cf-cards'),u=localStorage.getItem('cf-buys');if(k)cards=JSON.parse(k);if(u)buys=JSON.parse(u);const z=localStorage.getItem('cf-st');if(z)st=JSON.parse(z);const y=localStorage.getItem('cf-off');if(y)off=JSON.parse(y);const ta=localStorage.getItem('cf-tags'),tz=localStorage.getItem('cf-tg');if(ta)tags=JSON.parse(ta);if(tz)tg=JSON.parse(tz);const sz=localStorage.getItem('cf-sal');if(sz)sal=JSON.parse(sz);const cz=localStorage.getItem('cf-cred');if(cz)cred=JSON.parse(cz);const ez=localStorage.getItem('cf-emp');if(ez)emp=JSON.parse(ez);const pz=localStorage.getItem('cf-pay');if(pz)pay=JSON.parse(pz);const oz=localStorage.getItem('cf-ioff'),rz=localStorage.getItem('cf-iord');if(oz)ioff=JSON.parse(oz);if(rz)iord=JSON.parse(rz);const dq=localStorage.getItem('cf-dsp');if(dq)dsp=JSON.parse(dq);const cxq=localStorage.getItem('cf-cx');if(cxq)cx=JSON.parse(cxq);const cda=localStorage.getItem('cf-cad'),cdb=localStorage.getItem('cf-cadi'),cdc=localStorage.getItem('cf-cadp');if(cda)cad=JSON.parse(cda);if(cdb)cadi=JSON.parse(cdb);if(cdc)cadp=JSON.parse(cdc);mainD={sal,cred,emp};const iz=localStorage.getItem('cf-inc');incs=iz?JSON.parse(iz):[];incAct='main';const ia=localStorage.getItem('cf-incact'),ix=ia&&incs.find(z=>z.id===ia);if(ix){incAct=ia;sal=ix.sal;cred=ix.cred;emp=ix.emp}}catch(e){loadFail()}}
-function save(){try{incStore();localStorage.setItem('cf-tx',JSON.stringify(tx));localStorage.setItem('cf-cats',JSON.stringify(cats));localStorage.setItem('cf-bud',JSON.stringify(bud));localStorage.setItem('cf-cards',JSON.stringify(cards));localStorage.setItem('cf-buys',JSON.stringify(buys));localStorage.setItem('cf-st',JSON.stringify(st));localStorage.setItem('cf-off',JSON.stringify(off));localStorage.setItem('cf-tags',JSON.stringify(tags));localStorage.setItem('cf-tg',JSON.stringify(tg));localStorage.setItem('cf-sal',JSON.stringify(mainD.sal));localStorage.setItem('cf-cred',JSON.stringify(mainD.cred));localStorage.setItem('cf-emp',JSON.stringify(mainD.emp));localStorage.setItem('cf-inc',JSON.stringify(incs));localStorage.setItem('cf-pay',JSON.stringify(pay));localStorage.setItem('cf-ioff',JSON.stringify(ioff));localStorage.setItem('cf-iord',JSON.stringify(iord));localStorage.setItem('cf-dsp',JSON.stringify(dsp));localStorage.setItem('cf-cx',JSON.stringify(cx));localStorage.setItem('cf-cad',JSON.stringify(cad));localStorage.setItem('cf-cadi',JSON.stringify(cadi));localStorage.setItem('cf-cadp',JSON.stringify(cadp));localStorage.setItem('cf-mod',new Date().toISOString());lemDis=false;saveFail(false)}catch(e){saveFail(true)}}
+function save(){try{incStore();localStorage.setItem('cf-tx',JSON.stringify(tx));localStorage.setItem('cf-cats',JSON.stringify(cats));localStorage.setItem('cf-bud',JSON.stringify(bud));localStorage.setItem('cf-cards',JSON.stringify(cards));localStorage.setItem('cf-buys',JSON.stringify(buys));localStorage.setItem('cf-st',JSON.stringify(st));localStorage.setItem('cf-off',JSON.stringify(off));localStorage.setItem('cf-tags',JSON.stringify(tags));localStorage.setItem('cf-tg',JSON.stringify(tg));localStorage.setItem('cf-sal',JSON.stringify(mainD.sal));localStorage.setItem('cf-cred',JSON.stringify(mainD.cred));localStorage.setItem('cf-emp',JSON.stringify(mainD.emp));localStorage.setItem('cf-inc',JSON.stringify(incs));localStorage.setItem('cf-pay',JSON.stringify(pay));localStorage.setItem('cf-ioff',JSON.stringify(ioff));localStorage.setItem('cf-iord',JSON.stringify(iord));localStorage.setItem('cf-dsp',JSON.stringify(dsp));localStorage.setItem('cf-cx',JSON.stringify(cx));localStorage.setItem('cf-cad',JSON.stringify(cad));localStorage.setItem('cf-cadi',JSON.stringify(cadi));localStorage.setItem('cf-cadp',JSON.stringify(cadp));localStorage.setItem('cf-mod',new Date().toISOString());lemDis=false;saveFail(false);gsSched()}catch(e){saveFail(true)}}
 function status(t){$('stat').textContent=t}
 function saveTx(t){save()}
 function delTx(id){save()}
@@ -3841,6 +3849,76 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-rc]');if(c){const k=c.dataset.rc;if(k==='sa'){RSF='all';RSPOP='sa'}else{const t=k==='in'?'in':'ex';RSF=RSF===t?'all':t;RSPOP=RSF===t?k:''}renderResumo()}
 },true);
 window.RSOK=true;renderResumo();
+
+
+/* ===== Google: login + sincronização (pasta privada do app no Drive) ===== */
+var GS_ID='172594542026-put1val7irm9en1emlv4q80vigqnc7cq.apps.googleusercontent.com',GS_SC='https://www.googleapis.com/auth/drive.appdata openid email',GS_FILE='financas.json';
+var gsTok=null,gsExp=0,gsFid=null,gsT=null,gsBusy=false,gsMute=false,gsRem=null,gsLast=0;
+function gsLs(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+function gsMsg(t){const e=$('gsSt');if(e)e.textContent=t||''}
+function gsUi(){const on=!!gsLs('cf-gs');$('gsOff').hidden=on;$('gsOn').hidden=!on;if(on)$('gsWho').textContent='Conectado'+(gsLs('cf-gs-em')?' como '+gsLs('cf-gs-em'):'')}
+function gsLoadLib(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>(window.google&&google.accounts&&google.accounts.oauth2)?ok():no(new Error('lib'));s.onerror=()=>no(new Error('offline'));document.head.appendChild(s)})}
+function gsToken(interactive){return new Promise(async(ok,no)=>{
+  if(gsTok&&Date.now()<gsExp-60000)return ok(gsTok);
+  try{await gsLoadLib()}catch(e){return no(new Error('offline'))}
+  try{const c=google.accounts.oauth2.initTokenClient({client_id:GS_ID,scope:GS_SC,prompt:interactive?'':'none',hint:gsLs('cf-gs-em')||undefined,
+    callback:r=>{if(r.error)return no(new Error(r.error));gsTok=r.access_token;gsExp=Date.now()+(r.expires_in||3600)*1000;ok(gsTok)},
+    error_callback:e=>no(new Error((e&&e.type)||'erro'))});c.requestAccessToken()}catch(e){no(e)}})}
+async function gsApi(url,opt,interactive){
+  const t=await gsToken(!!interactive);opt=opt||{};
+  const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+t},opt.headers||{})}));
+  if(r.status===401){gsTok=null;throw new Error('auth')}
+  if(!r.ok)throw new Error('http'+r.status);return r}
+async function gsFind(){const r=await gsApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+encodeURIComponent("name='"+GS_FILE+"'")+'&fields=files(id,modifiedTime)');const j=await r.json();return(j.files&&j.files[0])||null}
+async function gsGet(id){return(await gsApi('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media')).text()}
+async function gsPush(){
+  const o=bkObj(),body=JSON.stringify(o),b='fa'+Math.random().toString(36).slice(2),meta=gsFid?{}:{name:GS_FILE,parents:['appDataFolder']};
+  const data='--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+b+'--';
+  const url='https://www.googleapis.com/upload/drive/v3/files'+(gsFid?'/'+gsFid:'')+'?uploadType=multipart&fields=id';
+  const r=await gsApi(url,{method:gsFid?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:data});
+  const j=await r.json();gsFid=j.id||gsFid;gsLs('cf-gsm',o.em);gsLs('cf-gsl',lastMod()||'')}
+function gsPull(r){
+  gsMute=true;
+  try{tx=r.T;cards=r.K;buys=r.B;cats=r.C;bud=r.U;st=r.S||{};off=r.O||{};tags=r.TA||[];tg=r.TG||{};sal=r.SA||{};cred=r.CR||[];emp=r.EM||[];mainD={sal,cred,emp};incs=r.INC||[];incAct='main';gsLs('cf-incact','main');pay=r.PY||[];ioff=r.IO||{};iord=r.IR||{};dsp=r.DS||[];cx=r.CX||[];cad=r.CAD||[];cadi=r.CADI||[];cadp=r.CADP||[];fillCats();render();save()}finally{gsMute=false}
+  gsLs('cf-gsm',r.em||'');gsLs('cf-gsl',lastMod()||'')}
+function gsEmpty(){return !(tx.length||cards.length||buys.length||dsp.length||cad.length||incs.length||cx.length||Object.keys(mainD.sal||{}).length||(mainD.cred||[]).length||(mainD.emp||[]).length)}
+function gsDone(t){gsLast=Date.now();gsMsg((t||'Tudo sincronizado')+' · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}
+function gsErr(e){const m=e&&e.message||'';gsMsg(m==='offline'?'Sem conexão com o Google. Tente de novo quando estiver online.':(m==='auth'||m==='interaction_required'||m==='popup_failed_to_open'||m==='popup_closed'||m==='access_denied'||m==='immediate_failed'||m==='login_required')?'Sessão do Google expirada. Toque em "Sincronizar agora" para reconectar.':'Não foi possível sincronizar ('+m+'). Seus dados continuam salvos neste aparelho.')}
+async function gsSync(interactive){
+  if(gsBusy)return;gsBusy=true;$('gsConf').hidden=true;
+  try{
+    if(interactive)await gsToken(true);else if(!(gsTok&&Date.now()<gsExp-60000))await gsToken(false);
+    gsMsg('Sincronizando…');
+    const f=await gsFind();gsFid=f?f.id:null;
+    const mod=lastMod()||'',gsl=gsLs('cf-gsl')||'',localCh=mod!==gsl;
+    if(!f){await gsPush();gsDone('Dados enviados para o Google Drive');return}
+    const r=bkParse(await gsGet(f.id));if(!r)throw new Error('arquivo inválido');
+    const remoteNew=(r.em||'')!==(gsLs('cf-gsm')||'');
+    if(!remoteNew&&!localCh){gsDone();return}
+    if(!remoteNew&&localCh){await gsPush();gsDone('Alterações enviadas');return}
+    if(remoteNew&&(!localCh||gsEmpty())){gsPull(r);gsDone('Dados atualizados a partir do Google Drive');return}
+    gsRem=r;const d=new Date(r.em);
+    $('gsCt').textContent='Há dados diferentes no Google Drive'+(r.em&&!isNaN(d)?' (salvos em '+d.toLocaleString('pt-BR')+')':'')+' e também neste aparelho ('+tx.length+' lançamentos aqui, '+r.T.length+' na nuvem). Qual versão você quer manter? A outra será substituída.';
+    $('gsConf').hidden=false;gsMsg('')
+  }catch(e){gsErr(e)}finally{gsBusy=false}
+}
+function gsSched(){if(gsMute||!gsLs('cf-gs'))return;clearTimeout(gsT);gsT=setTimeout(()=>gsSync(false),4000)}
+async function gsConnect(){
+  try{
+    gsMsg('Abrindo o login do Google…');await gsToken(true);
+    try{const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+gsTok}})).json();if(u&&u.email)gsLs('cf-gs-em',u.email)}catch(e){}
+    gsLs('cf-gs','1');gsUi();await gsSync(false)
+  }catch(e){gsErr(e)}
+}
+function gsOut(){
+  try{if(gsTok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(gsTok,()=>{})}catch(e){}
+  gsTok=null;gsFid=null;['cf-gs','cf-gs-em','cf-gsm','cf-gsl'].forEach(k=>gsLs(k,null));gsUi();$('gsConf').hidden=true;gsMsg('Você saiu. Os dados continuam neste aparelho e no seu Drive.')
+}
+$('gsIn').onclick=gsConnect;$('gsNow').onclick=()=>gsSync(true);$('gsOut').onclick=gsOut;
+$('gsCloud').onclick=async()=>{if(!gsRem)return;gsBusy=true;try{gsPull(gsRem);gsRem=null;$('gsConf').hidden=true;gsDone('Dados da nuvem restaurados')}catch(e){gsErr(e)}finally{gsBusy=false}};
+$('gsLocal').onclick=async()=>{gsBusy=true;try{await gsToken(true);const f=await gsFind();gsFid=f?f.id:null;await gsPush();gsRem=null;$('gsConf').hidden=true;gsDone('Dados deste aparelho enviados')}catch(e){gsErr(e)}finally{gsBusy=false}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gsLs('cf-gs')&&Date.now()-gsLast>120000&&gsTok&&Date.now()<gsExp-60000)gsSync(false)});
+gsUi();if(gsLs('cf-gs'))setTimeout(()=>gsSync(false),1500);
 
 </script>
 </body>
