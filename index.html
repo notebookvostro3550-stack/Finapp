@@ -1524,6 +1524,23 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
 #cp-lem{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;align-items:start}#cp-lem[hidden]{display:none!important}#cp-lem section{margin:0}#cp-lem section h2{margin-bottom:2px}
 .lmrow{padding:11px 0}
 .lmrow select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-align:left}
+#ied{position:fixed;inset:0;z-index:60;background:rgba(10,20,16,.55);display:flex;align-items:center;justify-content:center;padding:12px}#ied[hidden]{display:none}
+.iedc{width:min(460px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--sf);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 20px 60px #0006}
+.iedc h2{margin:0 0 10px;font-size:1.05rem}
+.iedst{position:relative;width:280px;max-width:100%;margin:0 auto}.iedst canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px;touch-action:none;cursor:grab;background:#fff}
+.iedmask{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:radial-gradient(circle closest-side at 50% 50%,transparent 99%,rgba(0,0,0,.55) 100%);box-shadow:inset 0 0 0 2px #fff6}
+.iedrw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:.85rem;color:var(--mut)}.iedrw input[type=range]{flex:1;width:auto}
+.iedh{margin:8px 0 0;font-size:.82rem;color:var(--mut);min-height:2.4em}
+.iedseg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.iedseg button{border:0;background:none;color:var(--mut);font:inherit;font-size:.82rem;font-weight:700;padding:6px 12px;cursor:pointer}.iedseg button[aria-pressed=true]{background:var(--ac);color:var(--acx)}
+.iedpv{position:relative;margin:10px auto 0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}.iedpv.phone{width:150px;aspect-ratio:9/19}.iedpv.desk{width:100%;aspect-ratio:16/10;border-radius:10px}
+.iedpb,.iedpo{position:absolute;inset:0}.iedpb{touch-action:none}.iedpo{background:var(--bg);pointer-events:none}
+.iedui{position:absolute;inset:0;padding:8%;display:flex;flex-direction:column;gap:6%;pointer-events:none}.iedpv.desk .iedui{padding:4% 6%}
+.iedhd{display:flex;align-items:center;gap:6px}.iedhd i{width:14px;height:14px;border-radius:50%;background:var(--sf)}.iedhd b{height:7px;width:40%;border-radius:4px;background:var(--sf)}
+.iedcd{border-radius:8px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(3px);flex:none}.c1{height:16%}.c2{height:10%}.c3{height:22%}.iedpv.desk .c1{height:20%}.iedpv.desk .c2{height:12%}.iedpv.desk .c3{height:28%}
+.iedbar{margin-top:auto;height:8%;border-radius:99px;background:color-mix(in srgb,var(--sf) 92%,transparent)}
+.iedfit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.iedfit button{border:1px solid var(--ln);background:none;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:7px 11px;border-radius:99px;cursor:pointer}.iedfit button[aria-checked=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.iedbt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.iedbt .go{width:auto;margin:0;padding:10px 18px}.iedbt .add-b{padding:10px 16px}
+#ied :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1973,7 +1990,7 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
     <input id="bgFile" type="file" accept="image/*">
     <div id="bgVisW"><label for="bgVis">Visibilidade da imagem: <b id="bgVisV"></b></label>
     <input id="bgVis" type="range" min="10" max="100" value="40"></div>
-    <button type="button" class="add-b" id="bgDel" style="padding:8px 14px;margin-top:8px">Remover imagem</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="add-b" id="bgEd" style="padding:8px 14px;margin-top:8px">Ajustar imagem</button><button type="button" class="add-b" id="bgDel" style="padding:8px 14px;margin-top:8px">Remover imagem</button></div>
     <p class="vazio" id="pmsg" role="status"></p>
   </section>
   </div>
@@ -2009,6 +2026,23 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
 </div>
 </div>
 </main>
+<div id="ied" hidden role="dialog" aria-modal="true" aria-labelledby="iedT"><div class="iedc">
+  <h2 id="iedT"></h2>
+  <div id="iedAv" hidden>
+    <div class="iedst"><canvas id="iedCv" width="280" height="280" tabindex="0" aria-label="Área da foto. Arraste ou use as setas para posicionar, mais e menos para o zoom"></canvas><div class="iedmask" aria-hidden="true"></div></div>
+    <div class="iedrw"><span>Zoom</span><input id="iedZ" type="range" min="100" max="400" value="100" aria-label="Zoom"></div>
+    <p class="iedh">Arraste a imagem para posicionar. A parte dentro do círculo vira o seu avatar.</p>
+  </div>
+  <div id="iedBg" hidden>
+    <div class="iedrw"><span>Ver como fica no</span><div class="iedseg" id="iedDev" role="group" aria-label="Pré-visualizar em"><button type="button" data-d="phone" aria-pressed="true">Celular</button><button type="button" data-d="desk" aria-pressed="false">Computador</button></div></div>
+    <div class="iedpv phone" id="iedPv"><div class="iedpb" id="iedPb" aria-label="Pré-visualização do plano de fundo"></div><div class="iedpo" id="iedPo"></div>
+      <div class="iedui" aria-hidden="true"><div class="iedhd"><i></i><b></b></div><div class="iedcd c1"></div><div class="iedcd c2"></div><div class="iedcd c3"></div><div class="iedbar"></div></div></div>
+    <div class="iedfit" id="iedFit" role="radiogroup" aria-label="Ajuste da imagem"></div>
+    <div class="iedrw"><span>Visibilidade da imagem <b id="iedVv"></b></span><input id="iedV" type="range" min="10" max="100" value="40" aria-label="Visibilidade da imagem"></div>
+    <p class="iedh" id="iedHint"></p>
+  </div>
+  <div class="iedbt"><button type="button" class="add-b" id="iedCancel">Cancelar</button><button type="button" class="go" id="iedOk">Salvar</button></div>
+</div></div>
 
 <script>
 const BRL=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -2576,9 +2610,9 @@ function apply(){
   r.removeAttribute('data-pal');if(ap.th==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',ap.th);
   const wpOk=!ap.bg&&ap.wp&&typeof WPS!=='undefined'&&WPS[ap.wp];
   r.classList.toggle('hasbg',!!ap.bg||!!wpOk);
-  $('bgl').style.background=ap.bg?'url("'+ap.bg+'") center/cover no-repeat':(wpOk?WPS[ap.wp][1]:'');
+  $('bgl').style.background=ap.bg?bgCss(ap.bg,bfGet()):(wpOk?WPS[ap.wp][1]:'');
   $('bgo').style.opacity=wpOk?'0':String(1-ap.vis/100);
-  if($('bgVisW'))$('bgVisW').hidden=!ap.bg;if($('bgDel'))$('bgDel').hidden=!ap.bg;if(typeof WPS!=='undefined'&&$('wpg'))wpRender();
+  if($('bgVisW'))$('bgVisW').hidden=!ap.bg;if($('bgDel'))$('bgDel').hidden=!ap.bg;if($('bgEd'))$('bgEd').hidden=!ap.bg;if(typeof WPS!=='undefined'&&$('wpg'))wpRender();
   $('bgVis').value=ap.vis;$('bgVisV').textContent=ap.vis+'%';
   ['avBtn','avBig'].forEach(i=>{const e=$(i);e.style.backgroundImage=ap.av?'url("'+ap.av+'")':'';e.textContent=ap.av?'':'👤'});
   $('hNome').textContent=ap.nome;if(document.activeElement!==$('pNome'))$('pNome').value=ap.nome;
@@ -3712,8 +3746,6 @@ $('ctList').addEventListener('keydown',e=>{if(e.target.id==='ctI'){if(e.key==='E
 $('ctList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.ed!==undefined){ctE=+d.ed;ctTmp=cats[ctT][ctE];renderCt();const i=$('ctI');if(i){i.focus();i.select()}}else if(d.ok!==undefined)ctSave();else if(d.no!==undefined){ctE=-1;renderCt()}else if(d.rm!==undefined)ctDel(+d.rm)});
 $('flux').addEventListener('click',e=>{const b=e.target.closest('.stc');if(!b)return;$('fs').value=$('fs').value===b.dataset.st?'':b.dataset.st;render()});
 $('avBtn').onclick=()=>openCfg('perfil');
-$('avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}try{if(apSet('av',avData(im),'cf-avatar')){$('pmsg').textContent='Foto atualizada.';apply()}}catch(er){$('pmsg').textContent='Não foi possível processar essa imagem.'}})};
-$('bgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}try{if(apSet('bg',bgData(im),'cf-bgimg')){apSet('wp','','cf-wp');$('pmsg').textContent='Plano de fundo atualizado.';apply()}}catch(er){$('pmsg').textContent='Não foi possível processar essa imagem.'}})};
 $('avDel').onclick=()=>{apSet('av','','cf-avatar');$('pmsg').textContent='Foto removida.';apply()};
 $('bgDel').onclick=()=>{apSet('bg','','cf-bgimg');$('pmsg').textContent='Imagem de fundo removida.';apply()};
 $('bgVis').oninput=e=>{apSet('vis',+e.target.value,'cf-bgvis');apply()};
@@ -4010,6 +4042,74 @@ $('lmN').addEventListener('change',async()=>{if($('lmN').checked&&typeof Notific
 ['lmOn','lmD','lmLate','lmH'].forEach(i=>$(i).addEventListener('change',lemSave));
 lemUi();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')renderVenc()});
+
+
+/* ===== Editor de imagem: avatar (recorte) e plano de fundo (ajuste estilo Windows) ===== */
+var IED={mode:'',im:null,src:'',isNew:false,z:100,ox:0,oy:0,m:'fill',x:50,y:50,dev:'phone',vis:40,prev:null,drag:null};
+var IED_FIT=[['fill','Preencher','A imagem cobre toda a tela. Arraste para escolher a parte que aparece.'],['fit','Ajustar','A imagem inteira aparece, com faixas do fundo do app nas sobras.'],['stretch','Esticar','A imagem é esticada até as bordas e pode ficar deformada.'],['tile','Lado a lado','A imagem se repete como azulejo.'],['center','Centralizar','A imagem aparece no tamanho original, no meio da tela.']];
+function bfGet(){let o=null;try{o=JSON.parse(localStorage.getItem('cf-bgfit')||'null')}catch(e){}const ok=o&&['fill','fit','stretch','tile','center'].indexOf(o.m)>=0;return{m:ok?o.m:'fill',x:ok&&isFinite(o.x)?Math.max(0,Math.min(100,+o.x)):50,y:ok&&isFinite(o.y)?Math.max(0,Math.min(100,+o.y)):50}}
+function bgCss(src,f){f=f||{m:'fill',x:50,y:50};const u='url("'+src+'")';
+  if(f.m==='fit')return u+' center/contain no-repeat var(--bg)';
+  if(f.m==='stretch')return u+' center/100% 100% no-repeat';
+  if(f.m==='tile')return u+' 0 0/260px auto repeat';
+  if(f.m==='center')return u+' center/auto no-repeat var(--bg)';
+  return u+' '+f.x+'% '+f.y+'%/cover no-repeat'}
+function iedClose(){$('ied').hidden=true;IED.im=null;IED.drag=null;if(IED.prev&&IED.prev.focus)try{IED.prev.focus()}catch(e){}}
+function iedOpen(mode,im,isNew){
+  IED.mode=mode;IED.im=im;IED.isNew=!!isNew;IED.prev=document.activeElement;
+  $('iedAv').hidden=mode!=='av';$('iedBg').hidden=mode!=='bg';
+  $('iedT').textContent=mode==='av'?'Ajustar foto do perfil':'Ajustar plano de fundo';
+  if(mode==='av'){IED.z=100;IED.ox=0;IED.oy=0;$('iedZ').value=100;iedDrawAv()}
+  else{const f=bfGet();IED.m=isNew?'fill':f.m;IED.x=isNew?50:f.x;IED.y=isNew?50:f.y;IED.vis=ap.vis;$('iedV').value=ap.vis;IED.dev=IED.dev||'phone';iedBgUi()}
+  $('ied').hidden=false;(mode==='av'?$('iedCv'):$('iedFit').querySelector('[aria-checked=true]')).focus()}
+/* --- avatar --- */
+function iedGeom(S){const im=IED.im,b=Math.max(S/im.width,S/im.height),sc=b*IED.z/100,dw=im.width*sc,dh=im.height*sc,mx=(dw-S)/2,my=(dh-S)/2;IED.ox=Math.max(-mx,Math.min(mx,IED.ox));IED.oy=Math.max(-my,Math.min(my,IED.oy));return{dw,dh,dx:(S-dw)/2+IED.ox,dy:(S-dh)/2+IED.oy}}
+function iedDrawAv(){const c=$('iedCv'),x=c.getContext('2d'),S=c.width,g=iedGeom(S);x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(IED.im,g.dx,g.dy,g.dw,g.dh)}
+function iedAvOut(){const o=document.createElement('canvas');o.width=o.height=256;const x=o.getContext('2d'),g=iedGeom(280),k=256/280;x.fillStyle='#fff';x.fillRect(0,0,256,256);x.drawImage(IED.im,g.dx*k,g.dy*k,g.dw*k,g.dh*k);return o.toDataURL('image/jpeg',.85)}
+/* --- plano de fundo --- */
+function iedBgUi(){
+  $('iedFit').innerHTML=IED_FIT.map(f=>'<button type="button" role="radio" data-m="'+f[0]+'" aria-checked="'+(f[0]===IED.m)+'" tabindex="'+(f[0]===IED.m?0:-1)+'">'+f[1]+'</button>').join('');
+  $('iedDev').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===IED.dev));
+  $('iedPv').className='iedpv '+IED.dev;
+  const src=IED.isNew?IED.im.src:ap.bg;
+  $('iedPb').style.background=bgCss(src,{m:IED.m,x:IED.x,y:IED.y});
+  $('iedPo').style.opacity=String(1-IED.vis/100);$('iedVv').textContent=IED.vis+'%';
+  $('iedHint').textContent=IED_FIT.find(f=>f[0]===IED.m)[2];
+  $('iedPb').style.cursor=IED.m==='fill'?'grab':'default'}
+function iedPbDrag(e,t){
+  if(IED.m!=='fill')return;const b=$('iedPb'),r=b.getBoundingClientRect(),ia=IED.im.width/IED.im.height,ba=r.width/r.height;
+  if(t==='down'){IED.drag={px:e.clientX,py:e.clientY,x:IED.x,y:IED.y};b.setPointerCapture(e.pointerId);b.style.cursor='grabbing'}
+  else if(t==='move'&&IED.drag){const d=IED.drag;let ox=ia>ba?r.height*ia-r.width:0,oy=ia>ba?0:r.width/ia-r.height;
+    if(ox>0)IED.x=Math.max(0,Math.min(100,d.x-(e.clientX-d.px)/ox*100));if(oy>0)IED.y=Math.max(0,Math.min(100,d.y-(e.clientY-d.py)/oy*100));iedBgUi()}
+  else if(t==='up'){IED.drag=null;b.style.cursor='grab'}}
+$('iedPb').addEventListener('pointerdown',e=>iedPbDrag(e,'down'));$('iedPb').addEventListener('pointermove',e=>iedPbDrag(e,'move'));$('iedPb').addEventListener('pointerup',e=>iedPbDrag(e,'up'));$('iedPb').addEventListener('pointercancel',e=>iedPbDrag(e,'up'));
+$('iedFit').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;IED.m=b.dataset.m;iedBgUi();$('iedFit').querySelector('[aria-checked=true]').focus()});
+$('iedFit').addEventListener('keydown',e=>{const k=e.key;if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(k))return;e.preventDefault();const i=IED_FIT.findIndex(f=>f[0]===IED.m),n=IED_FIT.length,j=(i+(k==='ArrowRight'||k==='ArrowDown'?1:n-1))%n;IED.m=IED_FIT[j][0];iedBgUi();$('iedFit').querySelector('[aria-checked=true]').focus()});
+$('iedDev').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;IED.dev=b.dataset.d;iedBgUi()});
+$('iedV').oninput=e=>{IED.vis=+e.target.value;iedBgUi()};
+/* --- avatar: arrastar, zoom, teclado --- */
+(function(){const c=$('iedCv');let d=null;
+  c.addEventListener('pointerdown',e=>{d={px:e.clientX,py:e.clientY,ox:IED.ox,oy:IED.oy};c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
+  c.addEventListener('pointermove',e=>{if(!d)return;const k=c.width/c.getBoundingClientRect().width;IED.ox=d.ox+(e.clientX-d.px)*k;IED.oy=d.oy+(e.clientY-d.py)*k;iedDrawAv()});
+  const up=()=>{d=null;c.style.cursor='grab'};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('wheel',e=>{e.preventDefault();IED.z=Math.max(100,Math.min(400,IED.z+(e.deltaY<0?10:-10)));$('iedZ').value=IED.z;iedDrawAv()},{passive:false});
+  c.addEventListener('keydown',e=>{const s=8,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){e.preventDefault();IED.ox+=m[0];IED.oy+=m[1];iedDrawAv()}else if(e.key==='+'||e.key==='='){IED.z=Math.min(400,IED.z+10);$('iedZ').value=IED.z;iedDrawAv()}else if(e.key==='-'){IED.z=Math.max(100,IED.z-10);$('iedZ').value=IED.z;iedDrawAv()}});
+  $('iedZ').oninput=e=>{IED.z=+e.target.value;iedDrawAv()}})();
+$('iedCancel').onclick=iedClose;
+$('ied').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();iedClose()}else if(e.key==='Tab'){const f=[...$('ied').querySelectorAll('button,input,canvas[tabindex]')].filter(x=>!x.closest('[hidden]')&&!x.disabled&&x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$('ied').addEventListener('click',e=>{if(e.target===$('ied'))iedClose()});
+$('iedOk').onclick=()=>{
+  try{
+    if(IED.mode==='av'){if(apSet('av',iedAvOut(),'cf-avatar')){$('pmsg').textContent='Foto atualizada.';apply()}}
+    else{
+      if(IED.isNew){if(!apSet('bg',bgData(IED.im),'cf-bgimg'))return;apSet('wp','','cf-wp')}
+      try{localStorage.setItem('cf-bgfit',JSON.stringify({m:IED.m,x:Math.round(IED.x),y:Math.round(IED.y)}))}catch(e){}
+      apSet('vis',IED.vis,'cf-bgvis');$('pmsg').textContent='Plano de fundo atualizado.';apply()}
+  }catch(er){$('pmsg').textContent='Não foi possível processar essa imagem.'}
+  iedClose()};
+$('avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('av',im,true)})};
+$('bgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('bg',im,true)})};
+$('bgEd').onclick=()=>{if(!ap.bg)return;const im=new Image();im.onload=()=>iedOpen('bg',im,false);im.src=ap.bg};
 
 </script>
 </body>
