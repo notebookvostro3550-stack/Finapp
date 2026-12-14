@@ -1515,8 +1515,14 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
 #lista li.fx.fx-dsp{border-color:color-mix(in srgb,var(--c) 70%,var(--ln));box-shadow:0 1px 0 color-mix(in srgb,var(--c) 28%,transparent);background:radial-gradient(120% 160% at 100% 50%,color-mix(in srgb,var(--c) 34%,transparent),transparent 62%),linear-gradient(120deg,color-mix(in srgb,var(--c) 22%,var(--sf)),color-mix(in srgb,var(--c) 11%,var(--sf)))}
 #lista li.fx.fx-par{border-color:color-mix(in srgb,var(--c) 75%,var(--ln));box-shadow:0 1px 0 color-mix(in srgb,var(--c) 28%,transparent);background:radial-gradient(120% 160% at 100% 50%,color-mix(in srgb,var(--c) 40%,transparent),transparent 62%),linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,var(--sf)),color-mix(in srgb,var(--c) 14%,var(--sf)))}
 #lista li.fx.off{background:transparent!important;box-shadow:none}
-.lmrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.lmrow:last-of-type{border-bottom:0}
-.lmck{display:flex;gap:12px;align-items:flex-start;justify-content:flex-start;cursor:pointer;flex:1;min-width:0;margin:0;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;font-size:.95rem;color:var(--ink)}.lmck input{flex:none;width:auto;height:auto;margin:3px 0 0}.lmck span{display:block;flex:1;min-width:0;text-align:left}.lmck b{display:block;font-weight:700;color:var(--ink)}.lmck small{display:block;color:var(--mut);font-weight:400;font-size:.8rem;line-height:1.35}.lmrow>span{flex:none}.lmrow select{width:auto;min-width:120px}
+.lmrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--ln)}.lmrow:last-of-type{border-bottom:0}
+.lmck{display:flex;gap:14px;align-items:center;justify-content:space-between;cursor:pointer;flex:1;min-width:0;margin:0;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;font-size:.95rem;color:var(--ink)}.lmck span{display:block;flex:1;min-width:0;text-align:left}.lmck b{display:block;font-weight:700;color:var(--ink)}.lmck small{display:block;color:var(--mut);font-weight:400;font-size:.8rem;line-height:1.3}
+input.lmsw{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:26px;min-height:0;padding:0;margin:0;border:0;border-radius:99px;background:var(--ln);position:relative;cursor:pointer;transition:background .2s}
+input.lmsw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .2s}
+input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:translateX(18px)}input.lmsw:disabled{opacity:.45;cursor:default}input.lmsw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.lmrow>span{flex:none}.lmrow select{width:auto;min-width:0;padding:7px 28px 7px 10px}
+#cp-lem{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;align-items:start}#cp-lem[hidden]{display:none!important}#cp-lem section{margin:0}#cp-lem section h2{margin-bottom:2px}
+.lmrow{padding:11px 0}
 .lmrow select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-align:left}
 </style>
 </head>
@@ -1988,16 +1994,16 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
   <div class="cfpan stack" id="cp-lem" role="tabpanel" aria-labelledby="ct-lem" hidden>
   <section>
     <h2>Lembretes de vencimento</h2>
-    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmOn"> <span><b>Avisar sobre vencimentos</b><small>Faixa no topo do app com contas, faturas e parcelas pendentes</small></span></label></div>
+    <div class="lmrow"><label class="lmck"><span><b>Avisar sobre vencimentos</b><small>Faixa no topo com contas e faturas pendentes</small></span><input type="checkbox" class="lmsw" id="lmOn"></label></div>
     <div class="lmrow"><span>Avisar com antecedência de</span><select id="lmD" aria-label="Antecedência do aviso"><option value="0">No dia</option><option value="1">1 dia</option><option value="3">3 dias</option><option value="7">7 dias</option></select></div>
-    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmLate"> <span><b>Incluir contas atrasadas</b><small>Vencidas nos últimos 30 dias e ainda não pagas</small></span></label></div>
+    <div class="lmrow"><label class="lmck"><span><b>Incluir contas atrasadas</b><small>Vencidas nos últimos 30 dias</small></span><input type="checkbox" class="lmsw" id="lmLate"></label></div>
   </section>
   <section>
     <h2>Notificação do aparelho</h2>
-    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmN"> <span><b>Receber notificação</b><small>Uma por dia, na primeira vez que o app for aberto depois do horário escolhido</small></span></label></div>
+    <div class="lmrow"><label class="lmck"><span><b>Receber notificação</b><small>Uma por dia, ao abrir o app depois do horário</small></span><input type="checkbox" class="lmsw" id="lmN"></label></div>
     <div class="lmrow"><span>Horário</span><select id="lmH" aria-label="Horário da notificação"><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="12">12:00</option><option value="18">18:00</option></select></div>
     <p class="vazio" id="lmSt" role="status" style="margin:8px 0 0"></p>
-    <p class="vazio" style="margin:8px 0 0">O app avisa quando está aberto ou foi aberto há pouco. Com ele totalmente fechado o aparelho não recebe notificações.</p>
+    <p class="vazio" style="margin:10px 0 0;font-size:.8rem">Com o app totalmente fechado o aparelho não recebe notificações.</p>
   </section>
   </div>
 </div>
