@@ -1515,6 +1515,9 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
 #lista li.fx.fx-dsp{border-color:color-mix(in srgb,var(--c) 70%,var(--ln));box-shadow:0 1px 0 color-mix(in srgb,var(--c) 28%,transparent);background:radial-gradient(120% 160% at 100% 50%,color-mix(in srgb,var(--c) 34%,transparent),transparent 62%),linear-gradient(120deg,color-mix(in srgb,var(--c) 22%,var(--sf)),color-mix(in srgb,var(--c) 11%,var(--sf)))}
 #lista li.fx.fx-par{border-color:color-mix(in srgb,var(--c) 75%,var(--ln));box-shadow:0 1px 0 color-mix(in srgb,var(--c) 28%,transparent);background:radial-gradient(120% 160% at 100% 50%,color-mix(in srgb,var(--c) 40%,transparent),transparent 62%),linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,var(--sf)),color-mix(in srgb,var(--c) 14%,var(--sf)))}
 #lista li.fx.off{background:transparent!important;box-shadow:none}
+.lmrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.lmrow:last-of-type{border-bottom:0}
+.lmck{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}.lmck b{display:block}.lmck small{display:block;color:var(--mut);font-weight:400}
+.lmrow select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1844,7 +1847,7 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
 <div id="v-perfil" hidden>
 <div class="cfgw">
   <h2 class="cfgh">Configurações</h2>
-  <div class="cftabs" role="tablist" id="cfgTabs" aria-label="Seções de configurações"><span class="cind" id="cInd"></span><button type="button" role="tab" id="ct-backup" aria-controls="cp-backup" aria-selected="true" tabindex="0" data-k="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Backup<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-perfil" aria-controls="cp-perfil" aria-selected="false" tabindex="-1" data-k="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-temas" aria-controls="cp-temas" aria-selected="false" tabindex="-1" data-k="temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 9 9 0 0 0-8-11z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>Temas<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-cat" aria-controls="cp-cat" aria-selected="false" tabindex="-1" data-k="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 3h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1"/></svg>Categorias<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-tag" aria-controls="cp-tag" aria-selected="false" tabindex="-1" data-k="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1"/></svg>Etiquetas<kbd>Tab</kbd></button></div>
+  <div class="cftabs" role="tablist" id="cfgTabs" aria-label="Seções de configurações"><span class="cind" id="cInd"></span><button type="button" role="tab" id="ct-backup" aria-controls="cp-backup" aria-selected="true" tabindex="0" data-k="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Backup<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-perfil" aria-controls="cp-perfil" aria-selected="false" tabindex="-1" data-k="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-temas" aria-controls="cp-temas" aria-selected="false" tabindex="-1" data-k="temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 9 9 0 0 0-8-11z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>Temas<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-cat" aria-controls="cp-cat" aria-selected="false" tabindex="-1" data-k="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 3h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1"/></svg>Categorias<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-tag" aria-controls="cp-tag" aria-selected="false" tabindex="-1" data-k="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1"/></svg>Etiquetas<kbd>Tab</kbd></button><button type="button" role="tab" id="ct-lem" aria-controls="cp-lem" aria-selected="false" tabindex="-1" data-k="lem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>Lembretes<kbd>Tab</kbd></button></div>
   <div class="cfpan" id="cp-backup" role="tabpanel" aria-labelledby="ct-backup">
 <div id="v-dados">
 <div class="stack">
@@ -1980,6 +1983,21 @@ tr.eedit input{width:100%;min-width:0;padding:6px 8px;font-size:.88rem}tr.eedit 
   <section>
     <h2 data-i="🏷️">Etiquetas</h2>
     <div id="tgList"></div>
+  </section>
+  </div>
+  <div class="cfpan stack" id="cp-lem" role="tabpanel" aria-labelledby="ct-lem" hidden>
+  <section>
+    <h2>Lembretes de vencimento</h2>
+    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmOn"> <span><b>Avisar sobre vencimentos</b><small>Faixa no topo do app com contas, faturas e parcelas pendentes</small></span></label></div>
+    <div class="lmrow"><span>Avisar com antecedência de</span><select id="lmD" aria-label="Antecedência do aviso"><option value="0">No dia</option><option value="1">1 dia</option><option value="3">3 dias</option><option value="7">7 dias</option></select></div>
+    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmLate"> <span><b>Incluir contas atrasadas</b><small>Vencidas nos últimos 30 dias e ainda não pagas</small></span></label></div>
+  </section>
+  <section>
+    <h2>Notificação do aparelho</h2>
+    <div class="lmrow"><label class="lmck"><input type="checkbox" id="lmN"> <span><b>Receber notificação</b><small>Uma por dia, na primeira vez que o app for aberto depois do horário escolhido</small></span></label></div>
+    <div class="lmrow"><span>Horário</span><select id="lmH" aria-label="Horário da notificação"><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="12">12:00</option><option value="18">18:00</option></select></div>
+    <p class="vazio" id="lmSt" role="status" style="margin:8px 0 0"></p>
+    <p class="vazio" style="margin:8px 0 0">O app avisa quando está aberto ou foi aberto há pouco. Com ele totalmente fechado o aparelho não recebe notificações.</p>
   </section>
   </div>
 </div>
@@ -2675,16 +2693,17 @@ let vencFirst=null;
 function fpTag(x){const l=x.kind==='fatura'?x.fpl:FPM[x.fp];return l?' · '+esc(l):''}
 
 function renderVenc(){
-  const t0=nowS(0),t1=nowS(1),cur=t0.slice(0,7),lim=nowS(-30),seen=new Set(),it=[];
+  const L=lemGet(),t0=nowS(0),t1=nowS(L.d),cur=t0.slice(0,7),lim=nowS(-30),seen=new Set(),it=[];
   [-2,-1,0,1].forEach(k=>fluxItems(addM(cur+'-01',k).slice(0,7)).forEach(x=>{if(seen.has(x.k))return;seen.add(x.k);if((x.kind==='despesa'||x.kind==='fatura')&&!off[x.k]&&stOf(x.k)!=='pago'&&!(x.pg>0&&x.rest<=0.005))it.push(x)}));
-  const late=it.filter(x=>x.data<t0&&x.data>=lim),soon=it.filter(x=>x.data>=t0&&x.data<=t1),sum=a=>a.reduce((s,x)=>s+(x.rest!==undefined?x.rest:x.valor),0),parts=[],bn=$('venc');
+  const late=L.late?it.filter(x=>x.data<t0&&x.data>=lim):[],soon=it.filter(x=>x.data>=t0&&x.data<=t1),sum=a=>a.reduce((s,x)=>s+(x.rest!==undefined?x.rest:x.valor),0),parts=[],bn=$('venc');
   let dis=false;try{dis=localStorage.getItem('cf-venc')===t0}catch(e){}
   if(late.length)parts.push('⚠️ '+late.length+(late.length===1?' conta atrasada':' contas atrasadas')+' ('+BRL(sum(late))+')');
-  if(soon.length)parts.push('⏰ '+soon.length+(soon.length===1?' conta vence':' contas vencem')+' hoje ou amanhã ('+BRL(sum(soon))+')');
+  if(soon.length)parts.push('⏰ '+soon.length+(soon.length===1?' conta vence':' contas vencem')+lemWhen(L.d)+' ('+BRL(sum(soon))+')');
   vencFirst=(late.concat(soon).sort((a,z)=>a.data.localeCompare(z.data))[0]||{}).data||null;
   bn.className='bnr '+(late.length?'bad':'warn');
-  bn.innerHTML=parts.length&&!dis?'<span>'+parts.join(' · ')+'</span><button type="button" data-go="1">Ver no fluxo</button><button type="button" data-x="1">Ocultar por hoje</button>':'';
+  bn.innerHTML=parts.length&&!dis&&L.on?'<span>'+parts.join(' · ')+'</span><button type="button" data-go="1">Ver no fluxo</button><button type="button" data-x="1">Ocultar por hoje</button>':'';
   bn.hidden=!bn.innerHTML;
+  lemNotify(parts)
 }
 function fin(msg,dt){
   ['valor','desc','obs'].forEach(i=>{$(i).value=''});$('pago').checked=false;$('cnt').checked=true;$('repOn').checked=false;$('parc').value=1;$('parcAt').value=1;$('repAt').value=1;lqReset();formUi();
@@ -3276,7 +3295,7 @@ try{new MutationObserver(fabCtx).observe($('v-cartoes'),{attributes:true,attribu
 $('fclose').onclick=closeForm;$('ovl').onclick=closeForm;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeDlg();tgClose();mpClose();ccClose()}});
 try{let th=localStorage.getItem('cf-th');const pl=localStorage.getItem('cf-pal');if(pl){if(!th&&pl!=='padrao')th=['floresta','grafite','roxo'].includes(pl)?'dark':'light';localStorage.removeItem('cf-pal');if(th)localStorage.setItem('cf-th',th)}if(th==='dark'||th==='light'||th==='gray')document.documentElement.dataset.theme=th}catch(e){}
-const CFG_K=['backup','perfil','temas','cat','tag'];let cfgCur=0;
+const CFG_K=['backup','perfil','temas','cat','tag','lem'];let cfgCur=0;
 function cfgInd(){const b=$('cfgTabs').querySelector('[aria-selected="true"]'),d=$('cInd');if(!b||!b.offsetWidth)return;d.style.left=b.offsetLeft+'px';d.style.width=b.offsetWidth+'px'}
 function cfgTab(i,f){cfgCur=i;const bs=[...$('cfgTabs').querySelectorAll('[role=tab]')];bs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;$('cp-'+CFG_K[j]).hidden=j!==i});$('v-dados').hidden=i!==0;if(f)bs[i].focus();cfgInd()}
 function openCfg(k){const i=Math.max(0,CFG_K.indexOf(k||'backup')),was=$('v-perfil').hidden;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed','false'));$('cfgBtn').setAttribute('aria-pressed','true');['painel','cartoes','dados','perfil','salario','despesas','investir'].forEach(v=>{$('v-'+v).hidden=v!=='perfil'});cfgTab(i);const el=$('v-perfil');if(was){el.classList.remove('vs-l','vs-r');void el.offsetWidth;el.classList.add('vs-r');el.addEventListener('animationend',()=>el.classList.remove('vs-l','vs-r'),{once:true})}cfgInd();window.scrollTo({top:0,behavior:'smooth'});try{$('cfgTabs').children[i+1].focus({preventScroll:true})}catch(e){}}
@@ -3950,6 +3969,29 @@ window.addEventListener('appinstalled',()=>{pwEv=null;pwUi()});
 $('pwBtn').onclick=async()=>{if(!pwEv)return;try{pwEv.prompt();await pwEv.userChoice}catch(e){}pwEv=null;pwUi()};
 pwUi();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+
+/* ===== Lembretes de vencimento (configuração) ===== */
+function lemGet(){let o={};try{o=JSON.parse(localStorage.getItem('cf-lem')||'{}')||{}}catch(e){}return{on:o.on!==false,d:[0,1,3,7].includes(o.d)?o.d:1,late:o.late!==false,n:!!o.n,h:[7,8,9,12,18].includes(o.h)?o.h:9}}
+function lemSet(o){try{localStorage.setItem('cf-lem',JSON.stringify(o))}catch(e){}}
+function lemWhen(d){return d===0?' hoje':d===1?' hoje ou amanhã':' nos próximos '+d+' dias'}
+function lemNotify(parts){
+  const L=lemGet();if(!L.on||!L.n||!parts.length)return;
+  if(typeof Notification==='undefined'||Notification.permission!=='granted')return;
+  const now=new Date();if(now.getHours()<L.h)return;
+  const day=nowS(0);let seen=null;try{seen=localStorage.getItem('cf-lem-nt')}catch(e){}if(seen===day)return;
+  try{localStorage.setItem('cf-lem-nt',day)}catch(e){}
+  const body=parts.join(' · ').replace(/[⚠️⏰]/g,'').replace(/\s+/g,' ').trim(),opt={body,icon:'icon-192.png',badge:'icon-192.png',tag:'venc'};
+  try{if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Finapp · Vencimentos',opt));else new Notification('Finapp · Vencimentos',opt)}catch(e){}
+}
+function lemUi(){const L=lemGet();$('lmOn').checked=L.on;$('lmD').value=String(L.d);$('lmLate').checked=L.late;$('lmN').checked=L.n;$('lmH').value=String(L.h);
+  ['lmD','lmLate','lmN','lmH'].forEach(i=>$(i).disabled=!L.on);$('lmH').disabled=!L.on||!L.n;
+  let t='';if(L.n){if(typeof Notification==='undefined')t='Este navegador não oferece notificações.';else if(Notification.permission==='denied')t='As notificações estão bloqueadas neste navegador. Libere nas configurações do site para receber.';else if(Notification.permission==='default')t='Falta permitir as notificações no navegador.'}$('lmSt').textContent=t}
+function lemSave(){const o={on:$('lmOn').checked,d:+$('lmD').value,late:$('lmLate').checked,n:$('lmN').checked,h:+$('lmH').value};lemSet(o);try{localStorage.removeItem('cf-venc');localStorage.removeItem('cf-lem-nt')}catch(e){}lemUi();renderVenc()}
+$('lmN').addEventListener('change',async()=>{if($('lmN').checked&&typeof Notification!=='undefined'&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}lemSave()});
+['lmOn','lmD','lmLate','lmH'].forEach(i=>$(i).addEventListener('change',lemSave));
+lemUi();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')renderVenc()});
 
 </script>
 </body>
