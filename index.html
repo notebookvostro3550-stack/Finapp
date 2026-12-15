@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle financeiro doméstico</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f6b4f">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json" id="mfLink">
+<meta name="theme-color" content="#1f6b4f" id="thMeta">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/atual-192.png" id="icLink">
+<link rel="apple-touch-icon" href="icons/atual-apple-180.png" id="atLink">
+<script>try{var _k=localStorage.getItem("cf-icon"),_t={atual:"#1f6b4f",roxo:"#5b4bd6",neon:"#12201b",moeda1:"#5b4bd6",moeda2:"#5b4bd6"};if(_k&&_t[_k]){document.getElementById("mfLink").href="manifest-"+_k+".json";document.getElementById("icLink").href="icons/"+_k+"-192.png";document.getElementById("atLink").href="icons/"+_k+"-apple-180.png";document.getElementById("thMeta").content=_t[_k]}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finapp">
@@ -1541,6 +1542,11 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
 .iedfit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.iedfit button{border:1px solid var(--ln);background:none;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:7px 11px;border-radius:99px;cursor:pointer}.iedfit button[aria-checked=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .iedbt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.iedbt .go{width:auto;margin:0;padding:10px 18px}.iedbt .add-b{padding:10px 16px}
 #ied :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.logo{border:0;padding:0;cursor:pointer;overflow:hidden;background:none;box-shadow:0 2px 8px #0003}button.logo svg{width:100%!important;height:100%!important;display:block}button.logo:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#icd{position:fixed;inset:0;z-index:60;background:rgba(10,20,16,.55);display:flex;align-items:center;justify-content:center;padding:12px}#icd[hidden]{display:none}
+.icdc{width:min(440px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--sf);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 20px 60px #0006}.icdc h2{margin:0 0 12px;font-size:1.05rem}
+.icdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.icdg button{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--ln);background:none;color:var(--ink);font:inherit;font-size:.78rem;font-weight:600;padding:10px 6px;border-radius:14px;cursor:pointer;text-align:center}.icdg button[aria-checked=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}.icdg svg{width:64px;height:64px;border-radius:15px;box-shadow:0 2px 8px #0003}
+.icdh{margin:12px 0 0;font-size:.8rem;color:var(--mut)}#icd :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1601,7 +1607,7 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
  <label for="cdE2">Descrição</label><input id="cdE2" maxlength="60" autocomplete="off">
  <div class="r"><button type="button" class="cd-btn dng dg" id="cdEx">Excluir</button><button type="button" class="cd-btn g" id="cdEc">Cancelar</button><button type="button" class="cd-btn" id="cdEs">Salvar</button></div></div></div>
 <header>
-  <div style="display:flex;align-items:center;gap:12px"><button type="button" id="avBtn" class="av" aria-label="Abrir perfil">👤</button><div><h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></span>Controle financeiro</h1><span id="hNome"></span></div></div>
+  <div style="display:flex;align-items:center;gap:12px"><button type="button" id="avBtn" class="av" aria-label="Abrir perfil">👤</button><div><h1><button type="button" class="logo" id="logoBtn" aria-label="Escolher o ícone do app" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></button>Controle financeiro</h1><span id="hNome"></span></div></div>
   
 </header>
 
@@ -2026,6 +2032,12 @@ input.lmsw:checked{background:var(--ac)}input.lmsw:checked::after{transform:tran
 </div>
 </div>
 </main>
+<div id="icd" hidden role="dialog" aria-modal="true" aria-labelledby="icdT"><div class="icdc">
+  <h2 id="icdT">Ícone do app</h2>
+  <div class="icdg" id="icdG" role="radiogroup" aria-label="Ícone do app"></div>
+  <p class="icdh">A escolha vale na hora dentro do app e na aba do navegador. No app instalado, o celular e o computador costumam atualizar o ícone sozinhos na próxima vez que você abrir, e alguns aparelhos pedem confirmação. No iPhone o ícone da tela inicial só muda se você reinstalar o app.</p>
+  <div class="iedbt"><button type="button" class="go" id="icdOk">Fechar</button></div>
+</div></div>
 <div id="ied" hidden role="dialog" aria-modal="true" aria-labelledby="iedT"><div class="iedc">
   <h2 id="iedT"></h2>
   <div id="iedAv" hidden>
@@ -4110,6 +4122,26 @@ $('iedOk').onclick=()=>{
 $('avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('av',im,true)})};
 $('bgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('bg',im,true)})};
 $('bgEd').onclick=()=>{if(!ap.bg)return;const im=new Image();im.onload=()=>iedOpen('bg',im,false);im.src=ap.bg};
+
+
+/* ===== Ícone do app (escolha) ===== */
+var ICO={"atual": {"n": "Atual", "bg": "#1f6b4f", "th": "#1f6b4f", "art": "<path d='M22 66 40 46 54 58 76 32' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M62 30h16v16' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"}, "roxo": {"n": "Roxo com cifrão", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='30' fill='#fff' opacity='.18'/><g transform='translate(50 50) scale(1.0) translate(-50 -50)' fill='none' stroke='#fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}, "neon": {"n": "Escuro com seta neon", "bg": "#12201b", "th": "#12201b", "art": "<path d='M22 68 40 50 54 60 78 32' stroke='#4cf0a8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M64 30H80V46' stroke='#4cf0a8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"}, "moeda1": {"n": "Moeda, cifrão branco", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='32' fill='#F5C542'/><g transform='translate(50 50) scale(0.85) translate(-50 -50)' fill='none' stroke='#fff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}, "moeda2": {"n": "Moeda, cifrão dourado", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='32' fill='#F5C542'/><g transform='translate(50 50) scale(0.85) translate(-50 -50)' fill='none' stroke='#B07A00' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}};
+function icoGet(){let k='atual';try{k=localStorage.getItem('cf-icon')||'atual'}catch(e){}return ICO[k]?k:'atual'}
+function icoSvg(k,round){const v=ICO[k];return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' aria-hidden='true'>"+(round?"<clipPath id='ic-"+k+"'><rect width='100' height='100' rx='23'/></clipPath><g clip-path='url(#ic-"+k+")'>":"<g>")+"<rect width='100' height='100' fill='"+v.bg+"'/>"+v.art+"</g></svg>"}
+function icoApply(k){const v=ICO[k];if(!v)return;
+  $('logoBtn').innerHTML=icoSvg(k,false);
+  $('icLink').href='icons/'+k+'-192.png';$('atLink').href='icons/'+k+'-apple-180.png';$('mfLink').href='manifest-'+k+'.json';$('thMeta').content=v.th}
+function icoRender(){const c=icoGet();$('icdG').innerHTML=Object.keys(ICO).map(k=>'<button type="button" role="radio" data-k="'+k+'" aria-checked="'+(k===c)+'" tabindex="'+(k===c?0:-1)+'">'+icoSvg(k,true)+ICO[k].n+'</button>').join('')}
+var icoPrev=null;
+function icoOpen(){icoPrev=document.activeElement;icoRender();$('icd').hidden=false;$('icdG').querySelector('[aria-checked=true]').focus()}
+function icoClose(){$('icd').hidden=true;if(icoPrev&&icoPrev.focus)try{icoPrev.focus()}catch(e){}}
+function icoPick(k){try{localStorage.setItem('cf-icon',k)}catch(e){}icoApply(k);icoRender();$('icdG').querySelector('[aria-checked=true]').focus()}
+$('logoBtn').onclick=icoOpen;$('icdOk').onclick=icoClose;
+$('icdG').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)icoPick(b.dataset.k)});
+$('icdG').addEventListener('keydown',e=>{const ks=Object.keys(ICO),i=ks.indexOf(icoGet()),f={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(f){e.preventDefault();icoPick(ks[(i+f+ks.length)%ks.length])}});
+$('icd').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();icoClose()}else if(e.key==='Tab'){const f=[...$('icd').querySelectorAll('button')].filter(x=>x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$('icd').addEventListener('click',e=>{if(e.target===$('icd'))icoClose()});
+icoApply(icoGet());
 
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* Finapp · service worker: abre offline e traz versão nova quando há internet */
-const V='finapp-v3',SHELL=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const V='finapp-v4',SHELL=['./','index.html','manifest.json','icons/atual-192.png','icons/atual-512.png','icons/atual-maskable-512.png','icons/atual-apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
