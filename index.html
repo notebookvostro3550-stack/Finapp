@@ -1775,8 +1775,7 @@ button.logo{border:0;padding:0;cursor:pointer;overflow:hidden;background:none;bo
 </div>
 <section id="eSec" style="margin-top:16px">
   <h2 data-i="🏦">Empréstimos</h2>
-    <div class="cwrap" id="eTab"></div>
-  <div class="eadd">
+  <div class="eadd" style="margin:0 0 12px">
     <input id="eD" placeholder="Descrição (ex.: Consignado)"  maxlength="60" aria-label="Descrição">
     <input id="eDt" type="text" data-dph="date" placeholder="Data da parcela" aria-label="Data da parcela atual" title="Data da parcela atual">
     <input id="eV" type="text" inputmode="decimal" placeholder="Valor (ex.: 350,00)" aria-label="Valor da parcela">
@@ -1784,12 +1783,11 @@ button.logo{border:0;padding:0;cursor:pointer;overflow:hidden;background:none;bo
     <input id="eAt" type="number" min="1" placeholder="Atual (ex.: 1)" aria-label="Parcela atual" title="Parcela atual (1 = começa agora)">
     <button type="button" class="add-b" id="eAdd" style="padding:8px 14px">Adicionar</button>
   </div>
+    <div class="cwrap" id="eTab"></div>
 </section>
 <section id="cSec" style="margin-top:16px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 data-i="💳" style="margin:0">Crediários</h2><select id="cN" aria-label="Meses exibidos" style="width:auto;padding:6px 10px;font-size:.85rem"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="24">24 meses</option><option value="all">Todos os meses</option></select></div>
-  <p class="vazio" style="margin:0 0 8px;font-size:.85rem">A partir de <b id="cIni"></b></p>
-  <div class="cwrap" id="cTab"></div>
-  <div class="cadd">
+  <div class="cadd" style="margin:0 0 12px">
     <input id="kD" placeholder="Descrição (ex.: Geladeira)" maxlength="60" aria-label="Descrição">
     <input id="kDt" type="text" data-dph="date" placeholder="Dia da compra" aria-label="Dia da compra" title="Dia da compra">
     <input id="kV" type="text" inputmode="decimal" placeholder="Valor (ex.: 120,00)" aria-label="Valor da parcela">
@@ -1797,6 +1795,8 @@ button.logo{border:0;padding:0;cursor:pointer;overflow:hidden;background:none;bo
     <input id="kM" type="text" data-dph="month" placeholder="1ª parcela (mês)" aria-label="Mês da primeira parcela" title="Mês da primeira parcela">
     <button type="button" class="add-b" id="kAdd" style="padding:8px 14px">Adicionar</button>
   </div>
+  <p class="vazio" style="margin:0 0 8px;font-size:.85rem">A partir de <b id="cIni"></b></p>
+  <div class="cwrap" id="cTab"></div>
 </section>
 </div>
 <div id="v-despesas" hidden>
@@ -2838,7 +2838,7 @@ function kbox(c,m){const a=!!(c.pg&&c.pg[m]),b=!!(c.av&&c.av[m]);return '<span c
 function renderCred(){
   const m0=$('mes').value,ms=credMonths();
   $('cIni').textContent=cLab(m0).replace('/',' de 20').replace(/^(\w)/,x=>x.toUpperCase());
-  if(!cred.length){$('cTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhum credi\u00e1rio ainda. Adicione abaixo: descri\u00e7\u00e3o, dia da compra, valor da parcela e n\u00famero de parcelas.</p>';return}
+  if(!cred.length){$('cTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhum credi\u00e1rio ainda. Adicione acima: descri\u00e7\u00e3o, dia da compra, valor da parcela e n\u00famero de parcelas.</p>';return}
   const cur=m=>m===m0?' class="cur"':'',th=ms.map(m=>'<th'+cur(m)+'>'+cLab(m)+'</th>').join('');
   const body=cred.map(c=>'<tr data-id="'+esc(c.id)+'"><td><input class="cd" value="'+esc(c.desc)+'" maxlength="60" aria-label="Descri\u00e7\u00e3o"></td><td><input class="cdt" type="date" value="'+esc(c.data||'')+'" aria-label="Dia da compra"></td>'+ms.map(m=>'<td'+(cur(m)?' class="cur'+(c.v[m]?'':' vz')+'"':(c.v[m]?'':' class="vz"'))+'><div class="cc2">'+(priv?'<span>'+(c.v[m]?BRL(c.v[m]):'')+'</span>':'<input class="cc" data-m="'+m+'" inputmode="decimal" value="'+(c.v[m]?String(c.v[m]).replace('.',','):'')+'" aria-label="Valor de '+cLab(m)+'">')+kbox(c,m)+'</div></td>').join('')+'<td class="rt"><b>'+BRL(credTot(c))+'</b></td><td><button class="x" data-cx="'+esc(c.id)+'" aria-label="Excluir credi\u00e1rio">'+IC_D+'</button></td></tr>').join('');
   const foot='<tr><td>Soma do m\u00eas</td><td></td>'+ms.map(m=>'<td data-m="'+m+'"'+cur(m)+'>'+BRL(credSum(m))+'</td>').join('')+'<td id="cgt">'+BRL(cred.reduce((t,c)=>t+credTot(c),0))+'</td><td></td></tr>';
@@ -2855,7 +2855,7 @@ const empSum=m=>emp.reduce((t,e)=>t+(empK(e,m).k>=0?e.v:0),0),empTot=e=>e.v*(e.n
 let empEd=null;
 function renderEmp(){
   const m0=$('mes').value;
-  if(!emp.length){$('eTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhum empr\u00e9stimo ainda. Adicione abaixo.</p>';return}
+  if(!emp.length){$('eTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhum empr\u00e9stimo ainda. Adicione acima.</p>';return}
   const body=emp.map(e=>{const r=empK(e,m0);if(e.id===empEd)return '<tr data-id="'+esc(e.id)+'" class="eedit"><td><input class="ee-d" value="'+esc(e.desc)+'" maxlength="60" aria-label="Descri\u00e7\u00e3o"></td><td><input class="ee-dt" type="date" value="'+empD(e,0)+'" aria-label="Data da 1\u00aa parcela"></td><td><input class="ee-v" inputmode="decimal" value="'+String(e.v).replace('.',',')+'" aria-label="Valor da parcela"></td><td><input class="ee-n" type="number" min="1" value="'+e.n+'" aria-label="Parcelas" style="width:84px"></td><td>\u2014</td><td class="et">\u2014</td><td style="white-space:nowrap"><button class="x" data-es="'+esc(e.id)+'" aria-label="Salvar" title="Salvar">'+IC_OK+'</button><button class="x" data-ec="1" aria-label="Cancelar" title="Cancelar">'+SV("<path d=\"M6 6l12 12M18 6 6 18\"/>")+'</button></td></tr>';return '<tr data-id="'+esc(e.id)+'"><td><input class="ed" value="'+esc(e.desc)+'" maxlength="60" aria-label="Descri\u00e7\u00e3o"></td><td>'+br(e.d0)+'</td><td>'+(priv?'<span>'+BRL(e.v)+'</span>':'<input class="ev" inputmode="decimal" value="'+String(e.v).replace('.',',')+'" aria-label="Valor da parcela">')+'</td><td>'+e.n+((e.sk||[]).length?' <small>('+e.sk.length+(e.sk.length===1?' pulada':' puladas')+')</small>':'')+'</td><td>'+(r.k>=0?(r.k+1)+'/'+e.n:'\u2014')+'</td><td class="et"><b>'+BRL(empTot(e))+'</b></td><td style="white-space:nowrap"><button class="x" data-ee="'+esc(e.id)+'" aria-label="Editar empr\u00e9stimo" title="Editar">'+IC_E+'</button><button class="x" data-ex="'+esc(e.id)+'" aria-label="Excluir empr\u00e9stimo">'+IC_D+'</button></td></tr>'}).join('');
   $('eTab').innerHTML='<table class="ct"><thead><tr><th>Descri\u00e7\u00e3o</th><th>Data da 1\u00aa parcela</th><th>Valor da parcela</th><th>Parcelas</th><th>No m\u00eas</th><th>Valor total</th><th></th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td>'+BRL(emp.reduce((t,e)=>t+empTot(e),0))+'</td><td></td></tr></tfoot></table>';
 }
