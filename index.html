@@ -4417,5 +4417,24 @@ sync();
  document.addEventListener('DOMContentLoaded',function(){});
 })();
 </script>
+<script>
+/* Celular: o botão "+" (Novo lançamento) fica no espaço livre entre o mês e o desfazer/refazer, sem cobrir nenhum botão */
+(function(){
+ function pos(){
+  var n=document.getElementById('novoBtn'),a=document.getElementById('mProx'),b=document.getElementById('hUn');
+  if(!n||!a||!b||!n.offsetParent)return;
+  if(window.innerWidth>760){n.style.left='';n.style.top='';return}
+  n.style.left='';n.style.top='';
+  var op=n.offsetParent.getBoundingClientRect(),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),w=n.offsetWidth;
+  var gap=rb.left-ra.right;
+  if(gap>=w+10){n.style.left=Math.round((ra.right+rb.left)/2-op.left)+'px'}
+  else{var rt=Math.min(ra.top,rb.top);n.style.top=Math.round(rt-op.top-10-w/2)+'px'}
+ }
+ window.addEventListener('resize',pos);window.addEventListener('load',function(){pos();setTimeout(pos,400)});
+ document.addEventListener('DOMContentLoaded',pos);
+ try{var d=document.querySelector('#dock .dk');if(d&&window.ResizeObserver)new ResizeObserver(pos).observe(d)}catch(e){}
+ setTimeout(pos,150);
+})();
+</script>
 </body>
 </html>
