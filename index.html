@@ -1659,6 +1659,29 @@ header #hNome{margin-left:auto;font-weight:700;text-align:right;min-width:0;over
 #fat .fblk .fchart,#fat .fblk .fgrid>div:not(.fh){background:color-mix(in srgb,var(--cc,var(--bg)) 12%,var(--sf));border-color:color-mix(in srgb,var(--cc,var(--ln)) 40%,var(--ln))}
 #fat .fblk .fbody li:not(.off){background:color-mix(in srgb,var(--cc,var(--bg)) 16%,var(--sf));border:1px solid color-mix(in srgb,var(--cc,var(--ln)) 42%,var(--ln));border-radius:12px;padding-left:8px;padding-right:8px;margin-bottom:6px}
 #fat .fblk .fbody li.off{border:1px dashed var(--ln);border-radius:12px;padding-left:8px;padding-right:8px;margin-bottom:6px}
+/* ===== Barra fixa no computador: uma linha só ===== */
+@media(min-width:861px){
+:root{--dkg:12px}
+#dock{display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:7px 9px;border:1px solid color-mix(in srgb,var(--tab) 35%,transparent);border-radius:999px}
+#dock .dk{display:contents}
+#dock .mn{order:1;margin:0}
+#dock .dkb{order:2;display:flex;align-items:center;gap:10px;margin:0}
+#dock .dkr{order:3;margin:0;gap:6px}
+#dock .dkb #tabs,#dock .dkb #tabs:has(button[aria-pressed="true"]){display:flex!important;gap:2px;padding:3px;width:auto}
+#dock .dkb #tabs button{flex:0 0 auto;width:46px;height:38px;padding:0}
+#dock .dkb #tabs button[aria-pressed="true"]{width:auto;padding:0 18px}
+#dock .dkb #novoBtn,#dock .dkb #novoBtn:hover{position:relative;left:auto;top:auto;transform:none;width:44px;height:44px;flex:none;box-shadow:0 0 0 4px var(--sf),0 6px 16px color-mix(in srgb,var(--tab) 45%,transparent)}
+#dock .dkb #novoBtn:active{transform:scale(.94)}
+#dock #cfgBtn,#dock #cfgBtn:hover,#dock #cfgBtn[aria-pressed="true"],#dock #cfgBtn[aria-expanded="true"]{width:42px;height:38px;margin:0 2px}
+#dock #cfgBtn .av{left:0;bottom:-2px;width:42px;height:42px;font-size:1.3rem}
+#dock #cfgBtn .av svg{width:22px;height:22px}
+#dock #cfgBtn .pfG{right:-3px;bottom:-4px;width:17px;height:17px}
+#dock #cfgBtn .pfG svg{width:11px!important;height:11px!important}
+#dock #qa{left:410px;right:auto}
+#dock #qa.open,#dock #qa{transform-origin:50% 100%}
+#dock #qa{transform:translate(0,14px) scale(.94)}
+#dock #qa.open{transform:none}
+}
 </style>
 </head>
 <body>
