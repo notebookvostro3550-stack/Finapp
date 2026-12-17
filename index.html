@@ -4448,7 +4448,7 @@ sync();
   setTimeout(function(){if(c.h)c.h.remove();c.li.classList.remove('swd')},200);
   var w=c.li.getBoundingClientRect().width,lim=Math.min(110,w*.28);
   if(Math.abs(c.dx)>=lim){var b=c.li.querySelector('.sb.'+(c.dx>0?'pago':'pendente'));if(b)setTimeout(function(){b.click()},120)}
-  var sup=function(ev){if(ev.isTrusted){ev.stopPropagation();ev.preventDefault()}};c.li.addEventListener('click',sup,true);setTimeout(function(){c.li.removeEventListener('click',sup,true)},400);
+  c.li.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault()},{capture:true,once:true});
  }
  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
 })();
