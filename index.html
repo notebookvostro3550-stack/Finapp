@@ -1319,7 +1319,7 @@ button.bkgo.sec:disabled{background:transparent;color:var(--ink);border-color:va
 :root[data-theme="dark"] #lista li.fx.fx-par,:root[data-theme="gray"] #lista li.fx.fx-par{--c:#8EA2FF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="gray"]) #lista li.fx.fx-par{--c:#8EA2FF}}
 #lista li.fx.s-pago,#lista li.fx.s-aviso,#lista li.fx.s-pendente{border-left-color:color-mix(in srgb,var(--c) 30%,var(--ln))}
-#lista li.fx.s-pago{opacity:.82}
+#lista li.fx.s-pago{opacity:1}
 #lista li.fx.off{opacity:.5;background:transparent!important}
 #lista li.fx>.fx-in{grid-area:auto!important;margin:0!important;padding:9px 12px 8px;display:block}
 #lista li.fx.fx-crt{border-color:color-mix(in srgb,var(--c) 70%,var(--ln));background:radial-gradient(circle at 96% 115%,transparent 0 38px,color-mix(in srgb,var(--c) 40%,transparent) 38px 39px,transparent 39px 58px,color-mix(in srgb,var(--c) 28%,transparent) 58px 59px,transparent 59px),radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--c) 55%,transparent),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,var(--sf)),color-mix(in srgb,var(--c) 18%,var(--sf)));box-shadow:0 5px 16px color-mix(in srgb,var(--c) 28%,transparent)}
@@ -1331,7 +1331,7 @@ button.bkgo.sec:disabled{background:transparent;color:var(--ink);border-color:va
 #lista li.fx.fx-crt .fx-ic,#lista li.fx.fx-cad .fx-ic{background:var(--c);color:var(--ci);box-shadow:0 2px 6px color-mix(in srgb,var(--c) 35%,transparent)}
 #lista li.fx .fx-nm{flex:1;min-width:0}
 #lista li.fx .fx-nm b{font-size:.98rem;line-height:1.2;color:var(--ink);word-break:break-word}
-#lista li.fx.s-pago .fx-nm b{color:var(--mut)}
+#lista li.fx.s-pago .fx-nm b{color:var(--ink)}
 #lista li.fx .fx-nm small{display:block;color:var(--mut);font-size:.74rem;margin-top:1px;line-height:1.3}
 #lista li.fx .fx-tg{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
 #lista li.fx .fx-pq{display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--sf));color:var(--c);font-size:.68rem;font-weight:800;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);margin-left:6px;vertical-align:1px;white-space:nowrap}
@@ -1734,6 +1734,260 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 @media(hover:hover){#dock #cfgBtn:hover::after,#dock #cfgBtn:focus-visible::after{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#dock #cfgBtn::after{transition:none}}
 </style>
+<style id="dspHoriz">
+/* Despesas parceladas: formulário na horizontal e espaçamentos mais enxutos */
+#v-despesas>.dh{margin-bottom:8px!important}
+#v-despesas #dMode{margin-bottom:8px;padding:3px}
+#v-despesas #dMode button{padding:6px}
+#v-despesas #dSum{margin:0 0 8px;font-size:.88rem}
+#v-despesas section{padding:12px 16px}
+#v-despesas section>h2{margin:0 0 8px;font-size:1rem}
+#dNorm{grid-template-columns:minmax(0,1fr);gap:10px}
+#dfMsg{margin:6px 0 0}#dfMsg:empty{display:none}
+</style>
+<style id="dspDest">
+/* Campos em destaque (Normal e Tabela) */
+#dtTab input,#dtTab select{background:var(--sf);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--ln));border-radius:7px}
+#dtTab input:focus,#dtTab select:focus{outline:none;border-color:var(--oth);box-shadow:0 0 0 2px color-mix(in srgb,var(--oth) 28%,transparent)}
+
+/* Despesas lançadas: lista com o visual de "Parcelada" do Fluxo */
+#dList .dsl{list-style:none;margin:0;padding:0}
+#dList li.dsx{--c:#4A63D8;position:relative;overflow:hidden;margin:6px 0;border:1px solid color-mix(in srgb,var(--c) 85%,var(--ln));border-radius:14px;background:radial-gradient(120% 170% at 100% 50%,color-mix(in srgb,var(--c) 52%,transparent),transparent 64%),linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 20%,var(--sf)))}
+:root[data-theme="dark"] #dList li.dsx,:root[data-theme="gray"] #dList li.dsx{--c:#8EA2FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="gray"]) #dList li.dsx{--c:#8EA2FF}}
+#dList li.dsx::after{content:"";position:absolute;right:170px;top:50%;width:74px;height:74px;transform:translateY(-50%);background:var(--c);opacity:.16;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6.5V12l3.6 2.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6.5V12l3.6 2.2'/%3E%3C/svg%3E") center/contain no-repeat}
+#dList .dx-in{position:relative;z-index:1;padding:9px 14px 8px}
+#dList .dx-hd{display:flex;gap:9px;align-items:flex-start}
+#dList .dx-ic{width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 40%,transparent)}
+#dList .dx-nm{flex:1;min-width:0}
+#dList .dx-nm b{font-size:.98rem;line-height:1.2;color:var(--ink);word-break:break-word}
+#dList .dx-pq{display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--sf));color:var(--c);font-size:.68rem;font-weight:800;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);margin-left:6px;vertical-align:1px;white-space:nowrap}
+#dList .dx-nm small{display:block;color:var(--mut);font-size:.74rem;margin-top:1px;line-height:1.3}
+#dList .dx-v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;flex:none;color:var(--exp)}
+#dList .dx-v small{display:block;font-size:.66rem;font-weight:600;color:var(--mut);margin-top:1px}
+#dList .dx-r2{display:flex;align-items:center;gap:8px;margin-top:6px}
+#dList .dx-bar{flex:1;min-width:40px;height:5px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden}
+#dList .dx-bar i{display:block;height:100%;background:var(--c);border-radius:999px}
+#dList .dx-bl{font-size:.68rem;color:var(--mut);white-space:nowrap}#dList .dx-bl b{color:var(--ink);font-weight:700}
+#dList .dx-ac{display:flex;gap:2px;flex:none}
+#dList .dx-ib{width:26px;height:26px;padding:0;display:inline-grid;place-items:center;border-radius:8px;color:var(--mut);background:transparent;border:0;cursor:pointer}
+#dList .dx-ib svg{width:15px;height:15px}
+#dList .dx-ib:hover{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
+@media(max-width:560px){#dList li.dsx::after{display:none}}
+</style>
+<style id="dspPop">
+/* Despesas parceladas: mesmo layout e cores do popup de lançamento (Despesa) */
+#dForm,#dTbl .dq{--k:var(--exp);--kx:#fff;--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
+:root[data-theme="dark"] #dForm,:root[data-theme="gray"] #dForm,:root[data-theme="dark"] #dTbl .dq,:root[data-theme="gray"] #dTbl .dq{--kx:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="gray"]) #dForm,:root:not([data-theme="light"]):not([data-theme="gray"]) #dTbl .dq{--kx:var(--bg)}}
+.dq-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.dq-hd h2{margin:0}
+.dq-tag{background:var(--k);color:var(--kx);border-radius:999px;padding:3px 12px;font-size:.74rem;font-weight:800;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 40%,transparent)}
+.dq-grid{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:16px;align-items:center}
+.dq-grid>*{min-width:0}
+.dq-hero{text-align:center}
+.dq-hero label{display:block;text-align:center;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin:0 0 2px;color:var(--mut)}
+.dq-vrow{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.dq-vrow span{font-size:1.5rem;color:var(--mut);font-weight:700}
+.dq-vrow input{all:unset;box-sizing:content-box;font-size:3rem;line-height:1;font-weight:800;letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums;border-bottom:3px solid var(--ln);padding:0 4px 1px;color:var(--k);max-width:100%;width:4.6em;transition:border-color .2s}
+.dq-vrow input::placeholder{color:var(--mut);opacity:.7}
+.dq-vrow input:focus{border-color:var(--k)}
+.dq-live{margin:8px 0 0;min-height:26px;font-size:.82rem;color:var(--mut)}
+.dq-live:not(:empty){display:inline-block;background:color-mix(in srgb,var(--k) 12%,transparent);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 30%,transparent);border-radius:999px;padding:3px 14px;font-weight:800}
+.dq-main{display:grid;gap:10px}
+.dq-fld{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+.dq-ig{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ln);border-radius:12px;padding:0 10px;background:var(--sf);min-width:0;transition:border-color .2s,box-shadow .2s}
+.dq-ig:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--ln))}
+.dq-ig:focus-within{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 16%,transparent)}
+.dq-ig svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dq-ig input,.dq-ig select{all:unset;flex:1;min-width:0;width:100%;padding:11px 0;font-size:.92rem;color:var(--ink);color-scheme:light dark;box-sizing:border-box}
+.dq-ig select{-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.dq-ig select option{background:var(--sf);color:var(--ink)}
+.dq-ig input::placeholder{color:var(--mut)}
+.dq-ig svg.dq-chv{width:16px;height:16px;stroke-width:2.4}
+.dq-rs{color:var(--mut);font-weight:700;font-size:.9rem;flex:none}
+.dq-pbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px;border:1.5px dashed color-mix(in srgb,var(--k) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.dq-cnt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.dq-cl{font-size:.8rem;font-weight:700;color:var(--mut)}
+.dq-stp{display:flex;align-items:center;gap:8px;flex:none}
+.dq-pm{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer;padding:0;transition:border-color .15s,color .15s}
+.dq-pm:hover{border-color:var(--k);color:var(--k)}
+.dq-nn{display:flex;align-items:baseline;white-space:nowrap}
+.dq-nn small{font-size:.9rem;color:var(--mut);font-weight:700;margin-left:2px}
+.dq-ni{all:unset;box-sizing:content-box;width:2ch;text-align:center;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;border-bottom:2px dashed var(--ln);cursor:text;padding:0 2px;transition:.2s;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.dq-ni::-webkit-inner-spin-button,.dq-ni::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dq-ni:hover{border-color:var(--mut)}
+.dq-ni:focus{border-bottom:2px solid var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border-radius:6px 6px 0 0}
+.dq-act{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:12px}
+#dForm .dq-act .go,#dTbl .dq-go{background:var(--k);color:var(--kx);border:0;border-radius:14px;font-weight:800;width:auto;margin:0;padding:11px 26px;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent);transition:filter .15s,transform .15s}
+#dForm .dq-act .go:hover,#dTbl .dq-go:hover{filter:brightness(1.07)}#dForm .dq-act .go:active,#dTbl .dq-go:active{transform:scale(.98)}
+#dfMsg{margin:6px 0 0}#dfMsg:empty{display:none}
+/* Tabela: linha de adicionar */
+#dTbl .dadd.dq{display:grid;grid-template-columns:minmax(0,2fr) 92px 120px 96px minmax(0,1.2fr) minmax(0,1.5fr) auto;gap:8px;align-items:stretch;padding:12px;margin:0 0 2px;border:1.5px dashed color-mix(in srgb,var(--k) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+#dTbl .dadd.dq .dq-ig{padding:0 9px}
+#dTbl .dadd.dq .dq-ig input,#dTbl .dadd.dq .dq-ig select{padding:9px 0;font-size:.88rem}
+@media(max-width:1000px){.dq-grid{grid-template-columns:1fr}#dTbl .dadd.dq{grid-template-columns:1fr 1fr}#dTbl .dadd.dq .dq-d,#dTbl .dadd.dq .dq-go{grid-column:1/-1}}
+@media(max-width:560px){.dq-fld,.dq-pbox{grid-template-columns:1fr}.dq-vrow input{font-size:2.6rem}#dForm .dq-act .go,#dTbl .dq-go{width:100%}.dq-act{flex-direction:column;align-items:stretch}#dTbl .dadd.dq{grid-template-columns:1fr}}
+</style>
+<style id="dspPop2">
+#dtTab{--k:var(--exp)}
+:root[data-theme="dark"] #dtTab,:root[data-theme="gray"] #dtTab{--kx:var(--bg)}
+/* Normal: mais cor e contorno */
+#dForm{border:2px solid color-mix(in srgb,var(--k) 50%,var(--ln));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 7%,var(--sf)),var(--sf) 60%);box-shadow:0 8px 24px -12px color-mix(in srgb,var(--k) 50%,transparent)}
+#dForm .dq-hero{padding:16px 10px;border:1.5px solid color-mix(in srgb,var(--k) 42%,var(--ln));border-radius:16px;background:color-mix(in srgb,var(--k) 9%,var(--sf))}
+#dForm .dq-hero label{color:var(--k);font-weight:800}
+#dForm .dq-vrow input{border-bottom-color:color-mix(in srgb,var(--k) 55%,var(--ln))}
+#dForm .dq-ig,#dTbl .dadd.dq .dq-ig,.dq-catb{border-color:color-mix(in srgb,var(--k) 40%,var(--ln));background:color-mix(in srgb,var(--k) 4%,var(--sf))}
+#dForm .dq-ig svg,#dTbl .dadd.dq .dq-ig svg,.dq-catb .dq-chv{stroke:var(--k)}
+#dForm .dq-pbox{border-width:2px;border-color:color-mix(in srgb,var(--k) 65%,transparent);background:color-mix(in srgb,var(--k) 10%,transparent)}
+#dForm .dq-cl{color:var(--k)}
+.dq-pm{border-color:color-mix(in srgb,var(--k) 45%,var(--ln));color:var(--k)}
+#dForm .dq-act .chk{padding:8px 12px;border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:12px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+#dForm .dq-act .chk input{accent-color:var(--k)}
+.dq-fld2{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+/* Categorias no formato do popup */
+.dq-drw{border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:14px;background:var(--sf);overflow:hidden;transition:border-color .2s}
+.dq-drw.open{border-color:var(--k)}
+.dq-drh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;cursor:pointer}
+.dq-drh:focus-visible{outline:2px solid var(--k);outline-offset:-2px}
+.dq-ci{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--k) 16%,transparent);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.dq-cn{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.dq-cn small{font-size:.7rem;color:var(--mut);font-weight:600}
+.dq-cn b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dq-drh .dq-chv{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s;flex:none}
+.dq-drw.open .dq-chv{transform:rotate(180deg)}
+.dq-drb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.dq-drw.open .dq-drb{grid-template-rows:1fr}
+.dq-drb>div{overflow:hidden;min-height:0}
+.dq-cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;padding:2px 10px 8px}
+.dq-cg button{border:1.5px solid transparent;background:var(--sf2);color:var(--ink);border-radius:12px;padding:9px 2px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.72rem;font-weight:600;min-width:0}
+.dq-cg button span{font-size:1.25rem}
+.dq-cg button i{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dq-cg button:hover{border-color:color-mix(in srgb,var(--k) 50%,transparent)}
+.dq-cg button[aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 14%,var(--sf2))}
+/* Tabela: parcelas, categoria e ícones */
+.dq-stpw{justify-content:center;gap:6px;padding:0 6px!important}
+.dq-stpw .dq-pm{width:26px;height:26px;font-size:1rem;flex:none}
+.dq-stpw .dq-ni{font-size:1.1rem}
+.dq-cat{position:relative;min-width:0;display:flex}
+.dq-catb{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:12px;padding:0 9px;background:color-mix(in srgb,var(--k) 4%,var(--sf));cursor:pointer;min-height:40px;transition:border-color .2s,box-shadow .2s}
+.dq-catb:hover{border-color:var(--k)}
+.dq-catb[aria-expanded=true],.dq-catb:focus-visible{border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 16%,transparent)}
+.dq-catb .dq-ci{width:28px;height:28px;border-radius:8px;font-size:1rem}
+.dq-catb .dq-cn{flex-direction:row;align-items:center;font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dq-catb .dq-chv{width:16px;height:16px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dq-cpop{position:absolute;top:calc(100% + 6px);right:0;z-index:40;width:min(460px,92vw);background:var(--sf);border:1.5px solid var(--k);border-radius:14px;padding:8px 4px 4px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.dq-cpop[hidden]{display:none}
+.dq-tcw{display:flex;align-items:center;gap:6px}
+.dq-tci{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--k) 16%,transparent);display:grid;place-items:center;font-size:1rem;flex:none}
+.dq-np{display:block;font-size:.66rem;font-weight:700;color:var(--mut);margin-top:1px}
+#dTbl .dadd.dq{grid-template-columns:minmax(0,2fr) 92px 120px 150px minmax(0,1.2fr) minmax(0,1.5fr) auto}
+@media(max-width:1000px){#dTbl .dadd.dq{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#dTbl .dadd.dq{grid-template-columns:1fr}.dq-fld2{grid-template-columns:1fr}}
+</style>
+<style id="bqTheme">
+/* Steppers corrigidos: botões redondos e número centralizado */
+.dq-stpw{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px!important}
+.dq-stpw .dq-pm{flex:none;width:28px;height:28px;min-width:28px;padding:0}
+.dq-stpw .dq-nn{flex:none;display:flex;align-items:baseline;justify-content:center;gap:2px}
+.dq-stpw .dq-nn .dq-ni{flex:none;width:3ch;padding:0 2px;text-align:center;font-size:1.1rem;font-weight:800;border-bottom:2px dashed var(--ln)}
+.dq-stpw .dq-nn .dq-ni::placeholder{color:var(--mut);opacity:.6;font-weight:600}
+/* Escopos de cor: Salário = azul; Caixinha = cor da caixinha */
+#v-salario{--k:#4A63D8;--kx:#fff;--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
+:root[data-theme="dark"] #v-salario,:root[data-theme="gray"] #v-salario{--k:#8EA2FF;--kx:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="gray"]) #v-salario{--k:#8EA2FF;--kx:var(--bg)}}
+#cxForm{--k:#2563EB;--kx:#fff;--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
+.cxdet{--k:var(--cc,#2563EB);--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
+#v-salario .dq-ig,#cxForm .dq-ig,.cxdet .dq-ig{border-color:color-mix(in srgb,var(--k) 40%,var(--ln));background:color-mix(in srgb,var(--k) 4%,var(--sf))}
+#v-salario .dq-ig svg,#cxForm .dq-ig svg,.cxdet .dq-ig svg{stroke:var(--k)}
+/* Linhas de adicionar (mesmo visual da tabela de despesas) */
+.dq-row{display:grid;gap:8px;align-items:stretch;padding:12px;margin:0 0 4px;border:1.5px dashed color-mix(in srgb,var(--k) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.dq-row .dq-ig{padding:0 9px;min-height:40px}
+.dq-row .dq-ig input,.dq-row .dq-ig select{padding:9px 0;font-size:.88rem}
+.dq-row.r-sx{grid-template-columns:minmax(0,2fr) 160px 130px 170px auto}
+.dq-row.r-e{grid-template-columns:minmax(0,2fr) 150px 130px 124px 124px auto}
+.dq-row.r-k{grid-template-columns:minmax(0,2fr) 150px 130px 124px 160px auto}
+.dq-row .dq-go{background:var(--k);color:var(--kx);border:0;border-radius:14px;font-weight:800;width:auto;margin:0;padding:0 22px;min-height:40px;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent);transition:filter .15s,transform .15s;cursor:pointer}
+.dq-row .dq-go:hover{filter:brightness(1.07)}.dq-row .dq-go:active{transform:scale(.98)}
+.dq-leg{margin:0 0 10px;font-size:.78rem}
+@media(max-width:1000px){.dq-row.r-sx,.dq-row.r-e,.dq-row.r-k{grid-template-columns:1fr 1fr}.dq-row>:first-child,.dq-row .dq-go{grid-column:1/-1}}
+@media(max-width:560px){.dq-row.r-sx,.dq-row.r-e,.dq-row.r-k{grid-template-columns:1fr}}
+/* Salário: painéis, cálculo e tabelas */
+#v-salario section{border:2px solid color-mix(in srgb,var(--k) 38%,var(--ln));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 6%,var(--sf)),var(--sf) 65%)}
+#v-salario .scalc{border-color:color-mix(in srgb,var(--k) 60%,var(--ln));box-shadow:0 8px 24px -12px color-mix(in srgb,var(--k) 50%,transparent)}
+#v-salario .sgp{border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--k) 5%,transparent)}
+#v-salario .sgp legend{background:var(--k);color:var(--kx);border-radius:999px;padding:2px 12px;font-size:.74rem;font-weight:800}
+#v-salario .sf label,#v-salario .sdt label{color:var(--ink);font-weight:600}
+#v-salario .sdt .dq-ig{padding:0 8px}
+#v-salario .sdt .dq-ig input{padding:6px 0;font-size:.85rem;width:auto}
+#v-salario .sfr{display:flex;gap:6px;align-items:stretch}#v-salario .sfr .dq-ig{flex:1;min-width:0}
+#v-salario #sAdW input,#v-salario .add input{border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:12px;background:color-mix(in srgb,var(--k) 4%,var(--sf))}
+#v-salario #sAdW input:focus,#v-salario .add input:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 18%,transparent)}
+#v-salario .sres{background:color-mix(in srgb,var(--k) 9%,var(--sf));border:1.5px solid color-mix(in srgb,var(--k) 45%,var(--ln))}
+#v-salario .sres .big{color:var(--k)}
+#v-salario .go,#v-salario .add button{background:var(--k);color:var(--kx);border:0;border-radius:14px;font-weight:800;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent)}
+#v-salario .cwrap input,#v-salario .cwrap select,#sTab input,#sTab select{background:var(--sf);border:1px solid color-mix(in srgb,var(--k) 32%,var(--ln));border-radius:7px}
+#v-salario .cwrap input:focus,#v-salario .cwrap select:focus,#sTab input:focus,#sTab select:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 25%,transparent)}
+/* Investir: Nova caixinha na cor escolhida */
+#cxForm{border:2px solid color-mix(in srgb,var(--k) 55%,var(--ln));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 8%,var(--sf)),var(--sf) 60%);box-shadow:0 8px 24px -12px color-mix(in srgb,var(--k) 50%,transparent);transition:border-color .3s,box-shadow .3s}
+#cxForm label{color:var(--ink);font-weight:600;font-size:.76rem}
+#cxForm .emb{border:1.5px solid color-mix(in srgb,var(--k) 30%,var(--ln))}
+#cxForm .emb[aria-checked="true"]{outline:0;border-color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--sf));box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 22%,transparent)}
+#cxForm .ccrow{padding:6px 8px;border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));border-radius:12px;background:color-mix(in srgb,var(--k) 4%,var(--sf))}
+#cxForm .go{background:var(--k);color:var(--kx);border:0;border-radius:14px;font-weight:800;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent)}
+#cxForm .add-b{border:1.5px solid var(--k);color:var(--k);background:transparent;border-radius:12px;font-weight:700}
+.dq-fld:has(#cxIniW[hidden]){grid-template-columns:minmax(0,1fr)}
+/* Campo de lançamento da caixinha (Guardar / Resgatar) */
+.cxdet{border:2px solid color-mix(in srgb,var(--k) 50%,var(--ln));border-left-width:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 7%,var(--sf)),var(--sf) 60%)}
+.cxdet .cxf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:8px;padding:12px;margin-top:12px;border:1.5px dashed color-mix(in srgb,var(--k) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.cxdet .cxf .dq-ig{padding:0 9px;min-height:40px}
+.cxdet .cxf .dq-ig input{flex:1 1 auto;padding:9px 0;font-size:.9rem}
+.cxdet .cxf .cxg1{background:var(--k);color:var(--kx);border:0;border-radius:12px;font-weight:800;padding:0 18px;min-height:40px;box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent)}
+.cxdet .cxf [data-cxr]{background:transparent;border:1.5px solid var(--k);color:var(--k);border-radius:12px;font-weight:800;padding:0 16px;min-height:40px}
+.cxdet .cxf .chk{grid-column:1/-1;margin-top:2px}
+@media(max-width:560px){.cxdet .cxf{grid-template-columns:1fr 1fr}.cxdet .cxf .dq-ig:first-child{grid-column:1/-1}}
+</style>
+<style id="tercCss">
+/* Botões − e + centralizados (símbolo desenhado, sem depender da fonte) */
+.dq-pm{font-size:0!important;line-height:0!important;position:relative;padding:0!important;min-height:0!important;box-sizing:border-box}
+.dq-pm::before,.dq-pm::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;border-radius:2px;transform:translate(-50%,-50%)}
+.dq-pm::before{width:11px;height:2px}.dq-pm::after{width:2px;height:11px}
+.dq-pm[data-s="-1"]::after{display:none}
+.dq-stpw .dq-pm{display:block;width:28px;height:28px;min-width:28px;flex:none}
+.dq-stpw .dq-nn{align-items:center}
+.dq-stpw .dq-nn .dq-ni{line-height:1.2}
+.dq-stpw .dq-nn small{line-height:1}
+/* Crediários: marcação amarela de conta de terceiros */
+.ctd{display:flex;align-items:center;gap:6px}
+.ctd .cd{flex:1;min-width:0}
+.ctm{flex:none;width:30px;height:26px;padding:0;border:2px solid #E0B400;border-radius:7px;background:#FFF6BF;color:#8A6A00;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.ctm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ctm .i-ok{display:none}
+.ctm:hover{background:#FFEE8A}.ctm:active{transform:scale(.94)}
+.ctm:focus-visible{outline:2px solid #E0B400;outline-offset:2px}
+.ctm[aria-pressed="true"]{background:#FACC15;color:#4A3800;box-shadow:0 2px 8px rgba(224,180,0,.5)}
+.ctm[aria-pressed="true"] .i-pen{display:none}.ctm[aria-pressed="true"] .i-ok{display:block}
+.ct tr.terc td,.ct tr.terc td:first-child{background:color-mix(in srgb,#FACC15 34%,var(--sf))}
+.ct tr.terc td.cur{background:color-mix(in srgb,#FACC15 46%,var(--sf))}
+#cTab tr.terc input:not(.cc){background:color-mix(in srgb,#FACC15 14%,var(--sf))}
+#cTab tr.terc input.cc{background:color-mix(in srgb,#FACC15 14%,var(--sf))}
+</style>
+<style id="jTheme">
+/* Calculadora de juros: mesmo layout, em roxo */
+#cxCalc{--k:#7C4DDB;--kx:#fff;--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
+:root[data-theme="dark"] #cxCalc,:root[data-theme="gray"] #cxCalc{--k:#B79CFF;--kx:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="gray"]) #cxCalc{--k:#B79CFF;--kx:var(--bg)}}
+#cxCalc .dq-ig{border-color:color-mix(in srgb,var(--k) 40%,var(--ln));background:color-mix(in srgb,var(--k) 4%,var(--sf))}
+#cxCalc .dq-ig svg{stroke:var(--k)}
+#cxCalc section{border:2px solid color-mix(in srgb,var(--k) 38%,var(--ln));background:linear-gradient(180deg,color-mix(in srgb,var(--k) 6%,var(--sf)),var(--sf) 65%)}
+#jForm{border-color:color-mix(in srgb,var(--k) 58%,var(--ln))!important;box-shadow:0 8px 24px -12px color-mix(in srgb,var(--k) 50%,transparent)}
+#cxCalc label{color:var(--ink);font-weight:600;font-size:.76rem}
+#jForm .dq-ig{min-height:42px}
+#jForm .dq-ig input,#jForm .dq-ig select{padding:10px 0;font-size:.92rem}
+#jForm .dq-stpw .dq-ni{padding:0 2px}
+#cxCalc .seg{border:1.5px solid color-mix(in srgb,var(--k) 40%,var(--ln));margin-bottom:6px}
+#cxCalc .seg button[aria-pressed="true"]{background:var(--k);color:var(--kx);box-shadow:0 4px 12px color-mix(in srgb,var(--k) 35%,transparent)}
+#cxCalc .seg button{font-weight:700}
+</style>
 </head>
 <body>
 <div id="lk" role="dialog" aria-modal="true" aria-labelledby="lkT" hidden><div class="lkc">
@@ -1932,18 +2186,18 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 <div id="incEd" class="add" hidden style="margin:0 0 12px;max-width:440px"><input id="incRn" maxlength="40" aria-label="Nome da renda"><button type="button" id="incDel">Excluir renda</button></div>
 <div class="sg">
   <section class="scalc">
-    <div class="sch"><h2 data-i="🧮">Cálculo de <span id="sMes"></span></h2><div class="sdt"><label for="sPd">Pagamento</label><input id="sPd" type="date"></div></div>
+    <div class="sch"><h2 data-i="🧮">Cálculo de <span id="sMes"></span></h2><div class="sdt"><label for="sPd">Pagamento</label><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="sPd" type="date"></div></div></div>
     <div class="sgr">
       <fieldset class="sgp"><legend>Proventos</legend>
-        <div class="sf"><label for="sB">Salário base (R$)</label><input id="sB" type="text" inputmode="decimal" placeholder="0,00"></div>
-        <div class="sf"><label for="sF">Salário família (R$)</label><input id="sF" type="text" inputmode="decimal" placeholder="0,00"></div>
+        <div class="sf"><label for="sB">Salário base (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sB" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="sf"><label for="sF">Salário família (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sF" type="text" inputmode="decimal" placeholder="0,00"></div></div>
         <div class="sf sadw"><div class="lrow"><label for="sAdW">Adicional (R$)</label><button type="button" class="add-b" id="sAdAdd" aria-label="Adicionar outro campo de adicional" title="Adicionar outro adicional" style="padding:3px 8px">➕</button></div><div id="sAdW"></div></div>
       </fieldset>
       <fieldset class="sgp"><legend>Descontos</legend>
-        <div class="sf"><label for="sI">INSS (R$)</label><input id="sI" type="text" inputmode="decimal" placeholder="0,00"></div>
-        <div class="sf"><label for="sA">Adiantamento (R$)</label><input id="sA" type="text" inputmode="decimal" placeholder="0,00"></div>
-        <div class="sf"><label for="sN">Nosso carnê (R$)</label><input id="sN" type="text" inputmode="decimal" placeholder="0,00"></div>
-        <div class="sf sfc"><label for="sC">Crediário (R$)</label><div class="sfr"><input id="sC" type="text" inputmode="decimal" placeholder="0,00"><button type="button" class="add-b" id="sCuse" hidden></button></div></div>
+        <div class="sf"><label for="sI">INSS (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sI" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="sf"><label for="sA">Adiantamento (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sA" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="sf"><label for="sN">Nosso carnê (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sN" type="text" inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="sf sfc"><label for="sC">Crediário (R$)</label><div class="sfr"><div class="dq-ig"><span class="dq-rs">R$</span><input id="sC" type="text" inputmode="decimal" placeholder="0,00"></div><button type="button" class="add-b" id="sCuse" hidden></button></div></div>
       </fieldset>
       <div class="sresw">
         <div class="sres">
@@ -1959,38 +2213,21 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
       </section>
   <section>
     <h2 data-i="📋">Tabela do salário</h2>
-    <div class="sadd" style="margin:0 0 12px">
-      <input id="sxD" placeholder="Descrição (ex.: hora extra)" maxlength="60" aria-label="Descrição da linha">
-      <input id="sxDt" type="date" aria-label="Data da linha">
-      <input id="sxV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da linha">
-      <select id="sxT" aria-label="Tipo"><option value="+">Provento (+)</option><option value="-">Desconto (−)</option></select>
-      <button type="button" class="add-b" id="sxAdd" style="padding:8px 14px">Adicionar</button>
-    </div>
+    <div class="dq-row r-sx"><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><input id="sxD" placeholder="Descrição (ex.: hora extra)" maxlength="60" aria-label="Descrição da linha" autocomplete="off"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="sxDt" type="date" aria-label="Data da linha"></div><div class="dq-ig"><span class="dq-rs">R$</span><input id="sxV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da linha" autocomplete="off"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M8 8h8M8 18h8"/></svg><select id="sxT" aria-label="Tipo"><option value="+">Provento (+)</option><option value="-">Desconto (−)</option></select><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><button type="button" class="go dq-go" id="sxAdd">Adicionar</button></div>
+    <p class="vazio dq-leg">Descrição · data · valor · tipo (provento soma, desconto subtrai).</p>
     <div id="sTab"></div>
   </section>
 </div>
 <section id="eSec" style="margin-top:16px">
   <h2 data-i="🏦">Empréstimos</h2>
-  <div class="eadd" style="margin:0 0 12px">
-    <input id="eD" placeholder="Descrição (ex.: Consignado)"  maxlength="60" aria-label="Descrição">
-    <input id="eDt" type="text" data-dph="date" placeholder="Data da parcela" aria-label="Data da parcela atual" title="Data da parcela atual">
-    <input id="eV" type="text" inputmode="decimal" placeholder="Valor (ex.: 350,00)" aria-label="Valor da parcela">
-    <input id="eN" type="number" min="1" placeholder="Parcelas (ex.: 12)" aria-label="Quantidade de parcelas" title="Quantidade de parcelas">
-    <input id="eAt" type="number" min="1" placeholder="Atual (ex.: 1)" aria-label="Parcela atual" title="Parcela atual (1 = começa agora)">
-    <button type="button" class="add-b" id="eAdd" style="padding:8px 14px">Adicionar</button>
-  </div>
+  <div class="dq-row r-e"><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><input id="eD" placeholder="Descrição (ex.: Consignado)" maxlength="60" aria-label="Descrição" autocomplete="off"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="eDt" type="text" data-dph="date" placeholder="Data da parcela" aria-label="Data da parcela atual" title="Data da parcela atual"></div><div class="dq-ig"><span class="dq-rs">R$</span><input id="eV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da parcela" autocomplete="off"></div><div class="dq-ig dq-stpw" title="Quantidade de parcelas"><button type="button" class="dq-pm" data-for="eN" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="eN" class="dq-ni" type="number" inputmode="numeric" min="1" max="120" placeholder="12" aria-label="Quantidade de parcelas"><small>x</small></div><button type="button" class="dq-pm" data-for="eN" data-s="1" aria-label="Mais">+</button></div><div class="dq-ig dq-stpw" title="Parcela atual (1 = começa agora)"><button type="button" class="dq-pm" data-for="eAt" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="eAt" class="dq-ni" type="number" inputmode="numeric" min="1" max="120" placeholder="1" aria-label="Parcela atual (1 = começa agora)"><small>ª</small></div><button type="button" class="dq-pm" data-for="eAt" data-s="1" aria-label="Mais">+</button></div><button type="button" class="go dq-go" id="eAdd">Adicionar</button></div>
+  <p class="vazio dq-leg">Descrição · data da parcela · valor · nº de parcelas · parcela atual (1 = começa agora).</p>
     <div class="cwrap" id="eTab"></div>
 </section>
 <section id="cSec" style="margin-top:16px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 data-i="💳" style="margin:0">Crediários</h2><select id="cN" aria-label="Meses exibidos" style="width:auto;padding:6px 10px;font-size:.85rem"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="24">24 meses</option><option value="all">Todos os meses</option></select></div>
-  <div class="cadd" style="margin:0 0 12px">
-    <input id="kD" placeholder="Descrição (ex.: Geladeira)" maxlength="60" aria-label="Descrição">
-    <input id="kDt" type="text" data-dph="date" placeholder="Dia da compra" aria-label="Dia da compra" title="Dia da compra">
-    <input id="kV" type="text" inputmode="decimal" placeholder="Valor (ex.: 120,00)" aria-label="Valor da parcela">
-    <input id="kN" type="number" min="1" max="60" placeholder="Parcelas (ex.: 10)" aria-label="Número de parcelas" title="Número de parcelas">
-    <input id="kM" type="text" data-dph="month" placeholder="1ª parcela (mês)" aria-label="Mês da primeira parcela" title="Mês da primeira parcela">
-    <button type="button" class="add-b" id="kAdd" style="padding:8px 14px">Adicionar</button>
-  </div>
+  <div class="dq-row r-k"><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><input id="kD" placeholder="Descrição (ex.: Geladeira)" maxlength="60" aria-label="Descrição" autocomplete="off"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 14v3"/></svg><input id="kDt" type="text" data-dph="date" placeholder="Dia da compra" aria-label="Dia da compra" title="Dia da compra"></div><div class="dq-ig"><span class="dq-rs">R$</span><input id="kV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da parcela" autocomplete="off"></div><div class="dq-ig dq-stpw" title="Número de parcelas"><button type="button" class="dq-pm" data-for="kN" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="kN" class="dq-ni" type="number" inputmode="numeric" min="1" max="60" placeholder="10" aria-label="Número de parcelas"><small>x</small></div><button type="button" class="dq-pm" data-for="kN" data-s="1" aria-label="Mais">+</button></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="kM" type="text" data-dph="month" placeholder="1ª parcela (mês)" aria-label="Mês da primeira parcela" title="Mês da primeira parcela"></div><button type="button" class="go dq-go" id="kAdd">Adicionar</button></div>
+  <p class="vazio dq-leg">Descrição · dia da compra · valor da parcela · nº de parcelas · mês da 1ª parcela. Na tabela, a caixinha amarela ao lado da descrição marca a linha como conta de terceiros.</p>
   <p class="vazio" style="margin:0 0 8px;font-size:.85rem">A partir de <b id="cIni"></b></p>
   <div class="cwrap" id="cTab"></div>
 </section>
@@ -2000,17 +2237,19 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 <div class="seg" id="dMode" style="grid-template-columns:repeat(2,1fr);max-width:460px"><button type="button" data-m="normal" aria-pressed="true">📝 Normal</button><button type="button" data-m="tabela" aria-pressed="false">🗂 Tabela</button></div>
 <p class="vazio" id="dSum" style="margin:0 0 12px"></p>
 <div class="sg" id="dNorm">
-  <section>
-    <h2 data-i="📝">Novo lançamento</h2>
-    <label for="dfD" style="margin-top:0">Descrição</label><input id="dfD" maxlength="60" placeholder="Ex.: Geladeira">
-    <div class="two"><div><label for="dfV">Valor da parcela (R$)</label><input id="dfV" type="text" inputmode="decimal" placeholder="0,00"></div><div><label for="dfDt">Data da parcela atual</label><input id="dfDt" type="date"></div></div>
-    <div class="two"><div><label for="dfN">Parcelas</label><input id="dfN" type="number" min="1" max="60" value="12"></div><div><label for="dfAt" title="1 = começa agora">Parcela atual</label><input id="dfAt" type="number" min="1" max="60" value="1"></div></div>
-    <p id="dfTot" class="vazio" style="margin:6px 0 0;font-size:.85rem"></p>
-    <label for="dfC">Categoria</label><select id="dfC"></select>
-    <label for="dfP">Forma de pagamento</label><select id="dfP"><option value="">Forma de pagamento (opcional)</option><option value="pix">⚡ Pix</option><option value="debito">💳 Débito</option><option value="dinheiro">💵 Dinheiro</option><option value="boleto">🧾 Boleto</option></select>
-    <label for="dfO">Observação</label><input id="dfO" maxlength="120" placeholder="Ex.: dividido com a Ana">
-    <label class="chk" style="margin-top:12px"><input type="checkbox" id="dfPaid" checked><span>Marcar vencidas como pagas</span></label>
-    <button class="go" type="button" id="dfGo">Lançar despesa</button>
+  <section id="dForm" class="dq">
+    <div class="dq-hd"><h2 data-i="📝">Novo lançamento</h2><span class="dq-tag">Despesa parcelada</span></div>
+    <div class="dq-grid">
+      <div class="dq-hero"><label for="dfV">Valor da parcela</label><div class="dq-vrow"><span>R$</span><input id="dfV" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div><p id="dfTot" class="dq-live"></p></div>
+      <div class="dq-main">
+        <div class="dq-fld"><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><input id="dfD" maxlength="60" placeholder="Descrição (ex.: Geladeira)" autocomplete="off" aria-label="Descrição"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="dfDt" type="date" aria-label="Data da parcela atual" title="Data da parcela atual"></div></div>
+        <div class="dq-pbox"><div class="dq-cnt"><span class="dq-cl">Parcelas</span><div class="dq-stp"><button type="button" class="dq-pm" data-for="dfN" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="dfN" class="dq-ni" type="number" inputmode="numeric" min="1" max="60" value="12" aria-label="Parcelas"><small>x</small></div><button type="button" class="dq-pm" data-for="dfN" data-s="1" aria-label="Mais">+</button></div></div><div class="dq-cnt"><span class="dq-cl" title="1 = começa agora">Parcela atual</span><div class="dq-stp"><button type="button" class="dq-pm" data-for="dfAt" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="dfAt" class="dq-ni" type="number" inputmode="numeric" min="1" max="60" value="1" aria-label="Parcela atual"><small>ª</small></div><button type="button" class="dq-pm" data-for="dfAt" data-s="1" aria-label="Mais">+</button></div></div></div>
+        <div class="dq-drw" id="dqDrw"><button type="button" class="dq-drh" id="dqDrh" aria-expanded="false"><span class="dq-ci" id="dqCi"></span><span class="dq-cn"><small>Categoria</small><b id="dqCn"></b></span><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dq-drb"><div><div class="dq-cg" id="dqCg"></div></div></div></div>
+        <select id="dfC" hidden aria-hidden="true"></select>
+        <div class="dq-fld dq-fld2"><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><select id="dfP" aria-label="Forma de pagamento"><option value="">Forma de pagamento (opcional)</option><option value="pix">⚡ Pix</option><option value="debito">💳 Débito</option><option value="dinheiro">💵 Dinheiro</option><option value="boleto">🧾 Boleto</option></select><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><input id="dfO" maxlength="120" placeholder="Observação (ex.: dividido com a Ana)" autocomplete="off" aria-label="Observação"></div></div>
+      </div>
+    </div>
+    <div class="dq-act"><label class="chk"><input type="checkbox" id="dfPaid" checked><span>Marcar vencidas como pagas</span></label><button class="go" type="button" id="dfGo">Lançar despesa</button></div>
     <p class="vazio" id="dfMsg" role="status"></p>
   </section>
   <section>
@@ -2021,17 +2260,17 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 <section id="dTbl" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 data-i="🗂" style="margin:0">Tabela de despesas</h2><select id="dtN" aria-label="Meses exibidos" style="width:auto;padding:6px 10px;font-size:.85rem"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="24">24 meses</option><option value="all">Todos os meses</option></select></div>
   <p class="vazio" style="margin:0 0 8px;font-size:.85rem">Meses a partir de <b id="dtIni"></b> (◀ ▶ muda o início). Edite na tabela; mês vazio = sem parcela.</p>
-  <div class="cwrap" id="dtTab"></div>
-  <div class="dadd">
-    <input id="daD" placeholder="Descrição (ex.: Geladeira)" maxlength="60" aria-label="Descrição">
-    <input id="daDia" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" title="Dia do vencimento">
-    <input id="daV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da parcela" title="Valor da parcela">
-    <input id="daN" type="number" min="1" max="60" value="12" aria-label="Número de parcelas" title="Número de parcelas">
-    <input id="daM" type="month" aria-label="Mês da primeira parcela" title="Mês da primeira parcela">
-    <select id="daC" aria-label="Categoria"></select>
-    <button type="button" class="add-b" id="daAdd" style="padding:8px 14px">Adicionar</button>
+  <div class="dadd dq">
+    <div class="dq-ig dq-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><input id="daD" placeholder="Descrição (ex.: Geladeira)" maxlength="60" aria-label="Descrição" autocomplete="off"></div>
+    <div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M12 14v3"/></svg><input id="daDia" type="number" min="1" max="31" placeholder="Dia" aria-label="Dia do vencimento" title="Dia do vencimento"></div>
+    <div class="dq-ig"><span class="dq-rs">R$</span><input id="daV" type="text" inputmode="decimal" placeholder="Valor" aria-label="Valor da parcela" title="Valor da parcela" autocomplete="off"></div>
+    <div class="dq-ig dq-stpw" title="Número de parcelas"><button type="button" class="dq-pm" data-for="daN" data-s="-1" aria-label="Menos parcelas">−</button><div class="dq-nn"><input id="daN" class="dq-ni" type="number" inputmode="numeric" min="1" max="60" value="12" aria-label="Número de parcelas"><small>x</small></div><button type="button" class="dq-pm" data-for="daN" data-s="1" aria-label="Mais parcelas">+</button></div>
+    <div class="dq-ig dq-m"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input id="daM" type="month" aria-label="Mês da primeira parcela" title="Mês da primeira parcela"></div>
+    <div class="dq-cat"><button type="button" class="dq-catb" id="daCb" aria-haspopup="true" aria-expanded="false" aria-label="Categoria"><span class="dq-ci" id="daCi"></span><span class="dq-cn" id="daCn"></span><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dq-cpop" id="daCp" hidden><div class="dq-cg" id="daCg"></div></div><select id="daC" hidden aria-hidden="true"></select></div>
+    <button type="button" class="go dq-go" id="daAdd">Adicionar</button>
   </div>
-  <p class="vazio" style="margin:6px 0 0;font-size:.8rem">Descrição · dia · valor · nº de parcelas · mês da 1ª (vazio = mês atual) · categoria.</p>
+  <p class="vazio" style="margin:4px 0 8px;font-size:.8rem">Descrição · dia · valor · nº de parcelas · mês da 1ª (vazio = mês atual) · categoria.</p>
+  <div class="cwrap" id="dtTab"></div>
 </section>
 </div>
 <div id="v-investir" hidden>
@@ -2040,11 +2279,11 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 <div id="cxBox">
   <p class="vazio" id="cxTot" style="margin:0 0 12px"></p>
   <div class="sg">
-    <section>
-      <h2 id="cxTit" data-i="📦">Nova caixinha</h2>
-      <label for="cxN" style="margin-top:0">Nome</label><input id="cxN" maxlength="30" placeholder="Ex.: Viagem, Reserva de emergência">
-      <label id="cxEl">Ícone</label><div id="cxE" class="emop" role="radiogroup" aria-labelledby="cxEl"></div><label for="cxM">Meta (R$, opcional)</label><input id="cxM" type="text" inputmode="decimal" placeholder="0,00">
-      <div id="cxIniW"><label for="cxI">Saldo inicial (R$, opcional)</label><input id="cxI" type="text" inputmode="decimal" placeholder="0,00"></div>
+    <section id="cxForm" class="dq">
+      <div class="dq-hd"><h2 id="cxTit" data-i="📦">Nova caixinha</h2><span class="dq-tag">Caixinha</span></div>
+      <label for="cxN" style="margin-top:0">Nome</label><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><input id="cxN" maxlength="30" placeholder="Ex.: Viagem, Reserva de emergência" autocomplete="off"></div>
+      <label id="cxEl">Ícone</label><div id="cxE" class="emop" role="radiogroup" aria-labelledby="cxEl"></div>
+      <div class="dq-fld"><div><label for="cxM">Meta (R$, opcional)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="cxM" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div><div id="cxIniW"><label for="cxI">Saldo inicial (R$, opcional)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="cxI" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div></div>
       <label>Cor da caixinha</label><div id="cxCc"></div>
       <button class="go" type="button" id="cxSave">Criar caixinha</button>
       <button class="add-b" type="button" id="cxCancel" hidden style="width:100%;margin-top:8px;padding:10px">Cancelar edição</button>
@@ -2054,13 +2293,13 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 </div>
 <div id="cxCalc" hidden>
   <div class="sg">
-    <section>
-      <h2 data-i="🧮">Calculadora de juros</h2>
+    <section id="jForm" class="dq">
+      <div class="dq-hd"><h2 data-i="🧮">Calculadora de juros</h2><span class="dq-tag">Juros</span></div>
       <div class="seg" id="jSeg" style="grid-template-columns:repeat(2,1fr)"><button type="button" data-j="c" aria-pressed="true">Juros compostos</button><button type="button" data-j="s" aria-pressed="false">Juros simples</button></div>
-      <div class="two"><div><label for="jV0">Valor inicial (R$)</label><input id="jV0" type="text" inputmode="decimal" placeholder="0,00"></div><div><label for="jA">Aporte mensal (R$)</label><input id="jA" type="text" inputmode="decimal" placeholder="0,00"></div></div>
-      <div class="two"><div><label for="jT">Taxa de juros (%)</label><input id="jT" type="text" inputmode="decimal" placeholder="Ex.: 1"></div><div><label for="jP">Período da taxa</label><select id="jP"><option value="m">ao mês</option><option value="a">ao ano</option></select></div></div>
-      <div class="two"><div><label for="jN">Prazo</label><input id="jN" type="number" min="1" max="600" value="12"></div><div><label for="jU">Unidade</label><select id="jU"><option value="m">meses</option><option value="a">anos</option></select></div></div>
-      <label for="jQ">Quando entra o aporte</label><select id="jQ"><option value="f">No fim de cada mês</option><option value="i">No início de cada mês</option></select>
+      <div class="two"><div><label for="jV0">Valor inicial (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="jV0" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div><div><label for="jA">Aporte mensal (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="jA" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div></div>
+      <div class="two"><div><label for="jT">Taxa de juros (%)</label><div class="dq-ig"><span class="dq-rs">%</span><input id="jT" type="text" inputmode="decimal" placeholder="Ex.: 1" autocomplete="off"></div></div><div><label for="jP">Período da taxa</label><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><select id="jP"><option value="m">ao mês</option><option value="a">ao ano</option></select><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+      <div class="two"><div><label for="jN">Prazo</label><div class="dq-ig dq-stpw"><button type="button" class="dq-pm" data-for="jN" data-s="-1" aria-label="Menos">−</button><div class="dq-nn"><input id="jN" class="dq-ni" type="number" inputmode="numeric" min="1" max="600" value="12" aria-label="Prazo"></div><button type="button" class="dq-pm" data-for="jN" data-s="1" aria-label="Mais">+</button></div></div><div><label for="jU">Unidade</label><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><select id="jU"><option value="m">meses</option><option value="a">anos</option></select><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+      <label for="jQ">Quando entra o aporte</label><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><select id="jQ"><option value="f">No fim de cada mês</option><option value="i">No início de cada mês</option></select><svg class="dq-chv" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
     </section>
     <div class="stack">
       <section><h2 data-i="📈">Resultado</h2><div id="jRes"></div></section>
@@ -3046,12 +3285,13 @@ function credMonths(){
 const credSum=m=>cred.reduce((t,c)=>t+(c.v[m]||0),0),credTot=c=>Object.values(c.v).reduce((t,x)=>t+x,0);
 const IC_OK=SV(`<path d='m5 12 4.5 4.5L19 7'/>`),IC_WARN=SV(`<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>`);
 function kbox(c,m){const a=!!(c.pg&&c.pg[m]),b=!!(c.av&&c.av[m]);return '<span class="kbs"><button type="button" class="kb kp" data-kb="pg:'+m+'" aria-pressed="'+a+'" aria-label="Feito em '+cLab(m)+'" title="Feito">'+IC_OK+'</button><button type="button" class="kb ka" data-kb="av:'+m+'" aria-pressed="'+b+'" aria-label="Aguardando em '+cLab(m)+'" title="Aguardando">'+IC_WARN+'</button></span>'}
+function tercBtn(c){return '<button type="button" class="ctm" data-tm aria-pressed="'+(c.terc?'true':'false')+'" title="Conta de terceiros: clique para marcar a linha" aria-label="Marcar como conta de terceiros"><svg class="i-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></button>'}
 function renderCred(){
   const m0=$('mes').value,ms=credMonths();
   $('cIni').textContent=cLab(m0).replace('/',' de 20').replace(/^(\w)/,x=>x.toUpperCase());
   if(!cred.length){$('cTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhum credi\u00e1rio ainda. Adicione acima: descri\u00e7\u00e3o, dia da compra, valor da parcela e n\u00famero de parcelas.</p>';return}
   const cur=m=>m===m0?' class="cur"':'',th=ms.map(m=>'<th'+cur(m)+'>'+cLab(m)+'</th>').join('');
-  const body=cred.map(c=>'<tr data-id="'+esc(c.id)+'"><td><input class="cd" value="'+esc(c.desc)+'" maxlength="60" aria-label="Descri\u00e7\u00e3o"></td><td><input class="cdt" type="date" value="'+esc(c.data||'')+'" aria-label="Dia da compra"></td>'+ms.map(m=>'<td'+(cur(m)?' class="cur'+(c.v[m]?'':' vz')+'"':(c.v[m]?'':' class="vz"'))+'><div class="cc2">'+(priv?'<span>'+(c.v[m]?BRL(c.v[m]):'')+'</span>':'<input class="cc" data-m="'+m+'" inputmode="decimal" value="'+(c.v[m]?String(c.v[m]).replace('.',','):'')+'" aria-label="Valor de '+cLab(m)+'">')+kbox(c,m)+'</div></td>').join('')+'<td class="rt"><b>'+BRL(credTot(c))+'</b></td><td><button class="x" data-cx="'+esc(c.id)+'" aria-label="Excluir credi\u00e1rio">'+IC_D+'</button></td></tr>').join('');
+  const body=cred.map(c=>'<tr data-id="'+esc(c.id)+'"'+(c.terc?' class="terc"':'')+'><td><div class="ctd"><input class="cd" value="'+esc(c.desc)+'" maxlength="60" aria-label="Descri\u00e7\u00e3o">'+tercBtn(c)+'</div></td><td><input class="cdt" type="date" value="'+esc(c.data||'')+'" aria-label="Dia da compra"></td>'+ms.map(m=>'<td'+(cur(m)?' class="cur'+(c.v[m]?'':' vz')+'"':(c.v[m]?'':' class="vz"'))+'><div class="cc2">'+(priv?'<span>'+(c.v[m]?BRL(c.v[m]):'')+'</span>':'<input class="cc" data-m="'+m+'" inputmode="decimal" value="'+(c.v[m]?String(c.v[m]).replace('.',','):'')+'" aria-label="Valor de '+cLab(m)+'">')+kbox(c,m)+'</div></td>').join('')+'<td class="rt"><b>'+BRL(credTot(c))+'</b></td><td><button class="x" data-cx="'+esc(c.id)+'" aria-label="Excluir credi\u00e1rio">'+IC_D+'</button></td></tr>').join('');
   const foot='<tr><td>Soma do m\u00eas</td><td></td>'+ms.map(m=>'<td data-m="'+m+'"'+cur(m)+'>'+BRL(credSum(m))+'</td>').join('')+'<td id="cgt">'+BRL(cred.reduce((t,c)=>t+credTot(c),0))+'</td><td></td></tr>';
   $('cTab').innerHTML='<table class="ct"><thead><tr><th>Descri\u00e7\u00e3o</th><th>Dia da compra</th>'+th+'<th>Valor total</th><th></th></tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table>';
 }
@@ -3645,7 +3885,9 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 /* ===== Investir: caixinhas + calculadora de juros ===== */
 const CXE=['💰','🏖️','🏠','🚗','🎓','🎁','🛡️','✈️','💍','📱','🐷','🎯'],cxSal=c=>c.mov.reduce((t,m)=>t+m.v,0),cxDt=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4),pc2=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2});
-function cxFormCc(){$('cxCc').innerHTML=tgCcHtml('cxCcBtn',cxCor)}
+function cxFg(c){const h=String(c||'').replace('#',''),n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);if(isNaN(n))return '#fff';return ((n>>16&255)*299+(n>>8&255)*587+(n&255)*114)/1000>150?'#14171A':'#fff'}
+function cxTint(){const f=$('cxForm');if(!f||!cxCor)return;f.style.setProperty('--k',cxCor);f.style.setProperty('--kx',cxFg(cxCor))}
+function cxFormCc(){$('cxCc').innerHTML=tgCcHtml('cxCcBtn',cxCor);cxTint()}
 function renderInv(){
   if(!$('cxList'))return;
   const tot=cx.reduce((t,c)=>t+cxSal(c),0);
@@ -3662,9 +3904,9 @@ function renderInv(){
 function cxDetail(){
   const c=cx.find(z=>z.id===cxSelId);if(!c)return '';
   const sd=cxSal(c),pc=c.meta?Math.max(0,Math.min(sd/c.meta*100,100)):0,hs=c.mov.slice().sort((a,b)=>b.data.localeCompare(a.data)).slice(0,10);
-  return '<div class="cxc cxdet" id="cxDet" data-cx="'+esc(c.id)+'" style="--cc:'+c.cor+'"><div class="cxh"><span class="cxe">'+esc(c.emo)+'</span><b>'+esc(c.nome)+'</b></div><div class="cxs">'+BRL(sd)+'</div>'
+  return '<div class="cxc cxdet" id="cxDet" data-cx="'+esc(c.id)+'" style="--cc:'+c.cor+';--kx:'+cxFg(c.cor)+'"><div class="cxh"><span class="cxe">'+esc(c.emo)+'</span><b>'+esc(c.nome)+'</b></div><div class="cxs">'+BRL(sd)+'</div>'
   +(c.meta?'<div class="bar" style="margin:4px 0"><div class="t" style="color:var(--mut);font-size:.82rem"><span>Meta '+BRL(c.meta)+'</span><span>'+Math.floor(pc)+'%</span></div><div class="b"><i style="width:'+pc+'%;background:'+c.cor+'"></i></div></div>':'')
-  +'<div class="cxf"><input class="cxv" inputmode="decimal" placeholder="Valor" aria-label="Valor"><input class="cxd" type="date" value="'+nowS(0)+'" aria-label="Data"><button type="button" class="cxg1" data-cxg="'+esc(c.id)+'">Guardar</button><button type="button" data-cxr="'+esc(c.id)+'">Resgatar</button><label class="chk" style="flex:1 1 100%;font-size:.82rem"><input type="checkbox" class="cxlk" checked><span>Registrar também como transferência no Painel</span></label></div>'
+  +'<div class="cxf"><div class="dq-ig"><span class="dq-rs">R$</span><input class="cxv" inputmode="decimal" placeholder="Valor" aria-label="Valor" autocomplete="off"></div><div class="dq-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input class="cxd" type="date" value="'+nowS(0)+'" aria-label="Data"></div><button type="button" class="cxg1" data-cxg="'+esc(c.id)+'">Guardar</button><button type="button" data-cxr="'+esc(c.id)+'">Resgatar</button><label class="chk" style="flex:1 1 100%;font-size:.82rem"><input type="checkbox" class="cxlk" checked><span>Registrar também como transferência no Painel</span></label></div>'
   +'<div style="margin-top:8px"><button type="button" class="cxsim" data-cxs="'+esc(c.id)+'">🧮 Simular rendimento</button></div>'
   +(hs.length?'<p class="vazio" style="margin:12px 0 2px;font-size:.85rem">Histórico ('+c.mov.length+')</p>'+hs.map(m=>'<div class="cxm"><span>'+cxDt(m.data)+'</span><span style="color:'+(m.v>0?'var(--inc,#16A34A)':'var(--exp)')+'">'+(m.v>0?'+ ':'− ')+BRL(Math.abs(m.v))+'</span><button type="button" class="x" data-cxm="'+esc(c.id)+':'+esc(m.id)+'" aria-label="Excluir movimentação">'+IC_D+'</button></div>').join(''):'<p class="vazio" style="margin:12px 0 0;font-size:.85rem">Nenhuma movimentação ainda. Guarde um valor para começar.</p>')
   +'</div>';
@@ -4005,20 +4247,21 @@ function dspFillCats(){['dfC','daC'].forEach(id=>{const s=$(id),v=s.value;s.inne
 function dfUpd(){const v=pn($('dfV').value),n=Math.max(1,Math.min(60,parseInt($('dfN').value)||1)),cur=Math.max(1,Math.min(n,parseInt($('dfAt').value)||1));$('dfTot').textContent=v>0?'Total: '+BRL(v*n)+' ('+n+' × '+BRL(v)+')'+(cur>1?' · parcela atual '+cur+'/'+n:''):''}
 function renderDspList(){
   const m0=$('mes').value;
-  $('dList').innerHTML=dsp.length?'<ul class="list">'+dsp.map(r=>{
-    const ms=dspMonths(r),i=ms.indexOf(m0),tot=ms.reduce((t,m)=>t+r.v[m],0),nx=ms.find(m=>m>=m0),rest=ms.filter(m=>m>=m0).reduce((t,m)=>t+r.v[m],0),
-    sit=!ms.length?'sem parcelas':i>=0?'parcela '+(i+1)+'/'+ms.length+' neste mês':nx?'próxima: '+cLab(nx)+' ('+(ms.indexOf(nx)+1)+'/'+ms.length+')':'quitada',id=esc(r.id);
-    return '<li style="grid-template-columns:1fr auto auto"><span class="ds"><b>'+esc(r.desc)+'</b><span style="display:block">'+esc(ci(r.cat))+(r.fp&&FPM[r.fp]?' · '+esc(FPM[r.fp]):'')+' · dia '+(r.dia||1)+' · '+sit+'</span><span style="display:block">Total '+BRL(tot)+' · falta '+BRL(rest)+'</span>'+(r.obs?'<span class="ob">📝 '+esc(r.obs)+'</span>':'')+'</span><span class="v despesa">'+(i>=0?'−'+BRL(r.v[m0]):'—')+'</span><span><button class="x" data-de="'+id+'" aria-label="Editar na tabela" title="Editar na tabela">'+IC_E+'</button><button class="x" data-dx="'+id+'" aria-label="Excluir despesa">'+IC_D+'</button></span></li>'
+  $('dList').innerHTML=dsp.length?'<ul class="dsl">'+dsp.map(r=>{
+    const ms=dspMonths(r),n=ms.length,i=ms.indexOf(m0),tot=ms.reduce((t,m)=>t+r.v[m],0),nx=ms.find(m=>m>=m0),rest=ms.filter(m=>m>=m0).reduce((t,m)=>t+r.v[m],0),
+    sit=!n?'sem parcelas':i>=0?'parcela '+(i+1)+'/'+n+' neste mês':nx?'próxima: '+cLab(nx)+' ('+(ms.indexOf(nx)+1)+'/'+n+')':'quitada',id=esc(r.id),pago=Math.max(0,tot-rest),
+    pq='Parcelada '+(i>=0?(i+1)+'/'+n:n+'x');
+    return '<li class="dsx"><div class="dx-in"><div class="dx-hd"><span class="dx-ic">'+esc(ci(r.cat).split(' ')[0])+'</span><div class="dx-nm"><b>'+esc(r.desc)+'</b><span class="dx-pq">'+pq+'</span><small>'+esc(ci(r.cat))+(r.fp&&FPM[r.fp]?' · '+esc(FPM[r.fp]):'')+' · dia '+(r.dia||1)+' · '+sit+'</small>'+(r.obs?'<small>📝 '+esc(r.obs)+'</small>':'')+'</div><div class="dx-v">'+(i>=0?'−'+BRL(r.v[m0]):'—')+'<small>falta '+BRL(rest)+'</small></div><span class="dx-ac"><button class="x dx-ib" data-de="'+id+'" aria-label="Editar na tabela" title="Editar na tabela">'+IC_E+'</button><button class="x dx-ib" data-dx="'+id+'" aria-label="Excluir despesa">'+IC_D+'</button></span></div><div class="dx-r2"><div class="dx-bar"><i style="width:'+(tot>0?Math.round(pago/tot*100):0)+'%"></i></div><span class="dx-bl">Pago <b>'+BRL(pago)+'</b> de <b>'+BRL(tot)+'</b></span></div></div></li>'
   }).join('')+'</ul>':'<p class="vazio">Nenhuma despesa parcelada ainda.</p>';
 }
 function renderDspTab(){
   const m0=$('mes').value,ms=dspCols();
   $('dtIni').textContent=cLab(m0).replace('/',' de 20').replace(/^(\w)/,x=>x.toUpperCase());
-  if(!dsp.length){$('dtTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhuma despesa ainda. Adicione abaixo.</p>';return}
+  if(!dsp.length){$('dtTab').innerHTML='<p class="vazio" style="padding:12px;margin:0">Nenhuma despesa ainda. Adicione acima.</p>';return}
   const cur=m=>m===m0?' class="cur"':'',th=ms.map(m=>'<th'+cur(m)+'>'+cLab(m)+'</th>').join('');
   const body=dsp.map(r=>{
     const lst=cats.despesa.includes(r.cat)?cats.despesa:cats.despesa.concat(r.cat);
-    return '<tr data-id="'+esc(r.id)+'"><td><input class="cd" value="'+esc(r.desc)+'" maxlength="60" aria-label="Descrição"></td><td><select class="dcat" aria-label="Categoria">'+lst.map(c=>'<option value="'+esc(c)+'"'+(c===r.cat?' selected':'')+'>'+esc(ci(c))+'</option>').join('')+'</select></td><td><input class="ddia" type="number" min="1" max="31" value="'+(r.dia||1)+'" aria-label="Dia do vencimento"></td>'+ms.map(m=>'<td'+cur(m)+'>'+(priv?'<span>'+(r.v[m]?BRL(r.v[m]):'')+'</span>':'<input class="dc" data-m="'+m+'" inputmode="decimal" value="'+(r.v[m]?String(r.v[m]).replace('.',','):'')+'" aria-label="Valor de '+cLab(m)+'">')+'</td>').join('')+'<td class="rt"><b>'+BRL(dspTot(r))+'</b></td><td><button class="x" data-dx="'+esc(r.id)+'" aria-label="Excluir despesa">'+IC_D+'</button></td></tr>'}).join('');
+    return '<tr data-id="'+esc(r.id)+'"><td><input class="cd" value="'+esc(r.desc)+'" maxlength="60" aria-label="Descrição"></td><td><div class="dq-tcw"><span class="dq-tci" aria-hidden="true">'+esc(ci(r.cat).split(' ')[0])+'</span><select class="dcat" aria-label="Categoria">'+lst.map(c=>'<option value="'+esc(c)+'"'+(c===r.cat?' selected':'')+'>'+esc(ci(c))+'</option>').join('')+'</select></div></td><td><input class="ddia" type="number" min="1" max="31" value="'+(r.dia||1)+'" aria-label="Dia do vencimento"></td>'+ms.map(m=>'<td'+cur(m)+'>'+(priv?'<span>'+(r.v[m]?BRL(r.v[m]):'')+'</span>':'<input class="dc" data-m="'+m+'" inputmode="decimal" value="'+(r.v[m]?String(r.v[m]).replace('.',','):'')+'" aria-label="Valor de '+cLab(m)+'">')+'</td>').join('')+'<td class="rt"><b>'+BRL(dspTot(r))+'</b><small class="dq-np">'+dspMonths(r).length+'x</small></td><td><button class="x" data-dx="'+esc(r.id)+'" aria-label="Excluir despesa">'+IC_D+'</button></td></tr>'}).join('');
   const foot='<tr><td>Soma do mês</td><td></td><td></td>'+ms.map(m=>'<td data-m="'+m+'"'+cur(m)+'>'+BRL(dspSum(m))+'</td>').join('')+'<td id="dgt">'+BRL(dsp.reduce((t,r)=>t+dspTot(r),0))+'</td><td></td></tr>';
   $('dtTab').innerHTML='<table class="ct"><thead><tr><th>Descrição</th><th>Categoria</th><th>Dia</th>'+th+'<th>Valor total</th><th></th></tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot></table>';
 }
@@ -4590,6 +4833,39 @@ sync();
 <script>
 /* Meus cartões: 3 colunas em telas largas, 2 no celular */
 try{matchMedia('(min-width:761px)').addEventListener('change',function(){if(typeof render==='function')render()})}catch(e){}
+</script>
+<script>
+/* Despesas parceladas: botões − e + das parcelas */
+document.querySelectorAll('.dq-pm').forEach(function(b){b.onclick=function(){var i=document.getElementById(b.dataset.for),mn=+i.min||1,mx=+i.max||60,c=parseInt(i.value),v=Math.max(mn,Math.min(mx,isNaN(c)?mn:c+(+b.dataset.s)));i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}});
+</script>
+<script>
+/* Despesas parceladas: categorias com ícones (Normal: gaveta; Tabela: lista suspensa) */
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function sp(v){var t=ci(v),k=t.indexOf(' ');return [t.slice(0,k),t.slice(k+1)]}
+ function sync(selId,gId,iId,nId){var sel=$(selId),g=$(gId);if(!sel||!g)return;
+  var vs=[].map.call(sel.options,function(o){return o.value});
+  if(g.dataset.k!==vs.join('|')){g.dataset.k=vs.join('|');g.innerHTML=vs.map(function(v){var p=sp(v);return '<button type="button" data-c="'+esc(v)+'" aria-pressed="false"><span>'+esc(p[0])+'</span><i>'+esc(p[1])+'</i></button>'}).join('')}
+  var v=sel.value,p=v?sp(v):['🏷️','—'];$(iId).textContent=p[0];$(nId).textContent=p[1];
+  [].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.c===v))})}
+ function all(){sync('dfC','dqCg','dqCi','dqCn');sync('daC','daCg','daCi','daCn')}
+ ['dfC','daC'].forEach(function(id){var e=$(id);if(e)new MutationObserver(all).observe(e,{childList:true})});
+ $('dqDrh').onclick=function(){var o=$('dqDrw').classList.toggle('open');this.setAttribute('aria-expanded',String(o))};
+ $('dqCg').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;$('dfC').value=b.dataset.c;all();setTimeout(function(){$('dqDrw').classList.remove('open');$('dqDrh').setAttribute('aria-expanded','false')},160)};
+ function pop(o){$('daCp').hidden=!o;$('daCb').setAttribute('aria-expanded',String(o))}
+ $('daCb').onclick=function(e){e.stopPropagation();pop($('daCp').hidden)};
+ $('daCg').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;$('daC').value=b.dataset.c;all();pop(false)};
+ document.addEventListener('click',function(e){if(!$('daCp').hidden&&!$('daCp').contains(e.target))pop(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('daCp').hidden){pop(false);$('daCb').focus()}});
+ $('dtTab').addEventListener('change',function(e){var t=e.target;if(t.classList&&t.classList.contains('dcat')){var ic=t.previousElementSibling;if(ic)ic.textContent=sp(t.value)[0]}});
+ all();
+})();
+</script>
+<script>try{cxTint()}catch(e){}</script>
+<script>
+/* Crediários: marcar a linha como conta de terceiros */
+document.getElementById('cTab').addEventListener('click',function(e){var b=e.target.closest('[data-tm]');if(!b)return;var tr=b.closest('tr[data-id]'),c=tr&&cred.find(function(x){return x.id===tr.dataset.id});if(!c)return;
+ if(c.terc)delete c.terc;else c.terc=true;tr.classList.toggle('terc',!!c.terc);b.setAttribute('aria-pressed',String(!!c.terc));save()});
 </script>
 </body>
 </html>
