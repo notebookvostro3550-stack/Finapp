@@ -1775,6 +1775,64 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 #dList .dx-ib:hover{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
 @media(max-width:560px){#dList li.dsx::after{display:none}}
 </style>
+<style id="cadX">
+/* Cadernetas no padrao das Despesas parceladas: celulas com contorno e a cor da caderneta */
+#cadSec{position:relative}
+#cadSec .gcb{top:12px;right:12px}
+#cadSec .gcp{top:64px}
+.cd-wall{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;padding:8px 0 4px}
+.cd-nb.cd-x{min-height:0;padding:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 85%,var(--ln));background:radial-gradient(120% 170% at 100% 50%,color-mix(in srgb,var(--c) 52%,transparent),transparent 64%),linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 20%,var(--sf)));box-shadow:none}
+.cd-nb.cd-x::before{display:none}
+.cd-nb.cd-x::after{content:"";position:absolute;right:130px;top:50%;width:70px;height:70px;transform:translateY(-50%) rotate(-8deg);background:var(--c);opacity:.16;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h12v20l-3-2-3 2-3-2-3 2z'/%3E%3Cpath d='M9 7h6M9 11h6M9 15h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h12v20l-3-2-3 2-3-2-3 2z'/%3E%3Cpath d='M9 7h6M9 11h6M9 15h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.cd-nb.cd-x>*{margin-left:0}
+.cd-nb.cd-x .dx-in{position:relative;z-index:1;padding:9px 14px 8px;display:block;margin:0}
+.cd-nb.cd-x .dx-hd{display:flex;gap:9px;align-items:flex-start}
+.cd-nb.cd-x .dx-ic{width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 40%,transparent);font-size:.95rem}
+.cd-nb.cd-x .dx-nm{flex:1;min-width:0}
+.cd-nb.cd-x .dx-nm b{display:inline;font-size:.98rem;line-height:1.2;color:var(--ink);word-break:normal;overflow-wrap:anywhere;padding-right:0!important}
+.cd-nb.cd-x .dx-bl b{font-size:inherit}.cd-nb.cd-x .dx-nm small,.cd-nb.cd-x .dx-v small{font-size:.74rem}.cd-nb.cd-x .dx-v small{font-size:.66rem}
+.cd-nb.cd-x .dx-pq{display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--sf));color:var(--ink);font-size:.68rem;font-weight:800;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.cd-nb.cd-x .dx-nm small{display:block;color:var(--mut);font-size:.74rem;margin-top:1px;line-height:1.3}
+.cd-nb.cd-x .dx-v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;flex:none;color:var(--exp)}
+.cd-nb.cd-x .dx-v small{display:block;font-size:.66rem;font-weight:600;color:var(--mut);margin-top:1px}
+.cd-nb.cd-x .dx-r2{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cd-nb.cd-x .dx-bar{flex:1;min-width:40px;height:5px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden}
+.cd-nb.cd-x .dx-bar i{display:block;height:100%;background:var(--c);border-radius:999px}
+.cd-nb.cd-x .dx-bar i.cd-ca{background:var(--ak)}.cd-nb.cd-x .dx-bar i.cd-ce{background:var(--exp)}
+.cd-nb.cd-x .dx-bl{font-size:.68rem;color:var(--mut);white-space:nowrap}.cd-nb.cd-x .dx-bl b{color:var(--ink);font-weight:700}
+.cd-nb.cd-x .dx-ac{position:static!important;display:flex;gap:2px;flex:none;margin:0}
+@media(max-width:560px){.cd-nb.cd-x::after{display:none}.cd-wall{grid-template-columns:1fr}}
+/* detalhe da caderneta */
+.cd-dt{position:relative}
+.cd-dt .gcp{top:62px;right:0}
+.cd-hd{border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 85%,var(--ln));border-left:1px solid color-mix(in srgb,var(--c) 85%,var(--ln));background:radial-gradient(120% 170% at 100% 50%,color-mix(in srgb,var(--c) 52%,transparent),transparent 64%),linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 20%,var(--sf)))}
+.cd-pie{display:grid;place-items:center;padding:0}.cd-pie[aria-expanded="true"]{background:var(--c);color:#fff;border-color:transparent}
+.cd-sc{border:1px solid color-mix(in srgb,var(--c) 60%,var(--ln));background:linear-gradient(120deg,color-mix(in srgb,var(--c) 22%,var(--sf)),color-mix(in srgb,var(--c) 10%,var(--sf)))}
+.cd-sc.t{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 22%,var(--sf)))}
+.cd-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.cd-kp>span{border:1px solid color-mix(in srgb,var(--c) 50%,var(--ln));border-radius:12px;padding:7px 10px;background:color-mix(in srgb,var(--c) 10%,var(--sf));min-width:0}
+.cd-kp small{display:block;font-size:.68rem;font-weight:600;color:var(--mut)}.cd-kp b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums}
+.cd-kp em{display:block;font-style:normal;font-size:.68rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.cd-kp{grid-template-columns:repeat(2,1fr)}}
+.cd-prog{background:color-mix(in srgb,var(--c) 20%,var(--sf))}.cd-prog i{background:var(--c)}
+.cd-mt{border:1px solid color-mix(in srgb,var(--c) 50%,var(--ln));background:color-mix(in srgb,var(--c) 10%,var(--sf))}
+.cd-paper{background:transparent;border:0;padding:0}
+.cd-dh{padding:10px 2px 3px}
+.cd-it{height:auto;min-height:44px;margin:0 0 5px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln));border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 18%,var(--sf)),color-mix(in srgb,var(--c) 8%,var(--sf)))}
+.cd-it.cf{border-color:color-mix(in srgb,var(--inc) 55%,var(--ln))}
+.cd-it .cd-dsb{height:auto;min-height:34px;font-weight:600}
+.cd-ck.on{background:var(--c);border-color:var(--c)}
+.cd-hist{border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--c) 8%,var(--sf))}
+.cd-qa{padding:8px;border:1px solid color-mix(in srgb,var(--c) 50%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--sf))}
+.cd-pf{border-color:var(--c)}
+/* painel de consumo (mesmo metodo dos cartoes) */
+.cg-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.cg-nav b{min-width:130px;text-align:center;font-size:.9rem}
+.cg-nav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.1rem}
+.cg-nav button:hover{border-color:var(--tab)}
+.gcp [data-cgsel]{width:100%;margin-bottom:10px}
+.cg-tt{font-size:.82rem;color:var(--mut);margin:0 0 8px}.cg-tt b{color:var(--ink)}
+</style>
 <style id="dspPop">
 /* Despesas parceladas: mesmo layout e cores do popup de lançamento (Despesa) */
 #dForm,#dTbl .dq{--k:var(--exp);--kx:#fff;--sf2:color-mix(in srgb,var(--ink) 6%,var(--sf))}
@@ -2170,7 +2228,7 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 <div id="cadDet" hidden></div>
 <div class="stack" id="cartGrid">
     <section id="mcSec"><button type="button" id="gcBtn" class="gcb" aria-haspopup="dialog" aria-expanded="false" aria-controls="gcPan" title="Gastos por categoria" aria-label="Gastos por categoria"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></button><div id="gcPan" class="gcp" role="dialog" aria-label="Gastos por categoria" hidden><div class="gch"><b>Gastos por categoria</b><button type="button" id="gcX" aria-label="Fechar">✕</button></div><select id="gf" aria-label="Filtrar por cartão"></select><div id="gcat"></div></div><h2 data-i="💳">Meus cartões</h2><p class="vazio" style="margin:0 0 4px;font-size:.82rem">Toque em um cartão para ir direto à fatura.</p><div id="clist" class="wallet"></div></section>
-    <section id="cadSec"><h2 data-i="🧾">Cadernetas</h2><p class="vazio" style="margin:0 0 4px;font-size:.82rem">Compras anotadas (mercearia, padaria…) e pagas uma vez por mês.</p><div id="cadlist"></div></section>
+    <section id="cadSec"><button type="button" class="gcb" data-cgb aria-haspopup="dialog" aria-expanded="false" title="Consumo por item" aria-label="Consumo por item"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></button><div class="gcp" data-cgp role="dialog" aria-label="Consumo por item" hidden></div><h2 data-i="🧾">Cadernetas</h2><p class="vazio" style="margin:0 0 4px;font-size:.82rem">Compras anotadas (mercearia, padaria…) e pagas uma vez por mês.</p><div id="cadlist"></div></section>
   <div class="grid" style="grid-template-columns:1fr">
   <div class="stack">
     <section><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px"><h2 data-i="📆" style="margin:0">Faturas que vencem no mês</h2><button type="button" class="add-b" id="foldAll" style="padding:6px 12px;font-size:.85rem" hidden>Recolher todas</button></div><div id="fat"></div></section>
@@ -3621,8 +3679,10 @@ function cdDetail(){
   else{let last='';rows.forEach(x=>{if(x.d!==last){last=x.d;const sub=rows.filter(y=>y.d===x.d).reduce((a,y)=>a+y.v,0);ls+='<div class="cd-dh"><span>'+(x.d===h?'Hoje · ':'')+x.d.slice(8)+'/'+x.d.slice(5,7)+'</span><span>'+BRL(sub)+'</span></div>'}ls+='<div class="cd-it'+(x.ck?' cf':'')+(x.id===cdNew?' nw':'')+'"><button type="button" class="cd-ck'+(x.ck?' on':'')+'" data-cdck="'+esc(x.id)+'" aria-label="Conferida" title="Conferida com a nota do mercado">✓</button><button type="button" class="cd-dsb" data-cded="'+esc(x.id)+'" title="Editar compra">'+esc(x.s)+'</button><span class="cd-v">'+BRL(x.v)+'</span><span class="cd-ia"><button type="button" class="cd-ib" data-cded="'+esc(x.id)+'" aria-label="Editar compra" title="Editar compra">'+IC_E+'</button><button type="button" class="cd-ib dl" data-cdxd="'+esc(x.id)+'" aria-label="Excluir compra" title="Excluir compra">'+IC_D+'</button></span></div>'});ls='<div class="cd-paper">'+ls+'</div>'}
   cdNew='';
   const ms=[-5,-4,-3,-2,-1,0].map(k=>cdMA(m,k)),vs=ms.map(z=>cdTot(bk.id,z)),mx=Math.max(bk.meta||0,...vs,1)*1.08,nck=all.filter(x=>x.ck).length;
-  return '<button type="button" class="cd-back" data-cd="back">‹ Cartões</button><div style="--c:'+bk.cor+'"><div class="cd-hd"><div><b>🧾 '+esc(bk.nome)+'</b><small>vence todo dia '+bk.venc+(bk.meta>0?' · meta '+BRL(bk.meta):'')+'</small></div><span class="cd-sp"></span><div class="cd-mn"><button type="button" data-cd="prev" aria-label="Mês anterior">‹</button><b>'+cdMn(m)+'</b><button type="button" data-cd="next" aria-label="Próximo mês">›</button></div><button type="button" class="cd-gear" data-cd="gear" aria-label="Editar caderneta" title="Editar caderneta">⚙</button><button type="button" class="cd-ib dl" data-cddel="'+esc(bk.id)+'" aria-label="Excluir caderneta" title="Excluir caderneta">'+IC_D+'</button></div>'
+  const vals=all.map(x=>x.v),kmax=all.length?all.reduce((a,x)=>x.v>a.v?x:a,all[0]):null,kmed=all.length?t/all.length:0;
+  return '<button type="button" class="cd-back" data-cd="back">‹ Cartões</button><div class="cd-dt" style="--c:'+bk.cor+'"><div class="cd-hd"><div><b>🧾 '+esc(bk.nome)+'</b><small>vence todo dia '+bk.venc+(bk.meta>0?' · meta '+BRL(bk.meta):'')+'</small></div><span class="cd-sp"></span><div class="cd-mn"><button type="button" data-cd="prev" aria-label="Mês anterior">‹</button><b>'+cdMn(m)+'</b><button type="button" data-cd="next" aria-label="Próximo mês">›</button></div><button type="button" class="cd-gear cd-pie" data-cgb aria-haspopup="dialog" aria-expanded="false" aria-label="Consumo por item" title="Consumo por item">'+CG_ICO+'</button><button type="button" class="cd-gear" data-cd="gear" aria-label="Editar caderneta" title="Editar caderneta">⚙</button><button type="button" class="cd-ib dl" data-cddel="'+esc(bk.id)+'" aria-label="Excluir caderneta" title="Excluir caderneta">'+IC_D+'</button></div><div class="gcp cg-p" role="dialog" aria-label="Consumo por item" data-cgb-bk="'+esc(bk.id)+'" hidden></div>'
   +'<div class="cd-sm"><div class="cd-sc t"><small>Total do mês'+(s?'<span class="cd-st '+s[0]+'">'+s[1]+'</span>':'')+'</small><b>'+BRL(t)+'</b><small>vence '+cdBr(cdDue(bk,m))+'</small></div><div class="cd-sc"><small>Já pago</small><b>'+BRL(pg)+'</b></div><div class="cd-sc f'+(l<=.005?' ok':'')+'"><small>Falta pagar</small><b>'+BRL(Math.max(0,l))+'</b></div></div>'
+  +'<div class="cd-kp"><span><small>Compras</small><b>'+all.length+'</b></span><span><small>Média por compra</small><b>'+BRL(kmed)+'</b></span><span><small>Maior compra</small><b>'+(kmax?BRL(kmax.v):'—')+'</b>'+(kmax?'<em>'+esc(kmax.s)+'</em>':'')+'</span><span><small>Conferidas</small><b>'+nck+'/'+all.length+'</b></span></div>'
   +'<div class="cd-prog" title="Pago do total"><i style="width:'+(t>0?Math.min(100,pg/t*100):0)+'%"></i></div>'
   +(bk.meta>0?'<div class="cd-mt"><div class="cd-mh"><span>Meta de compras · '+BRL(bk.meta)+'</span><b class="'+M.c+'">'+Math.round(M.p)+'%</b></div><div class="cd-mbar"><i class="'+M.c+'" style="width:'+Math.min(100,M.p)+'%"></i><u></u></div><small>'+(t<=bk.meta?'Ainda dá para comprar '+BRL(bk.meta-t)+' neste mês':'Passou '+BRL(t-bk.meta)+' da meta')+'</small></div>':'<button type="button" class="cd-goal" data-cd="meta">+ Definir meta mensal de compras</button>')
   +(pl>.005?'<div class="cd-warn"><span>⚠ Ainda falta <b>'+BRL(pl)+'</b> de '+CDMS[+pm.slice(5,7)-1]+' (venceu em '+cdBr(cdDue(bk,pm))+')</span><button type="button" data-cdgo="'+pm+'">Ver</button></div>':'')
@@ -3639,9 +3699,40 @@ function cdRender(){
   g.hidden=!!cdV;d.hidden=!cdV;
   if(cdV){d.innerHTML=cdDetail();return}
   const act=cad.filter(b=>!b.arq),old=cad.filter(b=>b.arq),m=nowS(0).slice(0,7);
-  const nb=b=>{const t=cdTot(b.id,m),pg=cdPd(b.id,m),M=cdMeta(b,m),op=cdOpen(b.id);return '<div class="cd-nb'+(b.arq?' cd-old':'')+'" role="link" tabindex="0" style="--c:'+esc(b.cor)+'" data-cdo="'+esc(b.id)+'" aria-label="Abrir caderneta '+esc(b.nome)+'"><span class="cd-tg">'+(b.arq?'Arquivada':'Caderneta')+'</span><span class="cd-act"><button type="button" class="cd-ib" data-cdedit="'+esc(b.id)+'" aria-label="Editar caderneta" title="Editar caderneta">'+IC_E+'</button><button type="button" class="cd-ib dl" data-cddel="'+esc(b.id)+'" aria-label="Excluir caderneta" title="Excluir caderneta">'+IC_D+'</button></span><b>'+esc(b.nome)+'</b><small>vence todo dia '+b.venc+'</small><span class="cd-am">'+BRL(op)+'</span><small>em aberto</small><div class="cd-br"><i class="'+(b.meta>0?M.c:'')+'" style="width:'+(b.meta>0?Math.min(100,M.p):(t>0?Math.min(100,pg/t*100):0))+'%"></i></div>'+(b.meta>0?'<small class="cd-mp '+M.c+'">'+Math.round(M.p)+'% da meta · '+BRL(b.meta)+'</small>':'')+'</div>'};
+  const nb=b=>{const t=cdTot(b.id,m),pg=cdPd(b.id,m),M=cdMeta(b,m),op=cdOpen(b.id),nc=cadi.filter(x=>x.b===b.id&&x.d.startsWith(m)).length,sx=cdSta(b,m);return '<div class="cd-nb cd-x'+(b.arq?' cd-old':'')+'" role="link" tabindex="0" style="--c:'+esc(b.cor)+'" data-cdo="'+esc(b.id)+'" aria-label="Abrir caderneta '+esc(b.nome)+'"><div class="dx-in"><div class="dx-hd"><span class="dx-ic">🧾</span><div class="dx-nm"><b>'+esc(b.nome)+'</b><span class="dx-pq">'+(b.arq?'Arquivada':'Caderneta')+'</span><small>vence todo dia '+b.venc+' · '+nc+(nc===1?' compra':' compras')+' em '+cdMc(m)+(sx?' · '+sx[1]:'')+'</small></div><div class="dx-v">'+BRL(op)+'<small>em aberto</small></div><span class="dx-ac cd-act"><button type="button" class="cd-ib" data-cdedit="'+esc(b.id)+'" aria-label="Editar caderneta" title="Editar caderneta">'+IC_E+'</button><button type="button" class="cd-ib dl" data-cddel="'+esc(b.id)+'" aria-label="Excluir caderneta" title="Excluir caderneta">'+IC_D+'</button></span></div><div class="dx-r2"><div class="dx-bar"><i class="'+(b.meta>0?M.c:'')+'" style="width:'+(b.meta>0?Math.min(100,M.p):(t>0?Math.min(100,pg/t*100):0))+'%"></i></div><span class="dx-bl">'+(b.meta>0?'<b>'+Math.round(M.p)+'%</b> da meta de <b>'+BRL(b.meta)+'</b>':'Pago <b>'+BRL(pg)+'</b> de <b>'+BRL(t)+'</b>')+'</span></div></div></div>'};
   w.innerHTML='<div class="cd-wall">'+act.map(nb).join('')+(cdArq?old.map(nb).join(''):'')+'<button type="button" class="cd-nb cd-add" data-cd="new"><span class="wp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Nova caderneta</span></button></div>'+(old.length?'<button type="button" class="cd-lk" data-cd="arq">'+(cdArq?'Ocultar arquivadas':'Arquivadas ('+old.length+')')+'</button>':'');
 }
+const CG_ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>';
+let cgM=null;
+function cgFill(p,fixed){
+  const m=cgM||cdM,sel=p.querySelector('[data-cgsel]'),bid=fixed||(sel?sel.value:'');
+  const by={},lb={};cadi.filter(x=>x.d.startsWith(m)&&(!bid||x.b===bid)&&cdBk(x.b)).forEach(x=>{const k=x.s.trim().toLowerCase();lb[k]=lb[k]||x.s.trim();by[k]=(by[k]||0)+x.v});
+  const ord=Object.entries(by).sort((a,b)=>b[1]-a[1]),tt=ord.reduce((a,x)=>a+x[1],0),bk=bid?cdBk(bid):null,hu=bk?bk.cor:null;
+  let a=0,arcs='',rows='';
+  const cl=i=>hu?'color-mix(in srgb,'+hu+' '+Math.max(30,100-i*13)+'%,var(--sf))':'hsl('+(i*47+150)+' 45% 50%)';
+  ord.forEach(([k,v],i)=>{const l=v/tt*251.327;arcs+='<circle cx="50" cy="50" r="40" fill="none" stroke="'+cl(i)+'" stroke-width="16" stroke-dasharray="'+l+' '+(251.327-l)+'" stroke-dashoffset="'+(-a)+'"/>';a+=l;
+   rows+='<div class="bar"><div class="t"><span>'+esc(lb[k])+'</span><span>'+BRL(v)+' · '+Math.round(v/tt*100)+'%</span></div><div class="b"><i style="width:'+(v/tt*100)+'%;background:'+cl(i)+'"></i></div></div>'});
+  const ch=tt?'<div class="donut"><svg viewBox="0 0 100 100" role="img" aria-label="Consumo por item"><g transform="rotate(-90 50 50)">'+arcs+'</g></svg><div style="flex:1;min-width:200px">'+rows+'</div></div>':'<p class="vazio">Nenhuma compra anotada em '+CDMS[+m.slice(5,7)-1]+'.</p>';
+  p.innerHTML='<div class="gch"><b>Consumo por item</b><button type="button" data-cgx aria-label="Fechar">✕</button></div><div class="cg-nav"><button type="button" data-cgm="-1" aria-label="Mês anterior">‹</button><b>'+cdMn(m)+'</b><button type="button" data-cgm="1" aria-label="Próximo mês">›</button></div>'
+   +(fixed?'':'<select data-cgsel aria-label="Filtrar por caderneta"><option value="">Todas as cadernetas</option>'+cad.map(b=>'<option value="'+esc(b.id)+'"'+(b.id===bid?' selected':'')+'>'+esc(b.nome)+'</option>').join('')+'</select>')
+   +(tt?'<div class="cg-tt">Total <b>'+BRL(tt)+'</b> · '+ord.length+(ord.length===1?' item':' itens')+'</div>':'')+ch;
+  p._bid=bid}
+function cgToggle(btn){
+  const host=btn.closest('#cadSec,#cadDet'),p=host.querySelector('.gcp');if(!p)return;
+  const open=p.hidden;document.querySelectorAll('.gcp[data-cgp],.cg-p').forEach(x=>{if(x!==p)x.hidden=true});
+  document.querySelectorAll('[data-cgb]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(open){cgM=host.id==='cadDet'?cdM:nowS(0).slice(0,7);cgFill(p,p.dataset.cgbBk||null)}
+  p.hidden=!open;btn.setAttribute('aria-expanded',String(open))}
+function cgClick(e){
+  const b=e.target.closest('[data-cgb]');if(b){e.stopPropagation();cgToggle(b);return true}
+  const p=e.target.closest('.gcp[data-cgp],.cg-p');if(!p)return false;
+  if(e.target.closest('[data-cgx]')){p.hidden=true;const bb=p.closest('#cadSec,#cadDet').querySelector('[data-cgb]');if(bb){bb.setAttribute('aria-expanded','false');bb.focus()}return true}
+  const mv=e.target.closest('[data-cgm]');if(mv){cgM=cdMA(cgM||cdM,+mv.dataset.cgm);cgFill(p,p.dataset.cgbBk||null);return true}
+  return true}
+document.addEventListener('click',e=>{if(!e.target.closest('#cadSec,#cadDet')){document.querySelectorAll('.cg-p,.gcp[data-cgp]').forEach(p=>{if(!p.hidden&&!p.contains(e.target)){p.hidden=true}});return}
+  if(!cgClick(e)&&!e.target.closest('.gcp')){document.querySelectorAll('.cg-p,.gcp[data-cgp]').forEach(p=>{p.hidden=true});document.querySelectorAll('[data-cgb]').forEach(b=>b.setAttribute('aria-expanded','false'))}},true);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-cgsel]')){const p=e.target.closest('.gcp');cgFill(p,null)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=[...document.querySelectorAll('.cg-p,.gcp[data-cgp]')].find(x=>!x.hidden);if(p){p.hidden=true;const bb=p.closest('#cadSec,#cadDet').querySelector('[data-cgb]');if(bb){bb.setAttribute('aria-expanded','false');bb.focus()}}}});
 function cdFlowSet(id,m,sv){
   const k='t:cd'+id+'-'+m,old=cadp.filter(q=>q.b===id&&q.m===m),oldSt=st[k];
   if(sv==='pago'){const r=+(cdTot(id,m)-cdPd(id,m)).toFixed(2);if(r>0)cadp.push({id:cdId(),b:id,m,d:nowS(0),v:r});st[k]='pago'}
