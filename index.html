@@ -4441,7 +4441,14 @@ function gsPull(r){
 function gsEmpty(){return !(tx.length||cards.length||buys.length||dsp.length||cad.length||incs.length||cx.length||Object.keys(mainD.sal||{}).length||(mainD.cred||[]).length||(mainD.emp||[]).length)}
 function gsDone(t){gsLast=Date.now();gsMsg((t||'Tudo sincronizado')+' · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}
 function gsErr(e){const m=e&&e.message||'';gsMsg(m==='offline'?'Sem conexão com o Google. Tente de novo quando estiver online.':(m==='auth'||m==='interaction_required'||m==='popup_failed_to_open'||m==='popup_closed'||m==='access_denied'||m==='immediate_failed'||m==='login_required')?'Sessão do Google expirada. Toque em "Sincronizar agora" para reconectar.':'Não foi possível sincronizar ('+m+'). Seus dados continuam salvos neste aparelho.')}
+/* Google nunca abre por cima do PIN: a sincronização automática espera o desbloqueio */
+let gsWaitObs=null;
+function gsLocked(){const l=document.getElementById('lk');return !!(l&&!l.hidden)}
+function gsWaitUnlock(){if(gsWaitObs)return;const l=document.getElementById('lk');if(!l)return;
+  gsWaitObs=new MutationObserver(()=>{if(!l.hidden)return;gsWaitObs.disconnect();gsWaitObs=null;setTimeout(()=>{if(!gsLocked())gsSync(false)},800)});
+  gsWaitObs.observe(l,{attributes:true,attributeFilter:['hidden']})}
 async function gsSync(interactive){
+  if(!interactive&&gsLocked()){gsWaitUnlock();return}
   if(gsBusy)return;gsBusy=true;$('gsConf').hidden=true;
   try{
     if(interactive)await gsToken(true);else if(!(gsTok&&Date.now()<gsExp-60000))await gsToken(false);
