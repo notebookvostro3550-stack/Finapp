@@ -1825,6 +1825,11 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 .cd-hist{border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--c) 8%,var(--sf))}
 .cd-qa{padding:8px;border:1px solid color-mix(in srgb,var(--c) 50%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--sf))}
 .cd-pf{border-color:var(--c)}
+/* folha pautada */
+.cd-nb.cd-x,.cd-hd,.cd-it{--ln2:color-mix(in srgb,var(--c) 17%,transparent)}
+.cd-nb.cd-x{background:repeating-linear-gradient(0deg,transparent 0 19px,var(--ln2) 19px 20px),radial-gradient(120% 170% at 100% 50%,color-mix(in srgb,var(--c) 52%,transparent),transparent 64%),linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 20%,var(--sf)))}
+.cd-hd{background:repeating-linear-gradient(0deg,transparent 0 19px,var(--ln2) 19px 20px),radial-gradient(120% 170% at 100% 50%,color-mix(in srgb,var(--c) 52%,transparent),transparent 64%),linear-gradient(120deg,color-mix(in srgb,var(--c) 42%,var(--sf)),color-mix(in srgb,var(--c) 20%,var(--sf)))}
+.cd-it{background:repeating-linear-gradient(0deg,transparent 0 6px,color-mix(in srgb,var(--c) 45%,transparent) 6px 7px,transparent 7px 44px),linear-gradient(120deg,color-mix(in srgb,var(--c) 18%,var(--sf)),color-mix(in srgb,var(--c) 8%,var(--sf)))}
 /* painel de consumo (mesmo metodo dos cartoes) */
 .cg-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
 .cg-nav b{min-width:130px;text-align:center;font-size:.9rem}
@@ -3709,7 +3714,7 @@ function cgFill(p,fixed){
   const by={},lb={};cadi.filter(x=>x.d.startsWith(m)&&(!bid||x.b===bid)&&cdBk(x.b)).forEach(x=>{const k=x.s.trim().toLowerCase();lb[k]=lb[k]||x.s.trim();by[k]=(by[k]||0)+x.v});
   const ord=Object.entries(by).sort((a,b)=>b[1]-a[1]),tt=ord.reduce((a,x)=>a+x[1],0),bk=bid?cdBk(bid):null,hu=bk?bk.cor:null;
   let a=0,arcs='',rows='';
-  const cl=i=>hu?'color-mix(in srgb,'+hu+' '+Math.max(30,100-i*13)+'%,var(--sf))':'hsl('+(i*47+150)+' 45% 50%)';
+  const cl=i=>'hsl('+(i*47+150)+' 45% 50%)';
   ord.forEach(([k,v],i)=>{const l=v/tt*251.327;arcs+='<circle cx="50" cy="50" r="40" fill="none" stroke="'+cl(i)+'" stroke-width="16" stroke-dasharray="'+l+' '+(251.327-l)+'" stroke-dashoffset="'+(-a)+'"/>';a+=l;
    rows+='<div class="bar"><div class="t"><span>'+esc(lb[k])+'</span><span>'+BRL(v)+' · '+Math.round(v/tt*100)+'%</span></div><div class="b"><i style="width:'+(v/tt*100)+'%;background:'+cl(i)+'"></i></div></div>'});
   const ch=tt?'<div class="donut"><svg viewBox="0 0 100 100" role="img" aria-label="Consumo por item"><g transform="rotate(-90 50 50)">'+arcs+'</g></svg><div style="flex:1;min-width:200px">'+rows+'</div></div>':'<p class="vazio">Nenhuma compra anotada em '+CDMS[+m.slice(5,7)-1]+'.</p>';
