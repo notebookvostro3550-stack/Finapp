@@ -1784,6 +1784,45 @@ td.ul{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 #lista li.fx .fx-pq.pq-ac,#dList .dx-pq.pq-ac,.rsl .pq.pq-ac{background:color-mix(in srgb,var(--ac) 14%,var(--sf));color:var(--ac);border:1px dashed color-mix(in srgb,var(--ac) 60%,transparent)}
 .rsl .pq.pq-ac{margin-left:6px}
 </style>
+<style id="visSal">
+/* Salário: células com identidade (cálculo, tabela, empréstimos, crediários) */
+#v-salario section.scalc{--sx:#4A63D8}
+#v-salario section:has(#sTab){--sx:#16845B}
+#eSec{--sx:#7C3AED}
+#cSec{--sx:#0E8F9A}
+#v-salario section.scalc,#v-salario section:has(#sTab),#eSec,#cSec{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--sx) 55%,var(--ln));border-top:4px solid var(--sx);background:linear-gradient(180deg,color-mix(in srgb,var(--sx) 16%,var(--sf)) 0,var(--sf) 170px);box-shadow:0 8px 22px color-mix(in srgb,var(--sx) 16%,transparent)}
+#v-salario section h2{display:flex;align-items:center;gap:2px}
+#v-salario section h2 .ic{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--sx);color:#fff;stroke:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--sx) 40%,transparent);margin-right:6px;box-sizing:border-box;flex:none}
+/* proventos / descontos */
+.sgp{--fp:#16845B;border:1px solid color-mix(in srgb,var(--fp) 60%,var(--ln));border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--fp) 16%,var(--sf)),color-mix(in srgb,var(--fp) 6%,var(--sf)))}
+.sgr .sgp:nth-of-type(2){--fp:#B3382F}
+.sgp legend{background:var(--fp)!important;color:#fff!important;border-radius:999px;padding:2px 12px;font-weight:800;box-shadow:0 2px 6px color-mix(in srgb,var(--fp) 35%,transparent)}
+/* holerite */
+.scalc .sres{border:1px dashed color-mix(in srgb,var(--sx) 60%,var(--ln));background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--sx) 12%,transparent) 27px 28px),color-mix(in srgb,var(--sx) 8%,var(--sf));border-radius:14px}
+.scalc .sres>div{padding:3px 0}
+.scalc .sres>div:last-child{margin-top:4px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--sx) 18%,var(--sf));border:1px solid color-mix(in srgb,var(--sx) 55%,transparent)}
+.scalc .sres .big{color:var(--sx)}
+.scalc .sresw .go{background:linear-gradient(120deg,#4A63D8,#6D4AD8);box-shadow:0 6px 14px rgba(74,99,216,.35)}
+/* tabelas */
+#v-salario .cwrap,#sTab{border:1px solid color-mix(in srgb,var(--sx) 40%,var(--ln));border-radius:12px;overflow:auto}
+#sTab{margin-top:8px}
+#v-salario .cwrap table.ct,#sTab table{border-collapse:separate;border-spacing:0}
+#v-salario .cwrap table.ct thead th,#sTab table thead th{background:color-mix(in srgb,var(--sx) 16%,var(--sf));color:var(--ink);font-weight:800;border-bottom:1px solid color-mix(in srgb,var(--sx) 45%,var(--ln))}
+#v-salario .cwrap table.ct tfoot td{background:color-mix(in srgb,var(--sx) 20%,var(--sf));font-weight:800;border-top:2px solid var(--sx)}
+/* linhas das tabelas do salario e dos emprestimos (crediarios mantem a pintura da linha inteira) */
+#eSec .cwrap table.ct tbody td,#sTab table.fc tbody td{background:color-mix(in srgb,var(--sx) 6%,var(--sf));border-bottom:1px dashed color-mix(in srgb,var(--sx) 30%,var(--ln))}
+#eSec .cwrap table.ct tbody tr:hover td,#sTab table.fc tbody tr:hover td{background:color-mix(in srgb,var(--sx) 13%,var(--sf))}
+#sTab table.fc tbody tr:last-child td{background:color-mix(in srgb,var(--sx) 20%,var(--sf));font-weight:800;border-top:2px solid var(--sx)}
+/* caixa de selecao centralizada */
+#sTab table.fc th:first-child,#sTab table.fc td:first-child{text-align:center;width:48px;padding-left:0;padding-right:0}
+#sTab table.fc td:first-child input[type=checkbox]{display:block;margin:0 auto}
+/* formularios tracejados */
+#v-salario .dq-row{background:color-mix(in srgb,var(--sx) 7%,var(--sf));border:1px dashed color-mix(in srgb,var(--sx) 60%,transparent)}
+#v-salario .dq-row .dq-ig>svg{color:var(--sx);stroke:var(--sx)}
+/* listas vazias */
+#v-salario .vazio.es{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 16px;border:1.5px dashed color-mix(in srgb,var(--sx,#4A63D8) 50%,var(--ln));border-radius:14px;background:color-mix(in srgb,var(--sx,#4A63D8) 6%,transparent);color:var(--mut);font-weight:600}
+#v-salario .vazio.es::before{content:"";width:44px;height:44px;border-radius:50%;background-color:color-mix(in srgb,var(--sx,#4A63D8) 18%,var(--sf));border:1px solid color-mix(in srgb,var(--sx,#4A63D8) 45%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A63D8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:22px}
+</style>
 <style id="cadX">
 /* Cadernetas no padrao das Despesas parceladas: celulas com contorno e a cor da caderneta */
 #cadSec{position:relative}
@@ -4986,6 +5025,12 @@ document.querySelectorAll('.dq-pm').forEach(function(b){b.onclick=function(){var
 /* Crediários: marcar a linha como conta de terceiros */
 document.getElementById('cTab').addEventListener('click',function(e){var b=e.target.closest('[data-tm]');if(!b)return;var tr=b.closest('tr[data-id]'),c=tr&&cred.find(function(x){return x.id===tr.dataset.id});if(!c)return;
  if(c.terc)delete c.terc;else c.terc=true;tr.classList.toggle('terc',!!c.terc);b.setAttribute('aria-pressed',String(!!c.terc));save()});
+</script>
+<script>
+/* listas vazias do Salário ganham o visual de "estado vazio" */
+(function(){const v=document.getElementById('v-salario');if(!v)return;
+const es=()=>v.querySelectorAll('.vazio').forEach(p=>{if(!p.classList.contains('es')&&/^(Nenhum|Nenhuma|Preencha)/.test(p.textContent.trim()))p.classList.add('es')});
+new MutationObserver(es).observe(v,{childList:true,subtree:true});es()})();
 </script>
 </body>
 </html>
