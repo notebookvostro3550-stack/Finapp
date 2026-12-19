@@ -1775,6 +1775,14 @@ html.dkglass #dock{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(
 #dList .dx-ib:hover{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
 @media(max-width:560px){#dList li.dsx::after{display:none}}
 </style>
+<style id="acabaCss">
+/* pílula "Acaba em mês" (despesas parceladas, Fluxo e Resumo) */
+:root{--ac:#9A5B00}
+:root[data-theme="dark"],:root[data-theme="gray"]{--ac:#F2B24A}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#F2B24A}}
+#lista li.fx .fx-pq.pq-ac,#dList .dx-pq.pq-ac,.rsl .pq.pq-ac{background:color-mix(in srgb,var(--ac) 14%,var(--sf));color:var(--ac);border:1px dashed color-mix(in srgb,var(--ac) 60%,transparent)}
+.rsl .pq.pq-ac{margin-left:6px}
+</style>
 <style id="cadX">
 /* Cadernetas no padrao das Despesas parceladas: celulas com contorno e a cor da caderneta */
 #cadSec{position:relative}
@@ -2581,8 +2589,12 @@ function parcInfo(x){
   if(x.kind!=='despesa')return null;const m=PQ.exec(x.titulo||'');if(!m)return null;const k=+m[2],n=+m[3];if(!(n>1&&k>=1&&k<=n))return null;let rv=0;
   if(x.dsp){const r=dsp.find(z=>z.id===x.dsp);if(r){const ms=dspMonths(r);for(let j=k;j<ms.length;j++)rv+=r.v[ms[j]]>0?r.v[ms[j]]:0}}
   else tx.forEach(t=>{if(t.tipo!=='despesa'||t.data<=x.data)return;const q=PQ.exec(t.desc||'');if(q&&q[1]===m[1]&&+q[3]===n)rv+=t.valor});
-  return {base:m[1],k,n,rv};
+  let end='';if(x.dsp){const r=dsp.find(z=>z.id===x.dsp);if(r){const ms=dspMonths(r);if(ms.length)end=ms[ms.length-1]}}
+  if(!end&&x.data)end=addM(x.data.slice(0,8)+'01',n-k).slice(0,7);
+  return {base:m[1],k,n,rv,end};
 }
+function acabaTxt(end,ref){if(!end)return '';const mm=NMS[+end.slice(5,7)-1];return 'Acaba em '+mm+(ref&&((+end.slice(0,4))*12+(+end.slice(5,7))-(+ref.slice(0,4))*12-(+ref.slice(5,7)))>=12?'/'+end.slice(2,4):'')}
+function acabaPill(cls,end,ref){return end?'<span class="'+cls+' pq-ac" title="Última parcela em '+NMS[+end.slice(5,7)-1]+'/'+end.slice(0,4)+'">'+acabaTxt(end,ref)+'</span>':''}
 function pqChip(P,o){const last=P.k===P.n,pct=Math.round(P.k/P.n*100),ic=o.b?'<i class="pring" style="--p:'+pct+'"></i>':(last?IC_FLG:IC_STK);return ' <span class="pq'+(last?' last':P.k===1?' first':'')+'" title="Parcela '+P.k+' de '+P.n+'">'+ic+P.k+'/'+P.n+(last?'<span class="ul">&nbsp;· última</span>':'')+'</span>'}
 function pqExtra(P,o){return (o.a?'<span class="pbar" aria-hidden="true"><i style="width:'+Math.round(P.k/P.n*100)+'%"></i></span>':'')+(P.k<P.n?'<span class="pap">faltam '+(P.n-P.k)+(P.n-P.k===1?' parcela':' parcelas')+(P.rv>0?' · '+BRL(P.rv):'')+'</span>':'')}
 function pvDemo(){
@@ -3817,7 +3829,7 @@ function fxRow(x,s,late,PI){
   else if(pend){if(dif<0){al='Atrasada há '+(-dif)+(dif===-1?' dia':' dias');ac='late'}else if(dif===0){al='Vence hoje';ac='soon'}else if(dif===1){al='Vence amanhã';ac='soon'}else if(dif<=3){al='Vence em '+dif+' dias';ac='soon'}}
   const sg=x.kind==='renda'?'+':'−';let val,vs='';
   if(part){val=quit?'Quitada':'−'+BRL(x.rest);vs='Pago: '+BRL(x.valor-x.rest)}else{val=sg+BRL(x.valor);if(PI)vs=PI.k<PI.n?'restam '+BRL(PI.rv):'quita esta parcela'}
-  const pill=PI?'<span class="fx-pq'+(PI.k===PI.n?' l':'')+'" title="Parcela '+PI.k+' de '+PI.n+'">Parcelada '+PI.k+'/'+PI.n+(PI.k===PI.n?' · última':'')+'</span>':'<span class="fx-tg">'+tag+'</span>';
+  const pill=PI?'<span class="fx-pq'+(PI.k===PI.n?' l':'')+'" title="Parcela '+PI.k+' de '+PI.n+'">Parcelada '+PI.k+'/'+PI.n+(PI.k===PI.n?' · última':'')+'</span>'+acabaPill('fx-pq',PI.end,x.data):'<span class="fx-tg">'+tag+'</span>';
   const sb=SB.map(([v,l])=>{const t=((x.kind==='renda'&&RL[v])||l)+'';return '<button type="button" class="sb '+v+'" data-sk="'+esc(x.k)+'" data-sv="'+v+'" aria-pressed="'+(s===v)+'" title="'+t+'" aria-label="'+t+'">'+t+'</button>'}).join('');
   let btn='';
   if(x.tid)btn='<button class="x fx-ib" data-e="'+x.tid+'" aria-label="Editar lançamento">'+IC_E+'</button><button class="x fx-ib" data-dup="'+x.tid+'" aria-label="Duplicar lançamento">'+IC_C+'</button><button class="x fx-ib" data-id="'+x.tid+'" aria-label="Excluir lançamento">'+IC_D+'</button>';
@@ -4347,7 +4359,7 @@ function renderDspList(){
     const ms=dspMonths(r),n=ms.length,i=ms.indexOf(m0),tot=ms.reduce((t,m)=>t+r.v[m],0),nx=ms.find(m=>m>=m0),rest=ms.filter(m=>m>=m0).reduce((t,m)=>t+r.v[m],0),
     sit=!n?'sem parcelas':i>=0?'parcela '+(i+1)+'/'+n+' neste mês':nx?'próxima: '+cLab(nx)+' ('+(ms.indexOf(nx)+1)+'/'+n+')':'quitada',id=esc(r.id),pago=Math.max(0,tot-rest),
     pq='Parcelada '+(i>=0?(i+1)+'/'+n:n+'x');
-    return '<li class="dsx"><div class="dx-in"><div class="dx-hd"><span class="dx-ic">'+esc(ci(r.cat).split(' ')[0])+'</span><div class="dx-nm"><b>'+esc(r.desc)+'</b><span class="dx-pq">'+pq+'</span><small>'+esc(ci(r.cat))+(r.fp&&FPM[r.fp]?' · '+esc(FPM[r.fp]):'')+' · dia '+(r.dia||1)+' · '+sit+'</small>'+(r.obs?'<small>📝 '+esc(r.obs)+'</small>':'')+'</div><div class="dx-v">'+(i>=0?'−'+BRL(r.v[m0]):'—')+'<small>falta '+BRL(rest)+'</small></div><span class="dx-ac"><button class="x dx-ib" data-de="'+id+'" aria-label="Editar na tabela" title="Editar na tabela">'+IC_E+'</button><button class="x dx-ib" data-dx="'+id+'" aria-label="Excluir despesa">'+IC_D+'</button></span></div><div class="dx-r2"><div class="dx-bar"><i style="width:'+(tot>0?Math.round(pago/tot*100):0)+'%"></i></div><span class="dx-bl">Pago <b>'+BRL(pago)+'</b> de <b>'+BRL(tot)+'</b></span></div></div></li>'
+    return '<li class="dsx"><div class="dx-in"><div class="dx-hd"><span class="dx-ic">'+esc(ci(r.cat).split(' ')[0])+'</span><div class="dx-nm"><b>'+esc(r.desc)+'</b><span class="dx-pq">'+pq+'</span>'+(n?'<span class="dx-pq pq-ac" title="Última parcela em '+cLab(ms[n-1])+'">'+acabaTxt(ms[n-1],m0)+'</span>':'')+'<small>'+esc(ci(r.cat))+(r.fp&&FPM[r.fp]?' · '+esc(FPM[r.fp]):'')+' · dia '+(r.dia||1)+' · '+sit+'</small>'+(r.obs?'<small>📝 '+esc(r.obs)+'</small>':'')+'</div><div class="dx-v">'+(i>=0?'−'+BRL(r.v[m0]):'—')+'<small>falta '+BRL(rest)+'</small></div><span class="dx-ac"><button class="x dx-ib" data-de="'+id+'" aria-label="Editar na tabela" title="Editar na tabela">'+IC_E+'</button><button class="x dx-ib" data-dx="'+id+'" aria-label="Excluir despesa">'+IC_D+'</button></span></div><div class="dx-r2"><div class="dx-bar"><i style="width:'+(tot>0?Math.round(pago/tot*100):0)+'%"></i></div><span class="dx-bl">Pago <b>'+BRL(pago)+'</b> de <b>'+BRL(tot)+'</b></span></div></div></li>'
   }).join('')+'</ul>':'<p class="vazio">Nenhuma despesa parcelada ainda.</p>';
 }
 function renderDspTab(){
@@ -4479,7 +4491,7 @@ function rrow(x){const isF=x.kind==='fatura',isC=!!x.cad,PI=(!isF&&!isC&&x.kind!
   let kc='dsp',tag='Despesa',cor='',ic=ci(x.cat).split(' ')[0];
   if(isC){kc='cad';tag='Caderneta';cor=bk.cor||'#B07A12';ic='🧾'}else if(isF){kc='crt';tag='Cartão';cor=x.cor||'#374151';ic='💳'}else if(PI){kc='par';tag='Parcelada'}else if(x.kind==='renda'){kc='inc';tag='Renda'}
   const dd=x.data.slice(8)+'/'+x.data.slice(5,7),nome=isC?bk.nome:PI?PI.base:x.titulo,sg=x.kind==='renda'?'+':'−';
-  const pill=PI?'<span class="pq'+(PI.k===PI.n?' l':'')+'" title="Parcela '+PI.k+' de '+PI.n+'">'+PI.k+'/'+PI.n+(PI.k===PI.n?' · última':'')+'</span>':'<span class="tg">'+tag+'</span>';
+  const pill=PI?'<span class="pq'+(PI.k===PI.n?' l':'')+'" title="Parcela '+PI.k+' de '+PI.n+'">'+PI.k+'/'+PI.n+(PI.k===PI.n?' · última':'')+'</span>'+acabaPill('pq',PI.end,x.data):'<span class="tg">'+tag+'</span>';
   return '<li class="rr rr-'+kc+'" style="'+(cor?'--c:'+esc(cor)+';':'')+'--ci:'+ccInk(cor||'#374151')+(PI?';--pg:'+Math.round(PI.k/PI.n*100)+'%':'')+'"><span class="ic">'+ic+'</span><span class="dt">'+dd+'</span><span class="ds"><b>'+esc(nome)+'</b>'+pill+'</span><span class="vl">'+sg+BRL(x.valor).replace('R$','R$ ').replace(/\s+/g,' ')+'</span></li>'}
 /* ===== Resumo do mês (só leitura) ===== */
 let RSF='all',RSPOP='';
