@@ -5215,5 +5215,16 @@ window.__vlRun=function(){st();es();gauge()};
 <script>(function(){var KW=(function(){var w='M0 14',i;for(i=0;i<8;i++)w+=' q12.5 -10 25 0 t25 0'.replace(' t25 0','');var p='M0 14';for(i=0;i<8;i++)p+=(i?' t25 0':' q12.5 -10 25 0');return p+' V60 H0Z'})();
 function waves(){document.querySelectorAll('.stp:not(#flux) .stc').forEach(function(c){if(c.querySelector('.kw'))return;c.insertAdjacentHTML('afterbegin','<span class="kw" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="k2" d="'+KW+'" transform="translate(-30 8)"/><path class="k1" d="'+KW+'"/></svg></span>')})}
 new MutationObserver(function(){if(document.body.classList.contains('nv'))waves()}).observe(document.body,{childList:true,subtree:true});window.__vlWaves=waves;})();</script>
+<style id="celB">
+/* celulas coloridas no escuro: cor cheia e profunda, opaca */
+:root[data-theme="dark"] :is(#lista li.fx,.rsl li.rr,#dList li.dsx){background:linear-gradient(115deg,color-mix(in srgb,var(--c) 58%,#0B0F0E),color-mix(in srgb,var(--c) 30%,#0B0F0E))!important;border:1px solid var(--c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px color-mix(in srgb,var(--c) 22%,transparent)!important;color:#fff}
+:root[data-theme="dark"] :is(#lista li.fx,.rsl li.rr)::after{opacity:.18!important;background:#fff!important}
+:root[data-theme="gray"] :is(#lista li.fx,.rsl li.rr,#dList li.dsx){background:linear-gradient(115deg,color-mix(in srgb,var(--c) 58%,#0B0F0E),color-mix(in srgb,var(--c) 30%,#0B0F0E))!important;border:1px solid var(--c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px color-mix(in srgb,var(--c) 22%,transparent)!important;color:#fff}
+:root[data-theme="gray"] :is(#lista li.fx,.rsl li.rr)::after{opacity:.18!important;background:#fff!important}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]):not([data-theme="gray"]):not([data-theme="dark"]) :is(#lista li.fx,.rsl li.rr,#dList li.dsx){background:linear-gradient(115deg,color-mix(in srgb,var(--c) 58%,#0B0F0E),color-mix(in srgb,var(--c) 30%,#0B0F0E))!important;border:1px solid var(--c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px color-mix(in srgb,var(--c) 22%,transparent)!important;color:#fff}
+:root:not([data-theme="light"]):not([data-theme="gray"]):not([data-theme="dark"]) :is(#lista li.fx,.rsl li.rr)::after{opacity:.18!important;background:#fff!important}
+}
+</style>
 </body>
 </html>
