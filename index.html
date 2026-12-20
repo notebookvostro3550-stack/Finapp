@@ -5270,6 +5270,21 @@ li .etq,.ds span.etq{color:var(--tgx,#fff)!important;font-size:.72rem!important;
 .ets[data-s=a] .ar .dn,.ets[data-s=d] .ar .upp{opacity:.28}
 .ets[data-s]{background:color-mix(in srgb,var(--cc,var(--ink)) 30%,var(--sf));box-shadow:0 0 0 2px var(--cc,var(--ink))}
 @media(max-width:560px){#dList .dx-hd{flex-wrap:wrap;row-gap:6px}#dList .dx-nm{flex:1 1 calc(100% - 44px)!important}#dList .dx-v{margin-left:40px;flex:1 1 auto}#dList .dx-ac{margin-left:auto}}
+@container (min-width:560px){.fblk.col .fgrid{grid-template-columns:minmax(0,360px) minmax(0,1fr)!important}}
+.fblk.col .fgrid>.etsum{display:flex}
+.etsum{display:none;flex-direction:column;gap:6px;min-width:0;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--cc,var(--bg)) 12%,var(--sf));border:1px solid color-mix(in srgb,var(--cc,var(--ln)) 40%,var(--ln))}
+.etsum .eh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.etsum .eh b{font-size:.8rem}
+.etsum .eh span{font-size:.68rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.etsum .ep{display:flex;height:5px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.etsum .ep i{display:block;height:100%;background:var(--tg)}
+.etsum .eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:5px}
+.etsum .ett{display:grid;gap:0;min-width:0;padding:4px 6px 4px 10px;border-radius:9px;background:color-mix(in srgb,var(--tg) 16%,var(--sf));border:1px solid color-mix(in srgb,var(--tg) 50%,var(--ln));box-shadow:inset 4px 0 0 var(--tg)}
+.etsum .ett.z{opacity:.5}
+.etsum .etn{font-size:.66rem;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etsum .etv{font-size:.86rem;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.etsum .etc{font-size:.62rem;line-height:1.25;color:var(--mut);white-space:nowrap}
+.etsum .ett.sem{--tg:#8B8D98}
 #cadDet .etw{display:flex;align-items:center;gap:8px;min-width:0}
 #cadDet .etw .cd-dsb{flex:0 1 auto;min-width:0}#cadDet .etw .etq{flex:none}
 html body #cadDet .cd-it.etd.etd.etd{background:color-mix(in srgb,var(--tg) 30%,var(--sf))!important;border:1px solid color-mix(in srgb,var(--tg) 60%,transparent)!important;box-shadow:inset 5px 0 0 var(--tg)}
@@ -5319,8 +5334,17 @@ function decorate(){if(busy)return;busy=true;MO&&MO.disconnect();try{mig();
   if(t){it.style.setProperty('--tg',t.cor);it.style.setProperty('--tgx',ccInk(t.cor));if(!chip&&w){var sp=document.createElement('span');sp.className='etq';sp.dataset.t=t.id;sp.dataset.n=t.nome;sp.innerHTML=ICO+esc(t.nome);w.appendChild(sp)}}
   else it.style.removeProperty('--tg');
  });
- barsC();barD();
-}finally{busy=false;if(MO){var a=$('fat'),b=$('dList'),c=$('cadDet');a&&MO.observe(a,{childList:true,subtree:true});b&&MO.observe(b,{childList:true,subtree:true});c&&MO.observe(c,{childList:true,subtree:true})}}}
+ barsC();barD();sumR();
+}finally{busy=false;if(MO){var a=$('fat'),b=$('dList'),c=$('cadDet');a&&MO.observe(a,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});b&&MO.observe(b,{childList:true,subtree:true});c&&MO.observe(c,{childList:true,subtree:true})}}}
+function money2(t){return money(t)}
+function sumR(){$$('#fat .fblk').forEach(function(bl){var g=Q('.fgrid',bl),o=Q('.etsum',bl);if(!g)return;
+  if(!bl.classList.contains('col')){if(o)o.remove();return}
+  var tot={},cnt={},all=0;$$('.fbody li',bl).forEach(function(li){var v=Q('.v',li),e=Q('[data-be]',li);if(!v||!e)return;var n=money(v.textContent),t=tagOf('b:'+e.dataset.be),k=t?t.id:'_';tot[k]=(tot[k]||0)+n;cnt[k]=(cnt[k]||0)+1;all+=n});
+  var tl=g2(),all2=tl.concat([{id:'_',nome:'Sem etiqueta',cor:'#8B8D98',sem:1}]);
+  var h='<div class="eh"><b>Por etiqueta</b><span>Fatura '+BRL(all)+'</span></div><div class="ep">'+all2.map(function(t){var v=tot[t.id]||0;return v>0&&all>0?'<i style="--tg:'+esc(t.cor)+';width:'+(v/all*100).toFixed(2)+'%"></i>':''}).join('')+'</div><div class="eg">'
+   +all2.map(function(t){var v=tot[t.id]||0,c=cnt[t.id]||0;return '<div class="ett'+(t.sem?' sem':'')+(v?'':' z')+'" style="--tg:'+esc(t.cor)+'"><span class="etn">'+esc(t.nome)+'</span><span class="etv">'+BRL(v)+'</span><span class="etc">'+c+(c===1?' compra':' compras')+(all>0&&v?' \u00b7 '+Math.round(v/all*100)+'%':'')+'</span></div>'}).join('')+'</div>';
+  if(!o){o=document.createElement('div');o.className='etsum';o.setAttribute('role','group');o.setAttribute('aria-label','Totais por etiqueta');g.appendChild(o)}
+  if(o.dataset.h!==h){o.innerHTML=h;o.dataset.h=h}})}
 function chips(tot,all,f){var h='<span class="etl">Etiquetas</span><button type="button" class="etf" data-f="" aria-pressed="'+(!f)+'">Tudo <b>'+BRL(all)+'</b></button>';
  g2().forEach(function(t){h+='<button type="button" class="etf" style="--tg:'+esc(t.cor)+'" data-f="'+esc(t.id)+'" aria-pressed="'+(f===t.id)+'"><i></i>'+esc(t.nome)+' <b>'+BRL(tot[t.id]||0)+'</b></button>'});return h}
 function dkey(li){var m=((Q('.dt',li)||{}).textContent||'').match(/(\d{1,2})\/(\d{1,2})/);return m?[+m[2],+m[1]]:[0,0]}
