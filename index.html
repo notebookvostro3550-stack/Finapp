@@ -5278,12 +5278,14 @@ li .etq,.ds span.etq{color:var(--tgx,#fff)!important;font-size:.72rem!important;
 .etsum .eh span{font-size:.68rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .etsum .ep{display:flex;height:5px;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .etsum .ep i{display:block;height:100%;background:var(--tg)}
-.etsum .eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:5px}
-.etsum .ett{display:grid;gap:0;min-width:0;padding:4px 6px 4px 10px;border-radius:9px;background:color-mix(in srgb,var(--tg) 16%,var(--sf));border:1px solid color-mix(in srgb,var(--tg) 50%,var(--ln));box-shadow:inset 4px 0 0 var(--tg)}
+.etsum .eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media(max-width:560px){.etsum .eg{grid-template-columns:repeat(2,minmax(0,1fr))}.etsum .etn{font-size:.6rem}.etsum .etv{font-size:.72rem}.etsum .ett.sem{grid-column:1/-1}}
+.etsum .ett{display:grid;gap:1px;min-width:0;padding:4px 6px 4px 10px;border-radius:9px;background:color-mix(in srgb,var(--tg) 16%,var(--sf));border:1px solid color-mix(in srgb,var(--tg) 50%,var(--ln));box-shadow:inset 4px 0 0 var(--tg)}
 .etsum .ett.z{opacity:.5}
-.etsum .etn{font-size:.66rem;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.etsum .etv{font-size:.86rem;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.etsum .etc{font-size:.62rem;line-height:1.25;color:var(--mut);white-space:nowrap}
+.etsum .er1,.etsum .er2{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0}
+.etsum .etn{font-size:.64rem;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.etsum .etv{font-size:.76rem;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.etsum .etc,.etsum .etp{font-size:.62rem;line-height:1.25;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .etsum .ett.sem{--tg:#8B8D98}
 #cadDet .etw{display:flex;align-items:center;gap:8px;min-width:0}
 #cadDet .etw .cd-dsb{flex:0 1 auto;min-width:0}#cadDet .etw .etq{flex:none}
@@ -5342,7 +5344,7 @@ function sumR(){$$('#fat .fblk').forEach(function(bl){var g=Q('.fgrid',bl),o=Q('
   var tot={},cnt={},all=0;$$('.fbody li',bl).forEach(function(li){var v=Q('.v',li),e=Q('[data-be]',li);if(!v||!e)return;var n=money(v.textContent),t=tagOf('b:'+e.dataset.be),k=t?t.id:'_';tot[k]=(tot[k]||0)+n;cnt[k]=(cnt[k]||0)+1;all+=n});
   var tl=g2(),all2=tl.concat([{id:'_',nome:'Sem etiqueta',cor:'#8B8D98',sem:1}]);
   var h='<div class="eh"><b>Por etiqueta</b><span>Fatura '+BRL(all)+'</span></div><div class="ep">'+all2.map(function(t){var v=tot[t.id]||0;return v>0&&all>0?'<i style="--tg:'+esc(t.cor)+';width:'+(v/all*100).toFixed(2)+'%"></i>':''}).join('')+'</div><div class="eg">'
-   +all2.map(function(t){var v=tot[t.id]||0,c=cnt[t.id]||0;return '<div class="ett'+(t.sem?' sem':'')+(v?'':' z')+'" style="--tg:'+esc(t.cor)+'"><span class="etn">'+esc(t.nome)+'</span><span class="etv">'+BRL(v)+'</span><span class="etc">'+c+(c===1?' compra':' compras')+(all>0&&v?' \u00b7 '+Math.round(v/all*100)+'%':'')+'</span></div>'}).join('')+'</div>';
+   +all2.map(function(t){var v=tot[t.id]||0,c=cnt[t.id]||0;return '<div class="ett'+(t.sem?' sem':'')+(v?'':' z')+'" style="--tg:'+esc(t.cor)+'"><span class="er1"><span class="etn">'+esc(t.nome)+'</span><span class="etv">'+BRL(v)+'</span></span><span class="er2"><span class="etc">'+c+(c===1?' compra':' compras')+'</span><span class="etp">'+(all>0&&v?Math.round(v/all*100)+'%':'0%')+'</span></span></div>'}).join('')+'</div>';
   if(!o){o=document.createElement('div');o.className='etsum';o.setAttribute('role','group');o.setAttribute('aria-label','Totais por etiqueta');g.appendChild(o)}
   if(o.dataset.h!==h){o.innerHTML=h;o.dataset.h=h}})}
 function chips(tot,all,f){var h='<span class="etl">Etiquetas</span><button type="button" class="etf" data-f="" aria-pressed="'+(!f)+'">Tudo <b>'+BRL(all)+'</b></button>';
