@@ -5252,6 +5252,7 @@ li.etd .tgp{color:var(--tg);border-color:color-mix(in srgb,var(--tg) 65%,transpa
 li .ds{display:block!important}li .ds>b{display:inline!important}li .ds>.etq{display:inline-flex!important;margin:0 0 0 8px!important;vertical-align:middle}li .ds>span:not(.etq){display:flex!important;margin-top:2px}
 li .etq,.ds span.etq{color:var(--tgx,#fff)!important;font-size:.72rem!important;font-weight:700!important;opacity:1!important;background:var(--tg)!important}
 #fat .fbody li>span:last-child{display:flex;align-items:center;gap:4px;white-space:nowrap}
+@media(max-width:560px){#fat .fbody li{grid-template-columns:auto auto minmax(0,1fr)!important;row-gap:4px}#fat .fbody li>.v{grid-column:1/3;grid-row:2}#fat .fbody li>span:last-child{grid-column:3;grid-row:2;justify-self:end}#fat .fbody li>.ick{grid-row:1}}
 .etq svg{width:11px;height:11px;stroke:currentColor;flex:none}
 #dList .dx-nm{display:flex!important;flex-wrap:wrap;align-items:center;gap:3px 6px}
 #dList .dx-nm b{display:inline!important;flex:0 1 auto;min-width:0;word-break:normal!important;overflow-wrap:anywhere;order:0}
@@ -5287,6 +5288,11 @@ li .etq,.ds span.etq{color:var(--tgx,#fff)!important;font-size:.72rem!important;
 .etsum .etv{font-size:.76rem;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .etsum .etc,.etsum .etp{font-size:.62rem;line-height:1.25;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .etsum .ett.sem{--tg:#8B8D98}
+.ettot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--tg) 30%,var(--sf));border:1px solid color-mix(in srgb,var(--tg) 65%,transparent);box-shadow:inset 5px 0 0 var(--tg)}
+.ettot .etl2{display:flex;flex-direction:column;min-width:0;padding-left:6px}
+.ettot .etl2 b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ettot .etl2 small{font-size:.72rem;color:var(--mut)}
+.ettot .etv2{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--desp,#B3402F)}
 #cadDet .etw{display:flex;align-items:center;gap:8px;min-width:0}
 #cadDet .etw .cd-dsb{flex:0 1 auto;min-width:0}#cadDet .etw .etq{flex:none}
 html body #cadDet .cd-it.etd.etd.etd{background:color-mix(in srgb,var(--tg) 30%,var(--sf))!important;border:1px solid color-mix(in srgb,var(--tg) 60%,transparent)!important;box-shadow:inset 5px 0 0 var(--tg)}
@@ -5336,7 +5342,7 @@ function decorate(){if(busy)return;busy=true;MO&&MO.disconnect();try{mig();
   if(t){it.style.setProperty('--tg',t.cor);it.style.setProperty('--tgx',ccInk(t.cor));if(!chip&&w){var sp=document.createElement('span');sp.className='etq';sp.dataset.t=t.id;sp.dataset.n=t.nome;sp.innerHTML=ICO+esc(t.nome);w.appendChild(sp)}}
   else it.style.removeProperty('--tg');
  });
- barsC();barD();sumR();
+ barsC();barD();sumR();totF();
 }finally{busy=false;if(MO){var a=$('fat'),b=$('dList'),c=$('cadDet');a&&MO.observe(a,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});b&&MO.observe(b,{childList:true,subtree:true});c&&MO.observe(c,{childList:true,subtree:true})}}}
 function money2(t){return money(t)}
 function sumR(){$$('#fat .fblk').forEach(function(bl){var g=Q('.fgrid',bl),o=Q('.etsum',bl);if(!g)return;
@@ -5347,6 +5353,16 @@ function sumR(){$$('#fat .fblk').forEach(function(bl){var g=Q('.fgrid',bl),o=Q('
    +all2.map(function(t){var v=tot[t.id]||0,c=cnt[t.id]||0;return '<div class="ett'+(t.sem?' sem':'')+(v?'':' z')+'" style="--tg:'+esc(t.cor)+'"><span class="er1"><span class="etn">'+esc(t.nome)+'</span><span class="etv">'+BRL(v)+'</span></span><span class="er2"><span class="etc">'+c+(c===1?' compra':' compras')+'</span><span class="etp">'+(all>0&&v?Math.round(v/all*100)+'%':'0%')+'</span></span></div>'}).join('')+'</div>';
   if(!o){o=document.createElement('div');o.className='etsum';o.setAttribute('role','group');o.setAttribute('aria-label','Totais por etiqueta');g.appendChild(o)}
   if(o.dataset.h!==h){o.innerHTML=h;o.dataset.h=h}})}
+function totF(){$$('#fat .fblk').forEach(function(bl){var fb=Q('.fbody',bl),o=Q('.ettot',bl);if(!fb)return;var cid=bl.dataset.card,id=FILC[cid],t=id&&tags.find(function(z){return z.id===id});
+  if(!t){if(o)o.remove();return}
+  var rows=$$('ul.list li',fb).filter(function(l){return !l.classList.contains('eth')&&Q('.v',l)}),sum=0;rows.forEach(function(l){sum+=money(Q('.v',l).textContent)});
+  var ul=Q('ul.list',fb);if(!ul)return;
+  if(!o){o=document.createElement('div');o.className='ettot';o.setAttribute('role','status');ul.parentNode.insertBefore(o,ul.nextSibling)}
+  o.style.setProperty('--tg',t.cor);
+  var h='<span class="etl2"><b>Total '+esc(t.nome)+'</b><small>'+rows.length+(rows.length===1?' compra':' compras')+'</small></span><span class="etv2">'+BRL(sum)+'</span>';
+  if(o.dataset.h!==h){o.innerHTML=h;o.dataset.h=h}
+  var last=rows[rows.length-1],pr=12;if(last&&innerWidth>560){var v=Q('.v',last).getBoundingClientRect(),r=o.getBoundingClientRect();pr=Math.max(12,Math.round(r.right-v.right))}
+  o.style.paddingRight=pr+'px'})}
 function chips(tot,all,f){var h='<span class="etl">Etiquetas</span><button type="button" class="etf" data-f="" aria-pressed="'+(!f)+'">Tudo <b>'+BRL(all)+'</b></button>';
  g2().forEach(function(t){h+='<button type="button" class="etf" style="--tg:'+esc(t.cor)+'" data-f="'+esc(t.id)+'" aria-pressed="'+(f===t.id)+'"><i></i>'+esc(t.nome)+' <b>'+BRL(tot[t.id]||0)+'</b></button>'});return h}
 function dkey(li){var m=((Q('.dt',li)||{}).textContent||'').match(/(\d{1,2})\/(\d{1,2})/);return m?[+m[2],+m[1]]:[0,0]}
@@ -5381,7 +5397,7 @@ document.addEventListener('click',function(e){
  var sb=e.target.closest('#fat .ets');if(sb){var cid=sb.closest('.fblk').dataset.card;SORT[cid]=!SORT[cid]?'a':SORT[cid]==='a'?'d':'';decorate();return}
  var f=e.target.closest('.etf');if(f){var bb=f.closest('.etbar');if(bb)FILC[bb.dataset.c]=f.dataset.f||null;else FIL=f.dataset.f||null;decorate()}
 });
-var _r=window.render;decorate();
+window.addEventListener('resize',function(){soon()});decorate();
 })();
 </script>
 </body>
