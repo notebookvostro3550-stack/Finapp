@@ -1615,6 +1615,10 @@ header #hNome{margin-left:auto;font-weight:700;text-align:right;min-width:0;over
 #lk .lkav img{width:100%;height:100%;object-fit:cover}
 #lk h2{margin:0 0 4px;font-size:1.2rem}
 #lk p{margin:0;color:var(--mut);font-size:.88rem;min-height:2.6em}
+#lk .lkf{display:grid;gap:10px;margin-top:14px;text-align:left}
+#lk .lkf[hidden]{display:none}
+#lk .lkf select,#lk .lkf input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit}
+#lk .lkf .add-b{padding:12px;font-weight:700;justify-content:center}
 #lk .dots{display:flex;gap:14px;justify-content:center;margin:14px 0}
 #lk .dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink)}
 #lk .dots i.f{background:var(--ink)}
@@ -2106,6 +2110,19 @@ td.ul{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
  <div class="dots" id="lkD"><i></i><i></i><i></i><i></i></div>
  <div class="kp" id="lkK"></div>
  <button type="button" class="bio" id="lkB" hidden>Usar digital ou rosto</button>
+ <div id="lkQ" class="lkf" hidden>
+  <select id="lkQs" aria-label="Pergunta de segurança"><option>Qual o nome da sua mãe?</option><option>Qual era o seu apelido de infância?</option><option>Qual o nome do seu primeiro animal de estimação?</option><option>Em que cidade você nasceu?</option><option value="*">Outra pergunta…</option></select>
+  <input id="lkQo" maxlength="80" placeholder="Escreva a sua pergunta" hidden aria-label="Sua pergunta">
+  <input id="lkQa" maxlength="60" placeholder="Resposta" autocomplete="off" aria-label="Resposta">
+  <button type="button" class="add-b" id="lkQok">Salvar pergunta</button>
+  <button type="button" class="lkl" id="lkQsk">Agora não</button>
+ </div>
+ <div id="lkR" class="lkf" hidden>
+  <input id="lkRa" maxlength="60" placeholder="Sua resposta" autocomplete="off" aria-label="Resposta">
+  <button type="button" class="add-b" id="lkRok">Confirmar</button>
+  <button type="button" class="lkl" id="lkRg" hidden>Entrar com a conta do Google</button>
+  <button type="button" class="lkl" id="lkRc">Voltar</button>
+ </div>
  <button type="button" class="lkl" id="lkF">Esqueci o PIN</button>
  <button type="button" class="lkl" id="lkX" hidden>Cancelar</button>
 </div></div>
@@ -4862,7 +4879,7 @@ sync();
 (function(){
  var $=function(i){return document.getElementById(i)};
  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
- var mode='unlock',buf='',tmp='',fails=0,lockedUntil=0,hid=0,bioTried=false;
+ var mode='unlock',buf='',tmp='',fails=0,lockedUntil=0,hid=0,bioTried=false,qFirst=false,forgotOk=false;
  var enc=new TextEncoder();
  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
  async function hash(pin,salt){try{return hex(await crypto.subtle.digest('SHA-256',enc.encode(salt+':'+pin)))}catch(e){var h=5381;(salt+pin).split('').forEach(function(c){h=((h<<5)+h+c.charCodeAt(0))>>>0});return 'x'+h}}
@@ -4878,9 +4895,12 @@ sync();
  function msg(t,c){var m=$('lkM');m.textContent=t||'';m.className=c||''}
  function who(){var n=ls('cf-name')||'';$('lkM').dataset.n=n;var a=ls('cf-avatar'),el=$('lkAv');if(a){el.innerHTML='<img alt="" src="'+a.replace(/"/g,'')+'">'}else{el.textContent=n?n.trim().charAt(0).toUpperCase():'👤'}return n}
  function setMode(m){mode=m;buf='';dots();var n=who();
-  $('lkB').hidden=!(m==='unlock'&&bioOn());$('lkF').hidden=m!=='unlock';$('lkX').hidden=m==='unlock';
-  $('lkT').textContent=m==='unlock'?'Digite seu PIN':m==='new'?'Crie um PIN de 4 dígitos':'Repita o PIN para confirmar';
-  if(m==='unlock')msg(n?'Olá, '+n:'');else if(m==='new')msg('Ele fica só neste aparelho e é pedido ao abrir o app.');else msg('')}
+  var pf=m==='q'||m==='forgot';$('lkD').hidden=pf;$('lkK').hidden=pf;$('lkQ').hidden=m!=='q';$('lkR').hidden=m!=='forgot';
+  $('lkB').hidden=!(m==='unlock'&&bioOn());$('lkF').hidden=m!=='unlock';$('lkX').hidden=m==='unlock'||m==='forgot'||(m==='q'&&qFirst);
+  $('lkT').textContent=m==='unlock'?'Digite seu PIN':m==='new'?'Crie um PIN de 4 dígitos':m==='q'?'Pergunta de segurança':m==='forgot'?'Esqueci o PIN':'Repita o PIN para confirmar';
+  if(m==='unlock')msg(n?'Olá, '+n:'');else if(m==='new')msg(forgotOk?'Resposta correta. Crie um novo PIN.':'Ele fica só neste aparelho e é pedido ao abrir o app.');
+  else if(m==='q'){msg('Se esquecer o PIN, você responde e cria outro. Fica só neste aparelho.');$('lkQa').value='';$('lkQo').value='';$('lkQs').value=$('lkQs').options[0].value;$('lkQo').hidden=true}
+  else if(m==='forgot'){msg(ls('cf-pin-q')||'');$('lkRa').value='';$('lkRg').hidden=!ls('cf-gs')}else msg('')}
  function show(m){$('lk').hidden=false;document.documentElement.style.overflow='hidden';setMode(m);bioTried=false;if(m==='unlock'&&bioOn())setTimeout(bio,350)}
  function hide(){$('lk').hidden=true;document.documentElement.style.overflow=''}
  async function bio(){if(bioTried||!bioOn())return;bioTried=true;
@@ -4893,20 +4913,37 @@ sync();
    else{fails++;$('lkD').classList.add('sh');setTimeout(function(){$('lkD').classList.remove('sh');buf='';dots()},380);
     if(fails>=5){lockedUntil=Date.now()+30000;fails=0;msg('5 erros seguidos. Tente de novo em 30 segundos.','er')}else msg('PIN incorreto. Restam '+(5-fails)+' tentativas.','er')}
   }else if(mode==='new'){tmp=buf;setMode('confirm')}
-  else{if(buf===tmp){var salt=hex(crypto.getRandomValues(new Uint8Array(8)));ls('cf-pin',salt+':'+await hash(tmp,salt));ls('cf-pin-on','1');hide();upd();toast2('PIN criado')}
+  else{if(buf===tmp){var salt=hex(crypto.getRandomValues(new Uint8Array(8)));ls('cf-pin',salt+':'+await hash(tmp,salt));ls('cf-pin-on','1');upd();toast2('PIN criado');
+    if(!ls('cf-pin-q')||!ls('cf-pin-a')){qFirst=true;setMode('q')}else{forgotOk=false;hide()}}
    else{$('lkD').classList.add('sh');msg('Os PINs não são iguais. Comece de novo.','er');setTimeout(function(){$('lkD').classList.remove('sh');setMode('new')},700)}}
  }
  $('lkK').addEventListener('click',function(e){var k=e.target.closest('[data-k]');if(!k)return;k=k.dataset.k;
   if(k==='⌫')buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;dots();if(buf.length===4)setTimeout(done,120)});
- document.addEventListener('keydown',function(e){if($('lk').hidden)return;if(/^\d$/.test(e.key)){if(buf.length<4){buf+=e.key;dots();if(buf.length===4)setTimeout(done,120)}}else if(e.key==='Backspace'){buf=buf.slice(0,-1);dots()}});
+ document.addEventListener('keydown',function(e){if($('lk').hidden||mode==='q'||mode==='forgot')return;if(/^\d$/.test(e.key)){if(buf.length<4){buf+=e.key;dots();if(buf.length===4)setTimeout(done,120)}}else if(e.key==='Backspace'){buf=buf.slice(0,-1);dots()}});
  $('lkB').onclick=function(){bioTried=false;bio()};
- $('lkX').onclick=function(){hide();upd()};
- $('lkF').onclick=async function(){
+ $('lkX').onclick=function(){forgotOk=false;qFirst=false;hide();upd()};
+ async function gForgot(){
   if(!ls('cf-gs')){return msg('Sem Google conectado, só dá para entrar limpando os dados do site (isso apaga os dados deste aparelho).','er')}
   msg('Confirme sua conta do Google…');
   try{var t=await gsToken(true);var u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+t}})).json();
-   if(u&&u.email&&u.email===ls('cf-gs-em')){['cf-pin','cf-pin-on','cf-pin-bio'].forEach(function(k){ls(k,null)});hide();upd();toast2('PIN removido. Crie outro em Configurações.')}else msg('Esta não é a conta conectada ao app.','er')}
-  catch(e){msg('Não foi possível confirmar com o Google.','er')}};
+   if(u&&u.email&&u.email===ls('cf-gs-em')){['cf-pin','cf-pin-on','cf-pin-bio','cf-pin-q','cf-pin-a'].forEach(function(k){ls(k,null)});hide();upd();toast2('PIN removido. Crie outro em Configurações.')}else msg('Esta não é a conta conectada ao app.','er')}
+  catch(e){msg('Não foi possível confirmar com o Google.','er')}}
+ function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
+ $('lkF').onclick=function(){if(ls('cf-pin-q')&&ls('cf-pin-a'))setMode('forgot');else gForgot()};
+ $('lkRg').onclick=gForgot;
+ $('lkRc').onclick=function(){setMode('unlock')};
+ $('lkQs').onchange=function(){$('lkQo').hidden=this.value!=='*';if(this.value==='*')$('lkQo').focus()};
+ $('lkQok').onclick=async function(){var q=$('lkQs').value==='*'?$('lkQo').value.trim():$('lkQs').value,a=norm($('lkQa').value);
+  if(q.length<3)return msg('Escreva a pergunta.','er');if(a.length<2)return msg('Escreva a resposta (pelo menos 2 letras).','er');
+  var salt=hex(crypto.getRandomValues(new Uint8Array(8)));ls('cf-pin-q',q);ls('cf-pin-a',salt+':'+await hash(a,salt));qFirst=false;hide();upd();toast2('Pergunta de segurança salva')};
+ $('lkQsk').onclick=function(){qFirst=false;hide();upd()};
+ $('lkRok').onclick=async function(){
+  if(Date.now()<lockedUntil)return msg('Muitas tentativas. Aguarde '+Math.ceil((lockedUntil-Date.now())/1000)+'s.','er');
+  var sp=(ls('cf-pin-a')||'').split(':'),h=await hash(norm($('lkRa').value),sp[0]);
+  if(sp[1]&&h===sp[1]){fails=0;forgotOk=true;setMode('new')}
+  else{fails++;$('lkRa').value='';if(fails>=5){lockedUntil=Date.now()+30000;fails=0;msg('5 erros seguidos. Tente de novo em 30 segundos.','er')}else msg('Resposta incorreta. Restam '+(5-fails)+' tentativas.','er')}};
+ $('lkRa').addEventListener('keydown',function(e){if(e.key==='Enter')$('lkRok').click()});
+ $('lkQa').addEventListener('keydown',function(e){if(e.key==='Enter')$('lkQok').click()});
  function toast2(t){try{if(typeof toast==='function')return toast(t)}catch(e){}var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16231F;color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;z-index:100001';document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
  document.addEventListener('visibilitychange',function(){
   var gsAt=window.__gsAuth&&Date.now()-window.__gsAuth<180000||Date.now()-(window.__gsAuthEnd||0)<4000;
@@ -4920,9 +4957,10 @@ sync();
   '<div class="rw" id="lkBr"><div><b>Usar digital ou rosto</b><small>Abre sem digitar o PIN, usando a biometria deste aparelho.</small></div><input type="checkbox" id="lkBi" aria-label="Usar biometria"></div>'+
   '<div class="rw"><div><b>Pedir o PIN ao voltar para o app</b><small>Depois de ficar fora do app por este tempo.</small></div><select id="lkMi"><option value="0">Sempre</option><option value="1">1 minuto</option><option value="5">5 minutos</option><option value="15">15 minutos</option></select></div>'+
   '<div class="rw"><div><b>PIN</b></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="add-b" id="lkCh" style="padding:8px 14px">Alterar PIN</button><button type="button" class="add-b" id="lkNow" style="padding:8px 14px">Bloquear agora</button></div></div>'+
-  '<p style="color:var(--mut);font-size:.8rem;margin:8px 0 0">O PIN protege só a tela deste aparelho e não vai para o backup nem para o Google Drive. Se esquecer, é possível redefinir entrando com o Google conectado ao app.</p>';
+  '<div class="rw"><div><b>Pergunta de segurança</b><small id="lkQt"></small></div><button type="button" class="add-b" id="lkQb" style="padding:8px 14px">Definir</button></div>'+
+  '<p style="color:var(--mut);font-size:.8rem;margin:8px 0 0">O PIN protege só a tela deste aparelho e não vai para o backup nem para o Google Drive. Se esquecer, você pode responder à pergunta de segurança ou entrar com o Google conectado ao app. A pergunta e a resposta também ficam só neste aparelho.</p>';
   p.insertBefore(s,p.firstElementChild);
-  $('lkOn').onchange=function(){if(this.checked){show('new')}else{['cf-pin','cf-pin-on','cf-pin-bio'].forEach(function(k){ls(k,null)});upd();toast2('PIN desligado')}};
+  $('lkOn').onchange=function(){if(this.checked){show('new')}else{['cf-pin','cf-pin-on','cf-pin-bio','cf-pin-q','cf-pin-a'].forEach(function(k){ls(k,null)});upd();toast2('PIN desligado')}};
   $('lkBi').onchange=async function(){
    if(!this.checked){ls('cf-pin-bio',null);return upd()}
    try{var c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Controle financeiro'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'local',displayName:'Este aparelho'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
@@ -4930,9 +4968,10 @@ sync();
   $('lkMi').onchange=function(){ls('cf-pin-min',this.value)};
   $('lkCh').onclick=function(){if(!on())return toast2('Ligue o PIN primeiro');show('new')};
   $('lkNow').onclick=function(){if(!on())return toast2('Ligue o PIN primeiro');show('unlock')};
+  $('lkQb').onclick=function(){if(!on())return toast2('Ligue o PIN primeiro');qFirst=false;show('q')};
   upd()}
- function upd(){var e=$('lkSt');if(!e)return;e.textContent=on()?'Ligado. O PIN fica só neste aparelho.':'Desligado.';$('lkOn').checked=on();
-  $('lkBr').hidden=!bioOk;$('lkBi').checked=bioOn();$('lkBi').disabled=!on();$('lkMi').value=String(mins());if(!$('lk').hidden&&mode==='unlock')$('lkB').hidden=!bioOn()}
+ function upd(){var e=$('lkSt');if(!e)return;e.textContent=on()?'Ligado. O PIN fica só neste aparelho.':'Desligado.';$('lkOn').checked=on();var hq=!!(ls('cf-pin-q')&&ls('cf-pin-a'));$('lkQt').textContent=hq?ls('cf-pin-q'):'Não definida. Ajuda a entrar se você esquecer o PIN.';$('lkQb').textContent=hq?'Alterar':'Definir';
+    $('lkBr').hidden=!bioOk;$('lkBi').checked=bioOn();$('lkBi').disabled=!on();$('lkMi').value=String(mins());if(!$('lk').hidden&&mode==='unlock')$('lkB').hidden=!bioOn()}
  inject();
  if(on()&&!$('lk').hidden)setMode('unlock');
  if(on()&&!$('lk').hidden&&bioOn())setTimeout(bio,500);
