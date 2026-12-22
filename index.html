@@ -1615,6 +1615,11 @@ header #hNome{margin-left:auto;font-weight:700;text-align:right;min-width:0;over
 #lk .lkav img{width:100%;height:100%;object-fit:cover}
 #lk h2{margin:0 0 4px;font-size:1.2rem}
 #lk p{margin:0;color:var(--mut);font-size:.88rem;min-height:2.6em}
+#lk .lkft{display:none;position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:center;gap:3px;pointer-events:none}
+#lk .lkft img{width:28px;height:28px;border-radius:8px}
+#lk .lkft b{font-size:.8rem;color:var(--ink)}
+#lk .lkft small{font-size:.7rem;color:var(--mut)}
+@media(min-height:700px){#lk .lkft{display:flex}#lk .lkc{margin-bottom:34px}}
 #lk .lkf{display:grid;gap:10px;margin-top:14px;text-align:left}
 #lk .lkf[hidden]{display:none}
 #lk .lkf select,#lk .lkf input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit}
@@ -2125,7 +2130,8 @@ td.ul{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
  </div>
  <button type="button" class="lkl" id="lkF">Esqueci o PIN</button>
  <button type="button" class="lkl" id="lkX" hidden>Cancelar</button>
-</div></div>
+</div>
+<div class="lkft" aria-hidden="true"><img id="lkLg" src="icons/atual-192.png" alt="" width="28" height="28"><b>Controle financeiro</b><small>Seus dados ficam só neste aparelho</small></div></div>
 <script>try{if(localStorage.getItem('cf-pin-on')==='1'&&localStorage.getItem('cf-pin')){document.getElementById('lk').hidden=false;document.documentElement.style.overflow='hidden'}}catch(e){}</script>
 
 <main>
@@ -4894,14 +4900,14 @@ sync();
  function dots(){[].forEach.call($('lkD').children,function(e,i){e.classList.toggle('f',i<buf.length)})}
  function msg(t,c){var m=$('lkM');m.textContent=t||'';m.className=c||''}
  function who(){var n=ls('cf-name')||'';$('lkM').dataset.n=n;var a=ls('cf-avatar'),el=$('lkAv');if(a){el.innerHTML='<img alt="" src="'+a.replace(/"/g,'')+'">'}else{el.textContent=n?n.trim().charAt(0).toUpperCase():'👤'}return n}
- function setMode(m){mode=m;buf='';dots();var n=who();
+ function setMode(m){mode=m;buf='';dots();var n=who();try{var ik=ls('cf-icon');if(!/^[a-z0-9]{3,12}$/.test(ik||''))ik='atual';var u='icons/'+ik+'-192.png';if($('lkLg').getAttribute('src')!==u)$('lkLg').src=u}catch(e){}
   var pf=m==='q'||m==='forgot';$('lkD').hidden=pf;$('lkK').hidden=pf;$('lkQ').hidden=m!=='q';$('lkR').hidden=m!=='forgot';
   $('lkB').hidden=!(m==='unlock'&&bioOn());$('lkF').hidden=m!=='unlock';$('lkX').hidden=m==='unlock'||m==='forgot'||(m==='q'&&qFirst);
   $('lkT').textContent=m==='unlock'?'Digite seu PIN':m==='new'?'Crie um PIN de 4 dígitos':m==='q'?'Pergunta de segurança':m==='forgot'?'Esqueci o PIN':'Repita o PIN para confirmar';
   if(m==='unlock')msg(n?'Olá, '+n:'');else if(m==='new')msg(forgotOk?'Resposta correta. Crie um novo PIN.':'Ele fica só neste aparelho e é pedido ao abrir o app.');
   else if(m==='q'){msg('Se esquecer o PIN, você responde e cria outro. Fica só neste aparelho.');$('lkQa').value='';$('lkQo').value='';$('lkQs').value=$('lkQs').options[0].value;$('lkQo').hidden=true}
   else if(m==='forgot'){msg(ls('cf-pin-q')||'');$('lkRa').value='';$('lkRg').hidden=!ls('cf-gs')}else msg('')}
- function show(m){$('lk').hidden=false;document.documentElement.style.overflow='hidden';setMode(m);bioTried=false;if(m==='unlock'&&bioOn())setTimeout(bio,350)}
+ function show(m){try{var ik=ls('cf-icon');if(!/^[a-z0-9]{3,12}$/.test(ik||''))ik='atual';$('lkLg').src='icons/'+ik+'-192.png'}catch(e){}$('lk').hidden=false;document.documentElement.style.overflow='hidden';setMode(m);bioTried=false;if(m==='unlock'&&bioOn())setTimeout(bio,350)}
  function hide(){$('lk').hidden=true;document.documentElement.style.overflow=''}
  async function bio(){if(bioTried||!bioOn())return;bioTried=true;
   try{var r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(ls('cf-pin-bio'))}],userVerification:'required',timeout:60000}});if(r){msg('Desbloqueado','ok');setTimeout(hide,200)}}catch(e){msg('Biometria não confirmada. Digite o PIN.')}}
