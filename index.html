@@ -5448,11 +5448,6 @@ window.addEventListener('resize',function(){soon()});decorate();
 })();
 </script>
 <style id="mobCss">@media(max-width:560px){
-/* etiqueta minimizada: so icone + cor */
-body li .etq.mini,body li .ds>span.etq.mini,body .ds span.etq.mini,body .tgc.mini{order:0!important;font-size:0!important;gap:0!important;padding:0!important;width:20px!important;height:20px!important;min-width:20px!important;justify-content:center;border-radius:50%!important;margin:0!important;overflow:hidden;line-height:0}
-body li .etq.mini svg{width:12px!important;height:12px!important}
-.tgc.mini{position:relative;background:var(--tc)!important;border:0!important}
-.tgc.mini::before{content:"";width:10px;height:10px;background:#fff;opacity:.95;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3C/svg%3E") center/contain no-repeat}
 .etq,.tgc{font-size:.64rem!important}
 .etq svg{width:10px!important;height:10px!important}
 
@@ -5482,7 +5477,6 @@ body li .etq.mini svg{width:12px!important;height:12px!important}
 #lista li.fx .fx-nm{grid-column:2;grid-row:1;display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
 #lista li.fx .fx-nm>b{order:2;flex:0 1 auto;min-width:0;font-size:.76rem!important;line-height:1.2;overflow-wrap:anywhere;display:block}
 #lista li.fx .fx-tg{display:none!important}
-#lista li.fx .fx-nm>.tgc{order:4;flex:none;padding:1px 8px!important}
 #lista li.fx .fx-pq{order:3;font-size:.56rem!important;padding:1px 6px!important;margin:0!important}
 #lista li.fx .fx-v small{display:block;font-size:.56rem!important;font-weight:600}
 #lista li.fx .fx-r2{grid-column:1/-1;grid-row:3;display:flex!important;align-items:center;gap:8px}
@@ -5531,22 +5525,38 @@ body li .etq.mini svg{width:12px!important;height:12px!important}
 #cadDet .cd-ib{width:26px!important;height:26px!important}
 #cadDet .cd-ib svg{width:16px!important;height:16px!important}
 }
-@media(max-width:560px){#dList li.dsx .dx-nm .etq.mini{order:0!important}#fat .fbody li .ds>.etq.mini{order:0!important}}
+
+@media(max-width:560px){
+/* etiqueta na linha dos botoes, ao lado do "+" */
+#fat .fbody li>span:last-child .etq,#dList li.dsx .dx-ac .etq,#cadDet .cd-ia .etq{order:0;margin:0!important;width:auto!important;max-width:46%;min-width:0;overflow:hidden;white-space:nowrap;flex:0 1 auto;padding:2px 8px!important}
+#fat .fbody li>span:last-child .tgp:has(+.etq),#cadDet .cd-ia .tgp:has(+.etq){margin-right:0!important}
+#fat .fbody li>span:last-child .tgp+.etq,#cadDet .cd-ia .tgp+.etq{margin-right:auto!important}
+#dList li.dsx .dx-ac .etq{margin-left:auto!important}
+#dList li.dsx .dx-ac .etq+.tgp{margin-right:0!important}
+#lista li.fx .fx-ct .tgc{flex:0 0 auto;min-width:0;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px!important}
+/* status: so o selecionado mostra o texto; os outros ficam so icone */
+#lista li.fx .stb{gap:4px}
+#lista li.fx .sb[aria-pressed="false"]{font-size:0!important;gap:0!important;padding:0!important;width:26px;min-width:26px;justify-content:center}
+#lista li.fx .sb svg{width:14px!important;height:14px!important}
+#lista li.fx .fx-ct{gap:4px}
+#cadDet .cd-it .cd-dsb{flex:1 1 0!important}
+#cadDet .cd-it .cd-v{order:3}
+}
 </style><script id="mobJs">
-/* Celular: etiqueta minimizada (so icone + cor) quando a linha aperta */
-(function(){var Q='#lista li.fx,#fat .fbody li,#dList li.dsx,#cadDet .cd-it';
-function mv(){var w=innerWidth<=560;document.querySelectorAll('#lista li.fx').forEach(function(li){var n=li.querySelector('.fx-nm');if(!n)return;
- if(w){var t=li.querySelector('.fx-ct .tgc');if(t)n.insertBefore(t,n.querySelector('small'))}
- else{var t2=n.querySelector('.tgc'),h=li.querySelector('.fx-ct .tg');if(t2&&h)h.insertBefore(t2,h.firstChild)}})}
-function tight(li){var t=li.querySelector('.etq,.tgc'),b=li.querySelector('b,.cd-dsb');if(b&&b.style.flex)b.style.flex='';
- if(!t)return;t.classList.remove('mini');t.removeAttribute('aria-label');
- if(innerWidth>560||!b)return;
- var rb=b.getBoundingClientRect(),rt=t.getBoundingClientRect();
- var lh=parseFloat(getComputedStyle(b).lineHeight)||rb.height;
- var wrapped=rt.top>=rb.bottom-2||rb.height>lh*1.6||rt.right>li.getBoundingClientRect().right-8;
- if(wrapped){t.classList.add('mini');b.style.flex='1 1 calc(100% - 28px)';var n=(t.dataset.n||t.textContent||'').trim();t.title=n;t.setAttribute('aria-label','Etiqueta '+n)}}
-var busy=0;function run(){if(busy)return;busy=1;try{mv();document.querySelectorAll(Q).forEach(tight)}catch(e){}busy=0}
+/* DEMO: no celular a etiqueta fica na linha dos botoes, ao lado do "+" */
+(function(){
+var MAP=[['#fat .fbody li','.ds b','after'],['#dList li.dsx','.dx-nm b','before'],['#cadDet .cd-it','.cd-dsb','after']];
+function run(){var w=innerWidth<=560;
+ MAP.forEach(function(m){document.querySelectorAll(m[0]).forEach(function(li){
+  var host=li.querySelector(m[1]);if(!host)return;
+  var t=li.querySelector('.etq');if(!t)return;
+  var box=m[0].indexOf('fat')>0?li.lastElementChild:li.querySelector(m[0].indexOf('dsx')>0?'.dx-ac':'.cd-ia');
+  var tgp=box&&box.querySelector('.tgp');
+  if(w&&box&&tgp&&!box.contains(t)){t.dataset.home='1';
+    if(m[2]==='after')box.insertBefore(t,tgp.nextSibling);else box.insertBefore(t,tgp)}
+  else if(!w&&box&&box.contains(t)){host.parentNode.insertBefore(t,host.nextSibling)}
+ })})}
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true});
-addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,120)});setTimeout(run,600)})();
+addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,120)});setTimeout(run,1300)})();
 </script></body>
 </html>
