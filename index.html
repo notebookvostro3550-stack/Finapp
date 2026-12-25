@@ -2226,7 +2226,7 @@ td.ul{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
       <button type="button" data-t="outros" aria-pressed="false">Transferência<kbd>T</kbd></button>
     </div>
     <div class="ff">
-      <div class="lq-hero f-all"><label for="valor" id="valorL">Valor</label><div class="lq-vrow"><span>R$</span><input id="valor" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+      <div class="lq-hero f-all"><label for="valor" id="valorL"></label><div class="lq-vrow"><span>R$</span><input id="valor" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-label="Valor"></div></div>
       <div class="lq-live f-all" id="lqLive" aria-live="polite"></div><div class="lq-ops f-all" id="lqOps" hidden></div>
       <div class="lq-pay f-all" id="payM" role="group" aria-label="Como foi pago"><button type="button" data-m="vista" aria-pressed="true">À vista<kbd>V</kbd></button><button type="button" data-m="parc" aria-pressed="false">Parcelar<kbd>P</kbd></button></div>
       <div class="lq-pp f-all" id="lqPp"><div class="lq-pbox">
@@ -3104,7 +3104,7 @@ function formUi(){
   const ed=!!editId,card=!ed&&tipo==='despesa'&&cards.some(c=>c.id===$('pg').value),lab=id=>$(id).closest('label');
   $('pgW').hidden=tipo!=='despesa';[...$('pg').options].forEach(o=>{o.disabled=ed&&cards.some(c=>c.id===o.value)});$('parcW').hidden=!card;
   lab('pago').hidden=ed||card;lab('cnt').hidden=ed||card;
-  $('pagoL').textContent=tipo==='renda'?'Já foi recebido':'Já foi pago';$('valorL').textContent=card?'Valor da parcela (R$)':'Valor';updTot();if(lqOn)lqSync();
+  $('pagoL').textContent=tipo==='renda'?'Já foi recebido':'Já foi pago';$('valorL').textContent=card?'Valor da parcela (R$)':'';updTot();if(lqOn)lqSync();
 }
 function renderForm(){const v=$('pg').value;$('pg').innerHTML='<option value="">Forma de pagamento (opcional)</option><option value="pix">⚡ Pix</option><option value="debito">💳 Débito</option><option value="dinheiro">💵 Dinheiro</option><option value="boleto">🧾 Boleto</option>'+cards.map(c=>'<option value="'+c.id+'">💳 '+esc(c.nome)+'</option>').join('');if([...$('pg').options].some(o=>o.value===v))$('pg').value=v;formUi()}
 function renderIntro(){let dis=false;try{dis=localStorage.getItem('cf-intro')==='1'}catch(e){}$('intro').hidden=dis||dsp.length>0||incs.length>0||tx.length>0||cards.length>0||buys.length>0||cred.length>0||emp.length>0||Object.keys(sal).length>0}
@@ -3689,7 +3689,7 @@ function lqSync(){
   [...$('lqBase').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===LQ.base));
   $('lqBase').hidden=mes;$('lqNx').textContent=mes?' meses':'x';
   const v=lqV(),n=LQ.n,per=lqPer(),tot=mes||LQ.base==='parc'?v*n:v,np=Object.keys(LQ.paid).length;
-  if(!card)$('valorL').textContent=mes?'Valor por mês':par?(LQ.base==='total'?'Valor total':'Valor da parcela'):'Valor';
+  if(!card)$('valorL').textContent=mes?'Valor por mês':par?(LQ.base==='total'?'Valor total':'Valor da parcela'):'';
   if(par){
     if(document.activeElement!==$('rep'))$('rep').value=n;
     const L=mes?[3,6,12,18,24]:[2,3,6,10,12,18,24],key=L.join()+mes;
@@ -5558,5 +5558,11 @@ function run(){var w=innerWidth<=560;
  })})}
 var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true});
 addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,120)});setTimeout(run,1300)})();
-</script></body>
+</script><style id="fldFix">
+#valorL:empty{display:none}
+/* campos com caixa propria: o input de dentro fica sem fundo/contorno (evita retangulo dentro do retangulo nos temas vidro) */
+body.nv .lq-ig input,body.nv .lq-ig select,body.nv .dq-ig select,body.nv .dq-ig input,body.nv .lq-vrow input,body.nv .dq-vrow input,body.nv .lq-nn input,body.nv .dq-nn input,
+html[data-glass] body.nv .lq-ig input,html[data-glass] body.nv .lq-ig select,html[data-glass] body.nv .dq-ig select,html[data-glass] body.nv .dq-ig input,html[data-glass] body.nv .lq-vrow input,html[data-glass] body.nv .dq-vrow input,html[data-glass] body.nv .lq-nn input,html[data-glass] body.nv .dq-nn input{background:transparent!important;border:0!important;box-shadow:none!important;outline:0}
+body.nv .lq-ig input:focus-visible,body.nv .lq-vrow input:focus-visible{box-shadow:none!important}
+</style></body>
 </html>
