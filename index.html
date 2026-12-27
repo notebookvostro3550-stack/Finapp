@@ -2476,7 +2476,13 @@ td.ul{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
       <div class="bkhd"><span class="bkic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></span><div><b>Fazer backup</b><small>Salva tudo em um arquivo .json</small></div></div>
       <div class="bkmid"><p class="bkst" id="bkInfo"></p><button type="button" class="bklnk" id="bkTxt">Copiar como texto</button></div>
       <button type="button" class="bkgo" id="bkDl">Baixar backup</button>
-      <div class="bkdir" id="bkDir" aria-live="polite"></div>
+      <div class="bkdir" aria-live="polite"></div>
+    </div>
+    <div class="bkc" style="--c:var(--inc)">
+      <div class="bkhd"><span class="bkic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></span><div><b>Baixar HTML</b><small>App para abrir offline</small></div></div>
+      <div class="bkmid"><p class="bkst" id="bkHtmlInfo">Abre vazio. Importe o .json depois.</p></div>
+      <button type="button" class="bkgo" id="bkHtml">Baixar</button>
+      <div class="bkdir" aria-live="polite"></div>
     </div>
     <div class="bkc" style="--c:var(--oth)">
       <div class="bkhd"><span class="bkic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 19h14"/></svg></span><div><b>Importar backup</b><small>Substitui os dados deste aparelho</small></div></div>
@@ -5951,13 +5957,7 @@ setTimeout(function(){draw()},1200)})();
   rc();rp()})();
  try{renderDsp()}catch(e){}
 })();
-</script><style id="bkDirCss">
-.bkdir{margin-top:8px;font-size:.8rem;color:var(--mut);line-height:1.4;display:grid;gap:3px}
-.bkdir b{color:var(--ink);font-weight:800;word-break:break-word}
-.bkdir .bkdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bkdir button{all:unset;cursor:pointer;color:var(--oth,var(--ink));font-weight:800;font-size:.8rem;text-decoration:underline;text-underline-offset:2px}
-.bkdir button:focus-visible{outline:2px solid var(--oth,var(--ink));outline-offset:2px;border-radius:4px}
-</style><script id="bkDirJs">
+</script><script id="bkDirJs">
 (function(){
  var HAS_DIR=typeof window.showDirectoryPicker==='function',HAS_SAVE=typeof window.showSaveFilePicker==='function',dirH=null;
  function idb(){return new Promise(function(ok,no){try{var r=indexedDB.open('cf-fs',1);r.onupgradeneeded=function(){r.result.createObjectStore('h')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}})}
@@ -5965,21 +5965,19 @@ setTimeout(function(){draw()},1200)})();
  function iset(k,v){return idb().then(function(d){return new Promise(function(ok){var t=d.transaction('h','readwrite'),o=t.objectStore('h');v?o.put(v,k):o.delete(k);t.oncomplete=function(){ok()};t.onerror=function(){ok()}})}).catch(function(){})}
  var lsg=function(k){try{return localStorage.getItem(k)}catch(e){return null}},lss=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
  var esc2=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
- function ui(){var el=document.getElementById('bkDir');if(!el)return;var w=lsg('cf-bk-where'),h='';
+ function ui(){var els=document.querySelectorAll('.bkdir');if(!els.length)return;var h='';var F='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',X='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   if(HAS_DIR){
-   h+='<div class="bkdr"><span>Pasta de destino: <b>'+(dirH?esc2(dirH.name):'nenhuma escolhida')+'</b></span><button type="button" id="bkDirPick">'+(dirH?'Trocar pasta':'Escolher pasta')+'</button>'+(dirH?'<button type="button" id="bkDirClr">Limpar</button>':'')+'</div>';
-   if(!dirH)h+='<span>Sem pasta fixa, o navegador abre a janela "Salvar como" a cada backup para você escolher o local.</span>';
+   h='<button type="button" class="bkfd" data-pick="1" title="Escolher a pasta onde os arquivos são salvos">'+F+'<span class="bkft">Pasta: <b>'+(dirH?esc2(dirH.name):'perguntar ao salvar')+'</b></span><span class="bkfc">'+(dirH?'Trocar':'Escolher')+'</span></button>'+(dirH?'<button type="button" class="bkfx" title="Voltar a perguntar ao salvar" aria-label="Limpar pasta">'+X+'</button>':'');
   }else if(HAS_SAVE){
-   h+='<span>Ao baixar, abre a janela "Salvar como" para você escolher a pasta.</span>';
+   h='<div class="bkfd st" title="Ao baixar, abre a janela Salvar como">'+F+'<span class="bkft">Pasta: <b>escolher ao salvar</b></span></div>';
   }else{
-   h+='<span>Pasta de destino: <b>Downloads do navegador</b>. Este navegador não deixa o app escolher a pasta; para escolher a cada vez, ative "Perguntar onde salvar" nas configurações de downloads do navegador.</span>';
+   h='<div class="bkfd st" title="Este navegador salva na pasta de downloads dele. Ative Perguntar onde salvar nas configurações do navegador para escolher.">'+F+'<span class="bkft">Pasta: <b>Downloads do navegador</b></span></div>';
   }
-  if(w)h+='<span>Último arquivo salvo em: <b>'+esc2(w)+'</b></span>';
-  el.innerHTML=h;
-  var b=document.getElementById('bkDirPick');if(b)b.onclick=pick;var c=document.getElementById('bkDirClr');if(c)c.onclick=function(){dirH=null;iset('dir',null);ui()};
+  [].forEach.call(els,function(e){e.innerHTML=h});
+  [].forEach.call(document.querySelectorAll('.bkfd[data-pick]'),function(b){b.onclick=pick});[].forEach.call(document.querySelectorAll('.bkfx'),function(c){c.onclick=function(){dirH=null;iset('dir',null);ui()}});
  }
  function pick(){return window.showDirectoryPicker({mode:'readwrite',id:'finapp-backup'}).then(function(h){dirH=h;iset('dir',h);ui();var m=document.getElementById('dmsg');if(m)m.textContent='Pasta escolhida: '+h.name+'. Os próximos backups serão salvos nela.'}).catch(function(e){if(e&&e.name!=='AbortError'){var m=document.getElementById('dmsg');if(m)m.textContent='Não foi possível usar essa pasta. Escolha outra.'}})}
- function types(name){var x=name.slice(name.lastIndexOf('.')).toLowerCase();var m={'.json':['application/json','Backup (.json)'],'.csv':['text/csv','Planilha (.csv)'],'.xlsx':['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Planilha (.xlsx)']}[x];if(!m)return undefined;var a={};a[m[0]]=[x];return[{description:m[1],accept:a}]}
+ function types(name){var x=name.slice(name.lastIndexOf('.')).toLowerCase();var m={'.html':['text/html','Página (.html)'],'.json':['application/json','Backup (.json)'],'.csv':['text/csv','Planilha (.csv)'],'.xlsx':['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Planilha (.xlsx)']}[x];if(!m)return undefined;var a={};a[m[0]]=[x];return[{description:m[1],accept:a}]}
  async function writeTo(fh,data){var w=await fh.createWritable();await w.write(data instanceof Blob?data:new Blob([data]));await w.close()}
  async function smart(name,data){
   if(HAS_DIR&&dirH){
@@ -5998,10 +5996,42 @@ setTimeout(function(){draw()},1200)})();
   if(r==='cancel'){m.textContent='Download cancelado.';return}
   if(r){m.textContent='Arquivo salvo em: '+r.where+(info?' ('+info+')':'')+'.';lss('cf-bk-where',r.where);if(name.slice(-5)==='.json'){var a=document.getElementById('bkArea');if(a&&typeof data==='string')a.value=data;setBk('dl')}ui();return}
   lss('cf-bk-where','Downloads do navegador ('+name+')');
+  if(/\.html$/i.test(name)){try{var bb=new Blob([data],{type:'text/html'}),uu=URL.createObjectURL(bb),aa=document.createElement('a');aa.href=uu;aa.download=name;document.body.appendChild(aa);aa.click();aa.remove();setTimeout(function(){URL.revokeObjectURL(uu)},2000);m.textContent='Arquivo baixado: '+name+' (pasta Downloads do navegador).'}catch(e){m.textContent='Não foi possível baixar o HTML.'}ui();return}
   await _o(name,data,info);ui();
  };
  iget('dir').then(function(h){dirH=h&&h.kind==='directory'?h:null;ui()});
  ui();
+})();
+</script><style id="bkHtmlCss">
+.bkcols{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bkcols>.bkc{padding:12px;gap:8px;min-width:0}
+.bkcols .bkhd b{font-size:.98rem}
+.bkcols .bkmid{min-height:64px}
+.bkcols .bkplus{min-height:64px}
+@media(max-width:900px){.bkcols{grid-template-columns:1fr}}
+.bkdir{margin-top:2px;display:flex;gap:6px;align-items:stretch}
+.bkfd{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);font-size:.8rem;cursor:pointer;transition:border-color .2s}
+.bkfd:hover{border-color:color-mix(in srgb,var(--c,var(--oth)) 60%,var(--ln))}
+.bkfd:focus-visible,.bkfx:focus-visible{outline:2px solid var(--c,var(--oth));outline-offset:2px}
+.bkfd.st{cursor:default}.bkfd.st:hover{border-color:var(--ln)}
+.bkfd>svg{flex:none;color:var(--c,var(--oth))}
+.bkfd .bkft{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.bkfd .bkft b{color:var(--ink);font-weight:800}
+.bkfd .bkfc{flex:none;font-weight:800;color:var(--c,var(--oth));font-size:.76rem}
+.bkfx{all:unset;box-sizing:border-box;flex:none;width:36px;display:grid;place-items:center;border:1.5px solid var(--ln);border-radius:12px;color:var(--mut);cursor:pointer}
+.bkfx:hover{color:var(--ink);border-color:var(--mut)}
+</style><script id="bkHtmlJs">
+(function(){
+ var b=document.getElementById('bkHtml');if(!b)return;
+ b.onclick=async function(){
+  var m=document.getElementById('dmsg'),old=b.textContent;b.disabled=true;b.textContent='Preparando…';
+  var html='';
+  try{var r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw 0;html=await r.text();if(html.indexOf('</html>')<0)throw 0}
+  catch(e){html='<!doctype html>\n'+document.documentElement.outerHTML}
+  var d=new Date(),n='financas-app-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.html';
+  try{await window.out(n,html,'cópia do app')}catch(e){m.textContent='Não foi possível baixar o HTML.'}
+  b.disabled=false;b.textContent=old;
+ };
 })();
 </script></body>
 </html>
