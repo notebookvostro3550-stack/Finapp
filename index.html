@@ -5333,6 +5333,7 @@ body.nv #dock .add-b,body.nv #dock button{background-image:none}
 /* ondas animadas nos cartoes Saldo/Renda/Despesas (como no Fluxo) */
 body.nv .stp:not(#flux) .stc::after{content:none!important;animation:none!important}
 body.nv .stp:not(#flux) .stc>*:not(.kw){position:relative;z-index:1}
+.kw{display:none!important}
 .kw{position:absolute;left:0;right:0;bottom:0;height:62%;overflow:hidden;pointer-events:none;z-index:0;animation:kwup 1.8s cubic-bezier(.2,.8,.2,1) both}
 .kw svg{position:absolute;left:0;bottom:0;width:200%;height:100%}
 .kw .k1{fill:rgba(255,255,255,.17);animation:kwx 5.2s linear infinite}
@@ -5397,7 +5398,7 @@ window.__vlRun=function(){st();es();gauge()};
 })();
 </script>
 <script>(function(){var KW=(function(){var w='M0 14',i;for(i=0;i<8;i++)w+=' q12.5 -10 25 0 t25 0'.replace(' t25 0','');var p='M0 14';for(i=0;i<8;i++)p+=(i?' t25 0':' q12.5 -10 25 0');return p+' V60 H0Z'})();
-function waves(){document.querySelectorAll('.stp:not(#flux) .stc').forEach(function(c){if(c.querySelector('.kw'))return;c.insertAdjacentHTML('afterbegin','<span class="kw" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="k2" d="'+KW+'" transform="translate(-30 8)"/><path class="k1" d="'+KW+'"/></svg></span>')})}
+function waves(){return;document.querySelectorAll('.stp:not(#flux) .stc').forEach(function(c){if(c.querySelector('.kw'))return;c.insertAdjacentHTML('afterbegin','<span class="kw" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="k2" d="'+KW+'" transform="translate(-30 8)"/><path class="k1" d="'+KW+'"/></svg></span>')})}
 new MutationObserver(function(){if(document.body.classList.contains('nv'))waves()}).observe(document.body,{childList:true,subtree:true});window.__vlWaves=waves;})();</script>
 <style id="celB">
 /* celulas coloridas no escuro: cor cheia e profunda, opaca */
