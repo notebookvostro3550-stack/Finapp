@@ -3977,6 +3977,7 @@ $('cfgTabs').addEventListener('keydown',e=>{const n=CFG_K.length;let t=null;
   if(t!=null){e.preventDefault();cfgTab(t,true)}});
 addEventListener('resize',cfgInd);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v==='cartoes'&&b.getAttribute('aria-pressed')==='true'&&cdV){cdV=null;cdQ='';cdPayOpen=false;render();return}
   const tabs=[...$('tabs').children],prev=tabs.findIndex(x=>x.getAttribute('aria-pressed')==='true'),next=tabs.indexOf(b),mudou=prev!==next;
   tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));$('cfgBtn').setAttribute('aria-pressed','false');
   ['painel','cartoes','dados','perfil','salario','despesas','investir'].forEach(v=>{$('v-'+v).hidden=b.dataset.v!==v});
@@ -3985,6 +3986,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 });
 $('cfgBtn').onclick=()=>pfOpen($('pfMenu').hidden);
 $('v-cartoes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.ce)cardEdit(d.ce);else if(d.cd)cardDel(d.cd);else if(d.ch)cardHide(d.ch,true);else if(d.cs)cardHide(d.cs,false);else if(d.coc){cOcOpen=!cOcOpen;render()}else if(d.cnew)openCard();else if(d.be)buyEdit(d.be);else if(d.bd)buyDel(d.bd)});
+{const h=document.querySelector('#v-cartoes .dh h2');if(h){h.style.cursor='pointer';h.addEventListener('click',()=>{if(cdV){cdV=null;cdQ='';cdPayOpen=false;render()}})}}
 $('ccancela').onclick=()=>{cStop();closeForm()};$('bcancela').onclick=()=>{bStop();closeForm()};$('cclose').onclick=closeForm;$('pvclose').onclick=closeForm;$('pvok').onclick=closeForm;$('pvBtn').onclick=openPv;$('pvA').onchange=()=>{pv.a=$('pvA').checked;if(pv.a){pv.b=false;$('pvB').checked=false}pvSave();render()};$('pvB').onchange=()=>{pv.b=$('pvB').checked;if(pv.b){pv.a=false;$('pvA').checked=false}pvSave();render()};$('bclose').onclick=closeForm;$('gf').onchange=render;$('lf').onchange=render;$('lm').onchange=render;
 $('csalva').onclick=()=>{const nome=$('cn').value.trim(),limite=pn($('cl').value)||0,fecha=parseInt($('cf').value),vence=parseInt($('cv').value);
   if(!nome||!(fecha>=1&&fecha<=31)||!(vence>=1&&vence<=31)){$('cmsg').textContent='Informe o nome e os dias de fechamento e vencimento (1 a 31).';return}
