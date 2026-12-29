@@ -6192,7 +6192,7 @@ body.nv .wz-in input{background:transparent!important;border:0!important;box-sha
 #mtDock.mtE{width:236px;padding:16px;align-items:stretch;border-radius:0 24px 24px 0;gap:10px}body.mtpad.mtEb{padding-left:0}
 .mtem{display:flex;flex-direction:column;gap:10px}.mtem svg.asv{width:56px;height:56px}.mtem b{font-size:1rem}.mtem p{margin:0;color:var(--mut);font-size:.82rem;line-height:1.4}
 .mtem button{all:unset;cursor:pointer;text-align:center;font-weight:800;font-size:.84rem;border-radius:12px;padding:10px 12px;box-sizing:border-box}.mtem .p1{background:var(--ink);color:var(--sf)}.mtem .p2{border:1.5px solid var(--ln)}.mtem .p3{color:var(--mut);font-size:.78rem;padding:4px}
-</style><script id="mtHelp">window.__tag=function(){return document.createElement('button')};
+.mth.mtha{width:46px;height:58px;flex-direction:column;gap:1px;padding:2px;border-radius:0 16px 16px 0}.mth.mtha svg.asv{width:36px;height:36px}.mth.mtha .mtdot{right:4px;top:4px}</style><script id="mtHelp">window.__tag=function(){return document.createElement('button')};
 window.__hook=function(fn){var o=budgets;budgets=function(){o.apply(this,arguments);try{fn()}catch(e){console.error(e)}}};
 window.__dock=function(){return document.getElementById('mtDock')};</script><script id="mtJs">
 (function(){
@@ -6413,6 +6413,7 @@ W.addEventListener('click',function(e){if(e.target===W){W.hidden=true;return}var
  else if(k==='b2'){step=2;wr()}
  else if(k==='man'){W.hidden=true;var g=document.createElement('button');g.dataset.a='cfg';dock.appendChild(g);g.click();g.remove()}
  else if(k==='fin'){var o=plan(w);o.rows.forEach(function(x){bud[x.c]=x.novo});saveBud();obj=Object.assign({},w);saveObj();W.hidden=true;dock.classList.remove('off');if(!MOB.matches)document.body.classList.add('mtpad');render();panel()}});
+__hook(function(){var h=document.querySelector('.mth');if(!h)return;h.classList.add('mtha');h.innerHTML='<svg viewBox=\"0 0 24 24\"><path d=\"m9 6 6 6-6 6\"/></svg>'+av(moodNow())+(obj?'<i class=\"mtdot\" style=\"display:block\"></i>':'')});
 if(MOB.matches)dock.classList.remove('off');
 render();if(!MOB.matches)panel();})();</script></body>
 </html>
