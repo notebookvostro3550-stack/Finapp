@@ -6594,5 +6594,30 @@ html body .cd-dt .cdx-hero>.cdx-tl>span{background:color-mix(in srgb,var(--k) 13
 </style>
 <script>(function(){function f(){var t=document.querySelector('.cd-dt>.cdx-tl,.cd-dt :not(.cdx-hero)>.cdx-tl'),h=document.querySelector('.cd-dt .cdx-hero');if(t&&h)h.appendChild(t)}
 new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()})()</script>
-</body>
+<style id="cxCss">
+#cxAv{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:none;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);order:-1;-webkit-tap-highlight-color:transparent}
+#cxAv:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cxAv svg.asv{width:100%;height:100%;display:block}
+#cxAv i{position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#E5484D;border:2px solid var(--sf,#fff)}
+body.cxOn #cxAv{display:grid}
+body.cxOn #dock .dkb{display:flex!important;align-items:center;gap:6px}
+body.cxOn #dock #tabs{flex:1;min-width:0}
+.cxRings{all:unset;cursor:pointer;display:block;text-align:center;margin-top:8px;font-weight:800;font-size:.82rem;color:var(--mut);padding:4px 0}
+.cxRings:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(min-width:561px){#cxAv{display:none!important}}
+</style><script id="cxBar">(function(){var MQ=matchMedia('(max-width:560px)'),b=document.createElement('button'),last='',started=false;b.id='cxAv';b.type='button';b.setAttribute('aria-label','Abrir o assistente de metas');
+function sync(){var dock=document.getElementById('dock'),kb=dock&&dock.querySelector('.dkb'),mt=document.getElementById('mtDock'),a=mt&&mt.querySelector('.mtav'),h=document.querySelector('.mth'),on=MQ.matches&&!!kb&&!!a;
+ document.body.classList.toggle('cxOn',on);
+ if(h)h.style.setProperty('display',on?'none':'','important');
+ if(!on){if(b.parentNode)b.parentNode.removeChild(b);return}
+ if(b.parentNode!==kb){kb.insertBefore(b,kb.firstChild);setTimeout(function(){dispatchEvent(new Event('resize'))},60)}
+ var sv=h&&h.querySelector('.asv'),html=(sv?sv.outerHTML.replace(' fe-pop','').replace(/--d:[^;"]*;?/,''):'')+(h&&h.querySelector('.mtdot')?'<i></i>':'');
+ if(html!==last){last=html;b.innerHTML=html}
+ if(!started){started=true;mt.dataset.min='1';mt.classList.add('off')}}
+b.onclick=function(){var a=document.querySelector('#mtDock .mtav');if(a)a.click()};
+function rings(){var bt=document.querySelector('#asP .as-bt2');if(bt&&!bt.parentNode.querySelector('.cxRings')&&MQ.matches){var r=document.createElement('button');r.type='button';r.className='cxRings';r.textContent='Ver metas por categoria';r.onclick=function(ev){ev.stopPropagation();var mt=document.getElementById('mtDock');document.getElementById('asP').hidden=true;delete mt.dataset.min;mt.classList.remove('off')};bt.parentNode.insertBefore(r,bt.nextSibling)}}
+var ap=document.getElementById('asP');if(ap)new MutationObserver(rings).observe(ap,{childList:true});
+var o=budgets;budgets=function(){o.apply(this,arguments);try{sync()}catch(e){console.error(e)}};
+MQ.addEventListener?MQ.addEventListener('change',sync):MQ.addListener(sync);
+setTimeout(function(){try{sync()}catch(e){}},300)})();</script></body>
 </html>
