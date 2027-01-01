@@ -4676,7 +4676,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwEv=e;pwUi
 window.addEventListener('appinstalled',()=>{pwEv=null;pwUi()});
 $('pwBtn').onclick=async()=>{if(!pwEv)return;try{pwEv.prompt();await pwEv.userChoice}catch(e){}pwEv=null;pwUi()};
 pwUi();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})})}
 function lemGet(){let o={};try{o=JSON.parse(localStorage.getItem('cf-lem')||'{}')||{}}catch(e){}return{on:o.on!==false,d:[0,1,3,7].includes(o.d)?o.d:1,late:o.late!==false,n:!!o.n,h:[7,8,9,12,18].includes(o.h)?o.h:9}}
 function lemSet(o){try{localStorage.setItem('cf-lem',JSON.stringify(o))}catch(e){}}
 function lemWhen(d){return d===0?' hoje':d===1?' hoje ou amanhã':' nos próximos '+d+' dias'}
@@ -5948,7 +5948,7 @@ setTimeout(function(){draw()},1200)})();
  b.onclick=async function(){
   var m=document.getElementById('dmsg'),old=b.textContent;b.disabled=true;b.textContent='Preparando…';
   var html='';
-  try{var r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)throw 0;html=await r.text();if(html.indexOf('</html>')<0)throw 0}
+  try{var r=await fetch(location.href.split('#')[0].split('?')[0]+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;html=await r.text();if(html.indexOf('</html>')<0)throw 0}
   catch(e){html='<!doctype html>\n'+document.documentElement.outerHTML}
   var d=new Date(),n='financas-app-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.html';
   try{await window.out(n,html,'cópia do app')}catch(e){m.textContent='Não foi possível baixar o HTML.'}
