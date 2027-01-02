@@ -6334,7 +6334,7 @@ if(matchMedia('(max-width:760px)').matches)dock.classList.remove('off');
 __tag('Abrir Lazer',function(){var r=dock.querySelector('.mtr[data-c="Lazer"]');if(r)r.click()});render();})();
 (function(){var h=document.createElement('div');h.id='mtHint';h.hidden=true;var L=$('lqLive');L.after(h);
 function num(x){return parseFloat(String(x).replace(/\./g,'').replace(',','.'))||0}
-function spent(c){var m=$('mes').value,s=0;tx.forEach(function(t){if(t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===m)s+=t.valor});try{s+=cardByCat(m)[c]||0}catch(e){}return s}
+function spent(c){var m=$('mes').value,s=0;allTx().forEach(function(t){if(t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===m)s+=t.valor});if((window.__mtInc&&window.__mtInc()))try{s+=cardByCat(m)[c]||0}catch(e){}return s}
 function upd(){var seg=[].slice.call($('seg').children).filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0],c=$('cat').value;if(!seg||seg.dataset.t!=='despesa'||!c||!$('s-form').getClientRects().length){h.hidden=true;return}
  var l=bud[c],s=spent(c),v=num($('valor').value);h.hidden=false;
  if(!l){h.innerHTML='<div class="t"><span>'+esc(ci(c))+'</span><span>Sem meta para esta categoria</span></div>';return}
@@ -6402,12 +6402,18 @@ var obj=(function(){try{return JSON.parse(localStorage.getItem('cf-obj'))}catch(
 function num(x){return parseFloat(String(x).replace(/\./g,'').replace(',','.'))||0}
 function mk(k){var m=$('mes').value,d=new Date(+m.slice(0,4),+m.slice(5,7)-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function ml(k){var m=mk(k);return MS[+m.slice(5,7)-1]+'/'+m.slice(2,4)}
-function spent(c,m){var s=0;tx.forEach(function(t){if(t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===m)s+=t.valor});try{s+=cardByCat(m)[c]||0}catch(e){}return s}
+function spent(c,m){var s=0;allTx().forEach(function(t){if(t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===m)s+=t.valor});if((window.__mtInc&&window.__mtInc()))try{s+=cardByCat(m)[c]||0}catch(e){}return s}
 function avg3(c){var a=[1,2,3].map(function(k){return spent(c,mk(-k))});return a.reduce(function(x,y){return x+y},0)/3}
 function renda(){var m=$('mes').value,s=0;tx.forEach(function(t){if(t.tipo==='renda'&&t.data.slice(0,7)===m)s+=t.valor});return s}
 function totDesp(){var m=$('mes').value,s=0;cats.despesa.forEach(function(c){s+=spent(c,m)});return s}
 function need(o){o=o||obj;return Math.max(0,Math.ceil((o.alvo-o.guardado)/o.prazo/10)*10)}
-function proj(c,m){var s=spent(c,m),n=new Date(),cm=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();return m===cm&&n.getDate()<dim&&n.getDate()>0?s*dim/n.getDate():s}
+/* projecao do fim do mes: o que ja esta lancado (inclusive contas fixas e parcelas futuras) + ritmo do gasto avulso nos dias que faltam; nos primeiros 5 dias usa a media dos meses anteriores (mesma conta da meta da categoria) */
+function proj(c,m){var s=spent(c,m),n=new Date(),p2=function(x){return String(x).padStart(2,'0')},cm=n.getFullYear()+'-'+p2(n.getMonth()+1),dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),day=n.getDate(),left=dim-day;
+ if(m!==cm||left<=0||day<1)return s;
+ var ts=cm+'-'+p2(day),vs=0;allTx().forEach(function(t){if(t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===m&&t.data<=ts&&!t.dsp&&!t.cad)vs+=t.valor});
+ var hs=[1,2,3].map(function(k){var d=new Date(+m.slice(0,4),+m.slice(5,7)-1-k,1),mm=d.getFullYear()+'-'+p2(d.getMonth()+1),dd=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),v=tx.filter(function(t){return t.tipo==='despesa'&&t.cat===c&&t.data.slice(0,7)===mm}).reduce(function(a,t){return a+t.valor},0);return v?v/dd:null}).filter(function(v){return v!==null}),
+ h=hs.length?hs.reduce(function(a,b){return a+b},0)/hs.length:0,w=Math.min(day/dim,1),rate=day<5?h:vs/day*w+h*(1-w);
+ return s+rate*left}
 function econ(m,forecast){var t=0;cats.despesa.forEach(function(c){var l=bud[c]||0;if(l>0)t+=Math.max(0,l-(forecast?proj(c,m):spent(c,m)))});return Math.round(t)}
 function savedNow(){return econ($('mes').value,true)}
 var ESS=/moradia|sa[uú]de|educa/i;
