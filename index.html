@@ -2295,7 +2295,7 @@ html body .pl-par.pl-par svg{stroke:currentColor!important;color:inherit!importa
         <div class="sf"><label for="sI">INSS (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sI" type="text" inputmode="decimal" placeholder="0,00"></div></div>
         <div class="sf"><label for="sA">Adiantamento (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sA" type="text" inputmode="decimal" placeholder="0,00"></div></div>
         <div class="sf"><label for="sN">Nosso carnê (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sN" type="text" inputmode="decimal" placeholder="0,00"></div></div>
-        <div class="sf sfc"><label for="sC">Crediário (R$)</label><div class="sfr"><div class="dq-ig"><span class="dq-rs">R$</span><input id="sC" type="text" inputmode="decimal" placeholder="0,00"></div><button type="button" class="add-b" id="sCuse" hidden></button></div></div>
+        <div class="sf"><label for="sC">Crediário (R$)</label><div class="dq-ig"><span class="dq-rs">R$</span><input id="sC" type="text" inputmode="decimal" placeholder="0,00"></div></div>
       </fieldset>
       <div class="sresw">
         <div class="sres">
@@ -2303,6 +2303,7 @@ html body .pl-par.pl-par svg{stroke:currentColor!important;color:inherit!importa
           <div><span>Empréstimos do mês</span><b id="sEmp">R$ 0,00</b></div>
           <div><span>Adicionais + salário família</span><b id="sPr">R$ 0,00</b></div>
           <div><span>Total de descontos</span><b id="sDesc">R$ 0,00</b></div>
+          <button type="button" class="add-b" id="sCuse" hidden></button>
           <div><span>Salário líquido</span><b class="big" id="sLiq">R$ 0,00</b></div>
         </div>
         <button type="button" class="go" id="sLanc">Lançar líquido no Painel</button>
@@ -3383,7 +3384,7 @@ function renderSal(){
   renderAd();$('sPr').textContent=BRL(prov);
   [['sB','b'],['sF','f'],['sI','i'],['sA','a'],['sC','c'],['sN','n']].forEach(([id,k])=>{if(ae!==$(id))$(id).value=o[k]?String(o[k]).replace('.',','):''});
   if(ae!==$('sPd'))$('sPd').value=o.pd;
-  $('sMes').textContent=mlab(m)+(incAct==='main'?'':' · '+incNome());document.querySelector('label[for="sB"]').textContent=incAct==='main'?'Salário base (R$)':'Valor base (R$)';$('sLiq').previousElementSibling.textContent=incAct==='main'?'Salário líquido':'Líquido da renda';{const cs=credSum(m);$('sCuse').hidden=!(cs>0&&Math.abs(cs-o.c)>0.004);$('sCuse').textContent='Usar soma dos crediários: '+BRL(cs)}$('sCT').textContent=BRL(carne);$('sDesc').textContent=BRL(desc);$('sEmp').textContent=BRL(em);$('sLiq').textContent=BRL(liq);$('sLiq').style.color=liq<0?'var(--exp)':'';
+  $('sMes').textContent=mlab(m)+(incAct==='main'?'':' · '+incNome());document.querySelector('label[for="sB"]').textContent=incAct==='main'?'Salário base (R$)':'Valor base (R$)';$('sLiq').previousElementSibling.textContent=incAct==='main'?'Salário líquido':'Líquido da renda';{const cs=credSum(m);$('sCuse').hidden=!(cs>0&&Math.abs(cs-o.c)>0.004);$('sCuse').textContent='Usar crediários: '+BRL(cs)}$('sCT').textContent=BRL(carne);$('sDesc').textContent=BRL(desc);$('sEmp').textContent=BRL(em);$('sLiq').textContent=BRL(liq);$('sLiq').style.color=liq<0?'var(--exp)':'';
   let run=0;const rs=salRows(m),rows=rs.map((r,i)=>{
     const off=!!o.off[r.key];if(!off)run+=r.v;const k=esc(r.key);
     return '<tr'+(off?' class="off"':'')+'><td class="sc"><label class="cn" title="Desmarque quando esta conta n\u00e3o movimentou o saldo na vida real"><input type="checkbox" data-sc="'+k+'"'+(off?'':' checked')+' aria-label="Conta no saldo"></label></td><td>'+esc(r.d)+'</td><td>'+br(r.dt)+'</td><td style="color:'+(r.v<0?'var(--exp)':'var(--inc)')+';font-weight:600">'+(r.v<0?'\u2212':'+')+BRL(Math.abs(r.v))+'</td><td>'+BRL(run)+'</td><td class="mv"><button class="x" data-mv="up:'+k+'" aria-label="Mover para cima"'+(i?'':' disabled')+'>'+IC_UP+'</button><button class="x" data-mv="down:'+k+'" aria-label="Mover para baixo"'+(i<rs.length-1?'':' disabled')+'>'+IC_DN+'</button>'+(r.del?'<button class="x" data-sx="'+esc(r.del)+'" aria-label="Excluir linha">'+IC_D+'</button>':'')+'</td></tr>'});
@@ -6758,5 +6759,6 @@ var q=false;function scan(){q=false;document.querySelectorAll('input[type=date]:
 new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(scan)}}).observe(document.body,{childList:true,subtree:true});scan();
 var oSP=HTMLInputElement.prototype.showPicker;HTMLInputElement.prototype.showPicker=function(){if(this.type==='date'){open(this,this.parentElement.querySelector('.dpb')||this);return}return oSP.apply(this,arguments)};
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=date]'))e.stopImmediatePropagation()},true);
-})();</script></body>
+})();</script><style id="cdCss">#v-salario .scalc .sres>#sCuse{width:100%;max-width:none;margin:2px 0!important;padding:0 10px!important;min-height:30px;box-sizing:border-box;font-size:.78rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:1100px){#v-salario .scalc .sgr>.sgp:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+</body>
 </html>
