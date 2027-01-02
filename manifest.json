@@ -8,23 +8,23 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#eef2f1",
- "theme_color": "#1f6b4f",
+ "background_color": "#18c964",
+ "theme_color": "#18c964",
  "icons": [
   {
-   "src": "icons/atual-192.png",
+   "src": "icons/verde-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/atual-512.png",
+   "src": "icons/verde-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/atual-maskable-512.png",
+   "src": "icons/verde-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

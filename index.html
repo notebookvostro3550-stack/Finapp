@@ -6,10 +6,10 @@
 <title>Controle financeiro doméstico</title>
 <meta name="claude:search" content="Controle financeiro doméstico: lançar rendas, despesas, cartões, cadernetas, empréstimos e investimentos, com gráficos e previsão.">
 <link rel="manifest" href="manifest.json" id="mfLink">
-<meta name="theme-color" content="#1f6b4f" id="thMeta">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/atual-192.png" id="icLink">
-<link rel="apple-touch-icon" href="icons/atual-apple-180.png" id="atLink">
-<script>try{var _k=localStorage.getItem("cf-icon"),_t={atual:"#1f6b4f",roxo:"#5b4bd6",neon:"#12201b",moeda1:"#5b4bd6",moeda2:"#5b4bd6"};if(_k&&_t[_k]){document.getElementById("mfLink").href="manifest-"+_k+".json";document.getElementById("icLink").href="icons/"+_k+"-192.png";document.getElementById("atLink").href="icons/"+_k+"-apple-180.png";document.getElementById("thMeta").content=_t[_k]}}catch(e){}</script>
+<meta name="theme-color" content="#18c964" id="thMeta">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/verde-192.png" id="icLink">
+<link rel="apple-touch-icon" href="icons/verde-apple-180.png" id="atLink">
+<script>try{var _k=localStorage.getItem("cf-icon"),_t={atual:"#1f6b4f",claro:"#ffffff",escuro:"#0f172a",verde:"#18c964"};if(_k&&_t[_k]){document.getElementById("mfLink").href="manifest-"+_k+".json";document.getElementById("icLink").href="icons/"+_k+"-192.png";document.getElementById("atLink").href="icons/"+_k+"-apple-180.png";document.getElementById("thMeta").content=_t[_k]}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finapp">
@@ -2108,7 +2108,7 @@ details.cmt summary{cursor:pointer;font-weight:700;font-size:.88rem}
  <button type="button" class="lkl" id="lkF">Esqueci o PIN</button>
  <button type="button" class="lkl" id="lkX" hidden>Cancelar</button>
 </div>
-<div class="lkft" aria-hidden="true"><img id="lkLg" src="icons/atual-192.png" alt="" width="28" height="28"><b>Controle financeiro</b><small>Seus dados ficam só neste aparelho</small></div></div>
+<div class="lkft" aria-hidden="true"><img id="lkLg" src="icons/verde-192.png" alt="" width="28" height="28"><b>Controle financeiro</b><small>Seus dados ficam só neste aparelho</small></div></div>
 <script>try{if(localStorage.getItem('cf-pin-on')==='1'&&localStorage.getItem('cf-pin')){document.getElementById('lk').hidden=false;document.documentElement.style.overflow='hidden'}}catch(e){}</script>
 
 <main>
@@ -4781,8 +4781,8 @@ $('iedOk').onclick=()=>{
 $('avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('av',im,true)})};
 $('bgFile').onchange=e=>{const f=e.target.files[0];e.target.value='';imgLoad(f,im=>{if(!im){$('pmsg').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG, PNG ou WebP.';return}iedOpen('bg',im,true)})};
 $('bgEd').onclick=()=>{if(!ap.bg)return;const im=new Image();im.onload=()=>iedOpen('bg',im,false);im.src=ap.bg};
-var ICO={"atual": {"n": "Atual", "bg": "#1f6b4f", "th": "#1f6b4f", "art": "<path d='M22 66 40 46 54 58 76 32' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M62 30h16v16' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"}, "roxo": {"n": "Roxo com cifrão", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='30' fill='#fff' opacity='.18'/><g transform='translate(50 50) scale(1.0) translate(-50 -50)' fill='none' stroke='#fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}, "neon": {"n": "Escuro com seta neon", "bg": "#12201b", "th": "#12201b", "art": "<path d='M22 68 40 50 54 60 78 32' stroke='#4cf0a8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M64 30H80V46' stroke='#4cf0a8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"}, "moeda1": {"n": "Moeda, cifrão branco", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='32' fill='#F5C542'/><g transform='translate(50 50) scale(0.85) translate(-50 -50)' fill='none' stroke='#fff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}, "moeda2": {"n": "Moeda, cifrão dourado", "bg": "#5b4bd6", "th": "#5b4bd6", "art": "<circle cx='50' cy='50' r='32' fill='#F5C542'/><g transform='translate(50 50) scale(0.85) translate(-50 -50)' fill='none' stroke='#B07A00' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'><path d='M62 38c-2-5-7-8-12-8-7 0-12 4-12 10s5 8 12 10 12 4 12 10-5 10-12 10c-6 0-11-3-13-8'/><path d='M50 22v8M50 70v8'/></g>"}};
-function icoGet(){let k='atual';try{k=localStorage.getItem('cf-icon')||'atual'}catch(e){}return ICO[k]?k:'atual'}
+var ICO={"atual": {"n": "Atual", "bg": "#1f6b4f", "th": "#1f6b4f", "art": "<path d='M22 66 40 46 54 58 76 32' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M62 30h16v16' stroke='#fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/>"}, "claro": {"n": "Claro", "bg": "#ffffff", "th": "#ffffff", "art": "<image href='icons/claro-192.png' x='0' y='0' width='100' height='100'/>"}, "escuro": {"n": "Escuro", "bg": "#0f172a", "th": "#0f172a", "art": "<image href='icons/escuro-192.png' x='0' y='0' width='100' height='100'/>"}, "verde": {"n": "Verde", "bg": "#18c964", "th": "#18c964", "art": "<image href='icons/verde-192.png' x='0' y='0' width='100' height='100'/>"}};
+function icoGet(){let k='verde';try{k=localStorage.getItem('cf-icon')||'verde'}catch(e){}return ICO[k]?k:'verde'}
 function icoSvg(k,round){const v=ICO[k];return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' aria-hidden='true'>"+(round?"<clipPath id='ic-"+k+"'><rect width='100' height='100' rx='23'/></clipPath><g clip-path='url(#ic-"+k+")'>":"<g>")+"<rect width='100' height='100' fill='"+v.bg+"'/>"+v.art+"</g></svg>"}
 function icoApply(k){const v=ICO[k];if(!v)return;
   $('logoBtn').innerHTML=icoSvg(k,false);
@@ -4904,14 +4904,14 @@ sync();
  function dots(){[].forEach.call($('lkD').children,function(e,i){e.classList.toggle('f',i<buf.length)})}
  function msg(t,c){var m=$('lkM');m.textContent=t||'';m.className=c||''}
  function who(){var n=ls('cf-name')||'';$('lkM').dataset.n=n;var a=ls('cf-avatar'),el=$('lkAv');if(a){el.innerHTML='<img alt="" src="'+a.replace(/"/g,'')+'">'}else{el.textContent=n?n.trim().charAt(0).toUpperCase():'👤'}return n}
- function setMode(m){mode=m;buf='';dots();var n=who();try{var ik=ls('cf-icon');if(!/^[a-z0-9]{3,12}$/.test(ik||''))ik='atual';var u='icons/'+ik+'-192.png';if($('lkLg').getAttribute('src')!==u)$('lkLg').src=u}catch(e){}
+ function setMode(m){mode=m;buf='';dots();var n=who();try{var ik=ls('cf-icon');if(!/^(atual|claro|escuro|verde)$/.test(ik||''))ik='verde';var u='icons/'+ik+'-192.png';if($('lkLg').getAttribute('src')!==u)$('lkLg').src=u}catch(e){}
   var pf=m==='q'||m==='forgot';$('lkD').hidden=pf;$('lkK').hidden=pf;$('lkQ').hidden=m!=='q';$('lkR').hidden=m!=='forgot';
   $('lkB').hidden=!(m==='unlock'&&bioOn());$('lkF').hidden=m!=='unlock';$('lkX').hidden=m==='unlock'||m==='forgot'||(m==='q'&&qFirst);
   $('lkT').textContent=m==='unlock'?'Digite seu PIN':m==='new'?'Crie um PIN de 4 dígitos':m==='q'?'Pergunta de segurança':m==='forgot'?'Esqueci o PIN':'Repita o PIN para confirmar';
   if(m==='unlock')msg(n?'Olá, '+n:'');else if(m==='new')msg(forgotOk?'Resposta correta. Crie um novo PIN.':'Ele fica só neste aparelho e é pedido ao abrir o app.');
   else if(m==='q'){msg('Se esquecer o PIN, você responde e cria outro. Fica só neste aparelho.');$('lkQa').value='';$('lkQo').value='';$('lkQs').value=$('lkQs').options[0].value;$('lkQo').hidden=true}
   else if(m==='forgot'){msg(ls('cf-pin-q')||'');$('lkRa').value='';$('lkRg').hidden=!ls('cf-gs')}else msg('')}
- function show(m){try{var ik=ls('cf-icon');if(!/^[a-z0-9]{3,12}$/.test(ik||''))ik='atual';$('lkLg').src='icons/'+ik+'-192.png'}catch(e){}$('lk').hidden=false;document.documentElement.style.overflow='hidden';setMode(m);bioTried=false;if(m==='unlock'&&bioOn())setTimeout(bio,350)}
+ function show(m){try{var ik=ls('cf-icon');if(!/^(atual|claro|escuro|verde)$/.test(ik||''))ik='verde';$('lkLg').src='icons/'+ik+'-192.png'}catch(e){}$('lk').hidden=false;document.documentElement.style.overflow='hidden';setMode(m);bioTried=false;if(m==='unlock'&&bioOn())setTimeout(bio,350)}
  function hide(){$('lk').hidden=true;document.documentElement.style.overflow=''}
  async function bio(){if(bioTried||!bioOn())return;bioTried=true;
   try{var r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(ls('cf-pin-bio'))}],userVerification:'required',timeout:60000}});if(r){msg('Desbloqueado','ok');setTimeout(hide,200)}}catch(e){msg('Biometria não confirmada. Digite o PIN.')}}
