@@ -2962,7 +2962,7 @@ function bkParse(txt){
   const TA=A(o.tags).filter(t=>t&&ok(t.id)&&s(t.nome)&&/^#[0-9A-Fa-f]{6}$/.test(t.cor)).map(t=>(t.g===2||t.g===3)?({id:t.id,nome:t.nome.slice(0,30),cor:t.cor,g:t.g}):({id:t.id,nome:t.nome.slice(0,30),cor:t.cor})),TG={};
   if(o.tg&&typeof o.tg==='object')Object.keys(o.tg).forEach(k=>{if(/^[tfbdn]:[A-Za-z0-9_:-]{1,90}$/.test(k)&&TA.some(t=>t.id===o.tg[k]))TG[k]=o.tg[k]});
   const SA={};
-  if(o.sal&&typeof o.sal==='object')Object.keys(o.sal).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;const q=o.sal[m]||{},g=k=>n(q[k])?q[k]:0;SA[m]={b:g('b'),f:g('f'),ad:A(q.ad).filter(z=>z&&ok(z.id)&&n(z.v)).map(z=>({id:z.id,d:s(z.d)?z.d.slice(0,40):'',v:z.v})),i:g('i'),a:g('a'),c:g('c'),n:g('n'),pd:dt(q.pd)?q.pd:undefined,off:Object.fromEntries(Object.keys(q.off&&typeof q.off==='object'?q.off:{}).filter(k=>/^(b|i|a|c|n|f|e:[A-Za-z0-9_-]{1,40}|x:[A-Za-z0-9_-]{1,40}|ad:[A-Za-z0-9_-]{1,40})$/.test(k)&&q.off[k]===true).map(k=>[k,true])),rc:Object.fromEntries(Object.keys(q.rc&&typeof q.rc==='object'?q.rc:{}).filter(k=>/^(b|f|i|a|n|ad:[A-Za-z0-9_-]{1,40})$/.test(k)&&(q.rc[k]===0||q.rc[k]===1)).map(k=>[k,q.rc[k]])),ord:A(q.ord).filter(k=>s(k)&&/^(b|i|a|c|n|f|e:[A-Za-z0-9_-]{1,40}|x:[A-Za-z0-9_-]{1,40}|ad:[A-Za-z0-9_-]{1,40})$/.test(k)),x:A(q.x).filter(t=>t&&ok(t.id)&&s(t.desc)&&dt(t.data)&&n(t.valor)&&(t.t==='+'||t.t==='-')).map(t=>({id:t.id,desc:t.desc.slice(0,60),data:t.data,valor:t.valor,t:t.t}))}});
+  if(o.sal&&typeof o.sal==='object')Object.keys(o.sal).forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))return;const q=o.sal[m]||{},g=k=>n(q[k])?q[k]:0;SA[m]={b:g('b'),f:g('f'),ad:A(q.ad).filter(z=>z&&ok(z.id)&&n(z.v)).map(z=>({id:z.id,d:s(z.d)?z.d.slice(0,40):'',v:z.v})),i:g('i'),a:g('a'),c:g('c'),n:g('n'),pd:dt(q.pd)?q.pd:undefined,off:Object.fromEntries(Object.keys(q.off&&typeof q.off==='object'?q.off:{}).filter(k=>/^(b|i|a|c|n|f|e:[A-Za-z0-9_-]{1,40}|x:[A-Za-z0-9_-]{1,40}|ad:[A-Za-z0-9_-]{1,40})$/.test(k)&&q.off[k]===true).map(k=>[k,true])),...(q.na===1?{na:1}:{}),rc:Object.fromEntries(Object.keys(q.rc&&typeof q.rc==='object'?q.rc:{}).filter(k=>/^(b|f|i|a|n|ad:[A-Za-z0-9_-]{1,40})$/.test(k)&&(q.rc[k]===0||q.rc[k]===1)).map(k=>[k,q.rc[k]])),ord:A(q.ord).filter(k=>s(k)&&/^(b|i|a|c|n|f|e:[A-Za-z0-9_-]{1,40}|x:[A-Za-z0-9_-]{1,40}|ad:[A-Za-z0-9_-]{1,40})$/.test(k)),x:A(q.x).filter(t=>t&&ok(t.id)&&s(t.desc)&&dt(t.data)&&n(t.valor)&&(t.t==='+'||t.t==='-')).map(t=>({id:t.id,desc:t.desc.slice(0,60),data:t.data,valor:t.valor,t:t.t}))}});
   const CR=A(o.cred).filter(c=>c&&ok(c.id)&&s(c.desc)).map(c=>({id:c.id,desc:c.desc.slice(0,60),data:dt(c.data)?c.data:'',pg:flg(c.pg),av:flg(c.av),v:Object.fromEntries(Object.entries(c.v&&typeof c.v==='object'?c.v:{}).filter(([k,x])=>/^\d{4}-\d{2}$/.test(k)&&n(x)&&x>=0))}));
   const EM=A(o.emp).filter(e=>e&&ok(e.id)&&s(e.desc)&&dt(e.d0)&&n(e.v)&&e.v>=0&&n(e.n)&&e.n>=1).map(e=>({id:e.id,desc:e.desc.slice(0,60),d0:e.d0,dia:Number.isInteger(e.dia)&&e.dia>=1&&e.dia<=31?e.dia:undefined,v:e.v,n:Math.min(1200,Math.floor(e.n)),sk:A(e.sk).filter(k=>Number.isInteger(k)&&k>=0&&k<1200)}));
   const PY=A(o.pay).filter(q=>q&&ok(q.id)&&s(q.k)&&/^f:[A-Za-z0-9_-]{1,40}:\d{4}-\d{2}$/.test(q.k)&&n(q.valor)&&q.valor>0&&dt(q.data)).map(q=>({id:q.id,k:q.k,valor:q.valor,data:q.data}));
@@ -3384,7 +3384,7 @@ function renderSal(){
   renderAd();$('sPr').textContent=BRL(prov);
   [['sB','b'],['sF','f'],['sI','i'],['sA','a'],['sC','c'],['sN','n']].forEach(([id,k])=>{if(ae!==$(id))$(id).value=o[k]?String(o[k]).replace('.',','):''});
   if(ae!==$('sPd'))$('sPd').value=o.pd;
-  $('sMes').textContent=mlab(m)+(incAct==='main'?'':' · '+incNome());document.querySelector('label[for="sB"]').textContent=incAct==='main'?'Salário base (R$)':'Valor base (R$)';$('sLiq').previousElementSibling.textContent=incAct==='main'?'Salário líquido':'Líquido da renda';{const cs=credSum(m);$('sCuse').hidden=!(cs>0&&Math.abs(cs-o.c)>0.004);$('sCuse').textContent='Usar crediários: '+BRL(cs)}$('sCT').textContent=BRL(carne);$('sDesc').textContent=BRL(desc);$('sEmp').textContent=BRL(em);$('sLiq').textContent=BRL(liq);$('sLiq').style.color=liq<0?'var(--exp)':'';
+  $('sMes').textContent=mlab(m)+(incAct==='main'?'':' · '+incNome());document.querySelector('label[for="sB"]').textContent=incAct==='main'?'Salário base (R$)':'Valor base (R$)';$('sLiq').previousElementSibling.textContent=incAct==='main'?'Salário líquido':'Líquido da renda';{const cs=credTerc(m);$('sCuse').hidden=!(cs>0&&Math.abs(cs-o.c)>0.004);$('sCuse').textContent='Usar terceiros: '+BRL(cs)}$('sCT').textContent=BRL(carne);$('sDesc').textContent=BRL(desc);$('sEmp').textContent=BRL(em);$('sLiq').textContent=BRL(liq);$('sLiq').style.color=liq<0?'var(--exp)':'';
   let run=0;const rs=salRows(m),rows=rs.map((r,i)=>{
     const off=!!o.off[r.key];if(!off)run+=r.v;const k=esc(r.key);
     return '<tr'+(off?' class="off"':'')+'><td class="sc"><label class="cn" title="Desmarque quando esta conta n\u00e3o movimentou o saldo na vida real"><input type="checkbox" data-sc="'+k+'"'+(off?'':' checked')+' aria-label="Conta no saldo"></label></td><td>'+esc(r.d)+'</td><td>'+br(r.dt)+'</td><td style="color:'+(r.v<0?'var(--exp)':'var(--inc)')+';font-weight:600">'+(r.v<0?'\u2212':'+')+BRL(Math.abs(r.v))+'</td><td>'+BRL(run)+'</td><td class="mv"><button class="x" data-mv="up:'+k+'" aria-label="Mover para cima"'+(i?'':' disabled')+'>'+IC_UP+'</button><button class="x" data-mv="down:'+k+'" aria-label="Mover para baixo"'+(i<rs.length-1?'':' disabled')+'>'+IC_DN+'</button>'+(r.del?'<button class="x" data-sx="'+esc(r.del)+'" aria-label="Excluir linha">'+IC_D+'</button>':'')+'</td></tr>'});
@@ -3400,7 +3400,7 @@ function credMonths(){
   if(sel==='all'){const ks=new Set([m0]);cred.forEach(c=>Object.keys(c.v).forEach(k=>ks.add(k)));const a=[...ks].sort(),o=[];let m=a[0];while(m<=a[a.length-1]&&o.length<120){o.push(m);m=addM(m+'-01',1).slice(0,7)}return o}
   return Array.from({length:+sel},(_,i)=>addM(m0+'-01',i).slice(0,7));
 }
-const credSum=m=>cred.reduce((t,c)=>t+(c.v[m]||0),0),credTot=c=>Object.values(c.v).reduce((t,x)=>t+x,0);
+const credSum=m=>cred.reduce((t,c)=>t+(c.v[m]||0),0),credTerc=m=>cred.reduce((t,c)=>t+(c.terc?(c.v[m]||0):0),0),credProp=m=>cred.reduce((t,c)=>t+(c.terc?0:(c.v[m]||0)),0),credTot=c=>Object.values(c.v).reduce((t,x)=>t+x,0);
 const IC_OK=SV(`<path d='m5 12 4.5 4.5L19 7'/>`),IC_WARN=SV(`<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>`);
 function kbox(c,m){const a=!!(c.pg&&c.pg[m]),b=!!(c.av&&c.av[m]);return '<span class="kbs"><button type="button" class="kb kp" data-kb="pg:'+m+'" aria-pressed="'+a+'" aria-label="Feito em '+cLab(m)+'" title="Feito">'+IC_OK+'</button><button type="button" class="kb ka" data-kb="av:'+m+'" aria-pressed="'+b+'" aria-label="Aguardando em '+cLab(m)+'" title="Aguardando">'+IC_WARN+'</button></span>'}
 function tercBtn(c){return '<button type="button" class="ctm" data-tm aria-pressed="'+(c.terc?'true':'false')+'" title="Conta de terceiros: clique para marcar a linha" aria-label="Marcar como conta de terceiros"><svg class="i-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></button>'}
@@ -4260,7 +4260,7 @@ $('introX').onclick=()=>{try{localStorage.setItem('cf-intro','1')}catch(e){}rend
 $('introGo').onclick=()=>$('novoBtn').click();$('fab').onclick=()=>$('novoBtn').click();
 $('bkInd').onclick=()=>goDados();
 $('cpPrev').onclick=copyPrev;
-$('sCuse').onclick=()=>{salMut().c=+credSum($('mes').value).toFixed(2);save();renderSal()};
+$('sCuse').onclick=()=>{salMut().c=+credTerc($('mes').value).toFixed(2);save();renderSal()};
 $('cN').onchange=renderCred;
 $('ccSw').addEventListener('click',e=>{if(!e.target.closest('#ccBtn'))return;ccTog('ccBtn',ccSel,v=>{ccSel=v;renderCc()},true)});
 $('ccp').addEventListener('click',e=>{const b=e.target.closest('button[data-cc]');if(!b)return;if(ccCb)ccCb(b.dataset.cc);ccClose()});
@@ -6760,5 +6760,26 @@ new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(scan)}}).obs
 var oSP=HTMLInputElement.prototype.showPicker;HTMLInputElement.prototype.showPicker=function(){if(this.type==='date'){open(this,this.parentElement.querySelector('.dpb')||this);return}return oSP.apply(this,arguments)};
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=date]'))e.stopImmediatePropagation()},true);
 })();</script><style id="cdCss">#v-salario .scalc .sres>#sCuse{width:100%;max-width:none;margin:2px 0!important;padding:0 10px!important;min-height:30px;box-sizing:border-box;font-size:.78rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:1100px){#v-salario .scalc .sgr>.sgp:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style id="ncCss">#v-salario .scalc .sf.nauto label::after{content:" · auto";font-weight:600;opacity:.75}</style>
+<script id="ncJs">
+(function(){
+ /* Nosso carnê = soma do mês das linhas NÃO pintadas (não marcadas como terceiros) da tabela de crediário */
+ var SEEN={};
+ function sync(){
+  var m=$('mes').value;if(!m||typeof credProp!=='function')return;
+  var s=+credProp(m).toFixed(2),k=(typeof incAct==='string'?incAct:'main')+'|'+m,o=sal[m],auto=!!(o&&o.na),prev=SEEN[k],changed=prev!==undefined&&prev!==s;
+  SEEN[k]=s;
+  if(s>0){if(changed||auto||!(o&&o.n)){if(!o)o=sal[m]={};if(o.n!==s||o.na!==1){o.n=s;o.na=1;save()}}}
+  else if(auto){o.n=0;delete o.na;save()}
+ }
+ var rs=renderSal;
+ renderSal=function(){try{sync()}catch(e){console.error(e)}var r=rs.apply(this,arguments);try{var m=$('mes').value,o=sal[m],a=!!(o&&o.na&&o.n>0),f=$('sN').closest('.sf');if(f){f.classList.toggle('nauto',a);f.title=a?'Somado automaticamente das linhas não pintadas da tabela de crediário. Digite para ajustar.':''}}catch(e){}return r};
+ /* digitar no campo = ajuste manual (deixa de ser automático até a tabela mudar) */
+ document.addEventListener('input',function(e){if(e.target&&e.target.id==='sN'){var o=sal[$('mes').value];if(o)delete o.na}},true);
+ /* pintar/despintar uma linha muda a soma: recalcula logo depois */
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#cTab [data-tm]'))setTimeout(function(){try{renderSal()}catch(x){}},0)},true);
+ try{renderSal()}catch(e){}
+})();
+</script>
 </body>
 </html>
