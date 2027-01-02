@@ -4786,7 +4786,11 @@ function icoGet(){let k='verde';try{k=localStorage.getItem('cf-icon')||'verde'}c
 function icoSvg(k,round){const v=ICO[k];return "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' aria-hidden='true'>"+(round?"<clipPath id='ic-"+k+"'><rect width='100' height='100' rx='23'/></clipPath><g clip-path='url(#ic-"+k+")'>":"<g>")+"<rect width='100' height='100' fill='"+v.bg+"'/>"+v.art+"</g></svg>"}
 function icoApply(k){const v=ICO[k];if(!v)return;
   $('logoBtn').innerHTML=icoSvg(k,false);
-  $('icLink').href='icons/'+k+'-192.png';$('atLink').href='icons/'+k+'-apple-180.png';$('mfLink').href='manifest-'+k+'.json';$('thMeta').content=v.th}
+  /* troca os elementos do <head> por novos (com endereço próprio de cada ícone) para o navegador recarregar favicon, ícone de instalação e manifesto na hora */
+  const sw=(id,href)=>{const o=$(id);if(!o)return;const n=o.cloneNode(false);n.href=href;o.replaceWith(n)};
+  sw('icLink','icons/'+k+'-192.png?i='+k);sw('atLink','icons/'+k+'-apple-180.png?i='+k);sw('mfLink','manifest-'+k+'.json?i='+k);
+  $('thMeta').setAttribute('content',v.th);const lg=$('lkLg');if(lg)lg.src='icons/'+k+'-192.png'}
+window.addEventListener('storage',e=>{if(e.key==='cf-icon')icoApply(icoGet())});
 function icoRender(){const c=icoGet();$('icdG').innerHTML=Object.keys(ICO).map(k=>'<button type="button" role="radio" data-k="'+k+'" aria-checked="'+(k===c)+'" tabindex="'+(k===c?0:-1)+'">'+icoSvg(k,true)+ICO[k].n+'</button>').join('')}
 var icoPrev=null;
 function icoOpen(){icoPrev=document.activeElement;icoRender();$('icd').hidden=false;$('icdG').querySelector('[aria-checked=true]').focus()}
